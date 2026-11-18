@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moltiplicazione di frazioni</title>
+<style>
+:root{--bg:#FBF7EE;--box:#F3E1DE;--ink:#26332E;--tit:#3F6B53;--main:#F0C75E;--sec:#A9C4A5;--help:#C98B8B;--ok:#2F7D52;--okbg:#DCEFD8;--ko:#A8403F;--kobg:#FADBC5;--line:#B9B2A0;--mut:#5B635E}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg)}
+body{color:var(--ink);font:17px/1.35 Verdana,Arial,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+g[tabindex]:focus{outline:none}
+button:focus-visible,[tabindex]:focus-visible{outline:3px solid #1D4ED8;outline-offset:2px}
+#app{position:relative;height:100vh;height:100dvh;min-height:520px;max-width:1180px;margin:0 auto;padding:10px 14px;display:flex;flex-direction:column;gap:8px;overflow:hidden}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.hd h1{margin:0;font-size:20px;color:var(--tit)}
+.sub{display:flex;align-items:center;gap:8px;font-size:14px;flex-wrap:wrap}
+.dots{display:flex;gap:3px}.dots i{width:11px;height:11px;border-radius:50%;border:2px solid var(--sec)}.dots i.f{background:var(--tit);border-color:var(--tit)}.dots i.c{border:3px solid var(--tit)}
+.tools{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.tb{height:46px;min-width:46px;padding:0 12px;font-size:15px;border-radius:10px;border:2px solid var(--tit);background:var(--bg);display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.tb.on{background:var(--tit);color:#fff;font-weight:700}
+.seg{display:inline-flex;align-items:center;border:2px solid var(--tit);border-radius:10px;overflow:hidden;height:46px}
+.seg span{padding:0 8px;font-size:14px}
+.seg button{height:100%;min-width:42px;border:0;background:var(--bg);font-size:16px}
+.seg button.on{background:var(--tit);color:#fff;font-weight:700}
+.phs{display:flex;gap:8px}
+.ph{flex:1;min-height:42px;display:flex;align-items:center;gap:8px;padding:0 12px;border-radius:10px;border:2px solid #C9C2B0;color:var(--mut);font-size:16px}
+.ph.on{border:3px solid var(--c);background:var(--t);color:var(--c);font-weight:700}
+.ph.done{border-style:dashed}
+.ph small{margin-left:auto;font-size:12px}
+.ins{min-height:30px;font-size:18px;font-weight:700}
+.mid{flex:1;min-height:0;display:flex;gap:10px}
+.scn{flex:1;min-width:0;border-radius:16px;border:3px solid #E3D3CF;background:#FFFDF8;display:flex}
+.scn svg{width:100%;height:100%;display:block}
+.pan{width:290px;border-radius:16px;border:3px solid var(--c,#E3D3CF);background:var(--box);padding:12px;display:flex;flex-direction:column;gap:8px;overflow:auto}
+.pan h2{margin:0;font-size:18px;line-height:1.3}
+.pan p{margin:0;font-size:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.k{min-height:46px;font-size:24px;font-weight:700;border-radius:10px;border:2px solid var(--ink);background:var(--bg)}
+.wide{min-height:46px;padding:4px 10px;font-size:16px;border-radius:10px;border:2px solid var(--ink);background:var(--bg)}
+.lnk{min-height:40px;border:0;background:none;text-decoration:underline;font-size:15px}
+.disp{min-height:50px;border-radius:10px;border:2px solid var(--ink);background:#fff;font-size:26px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px}
+.fb{min-height:56px;border-radius:10px;border:2px dashed var(--line);display:flex;align-items:center;gap:10px;padding:4px 12px;font-size:16px;color:var(--mut)}
+.fb svg{flex:none}
+.fb.ok{border:3px solid var(--ok);background:var(--okbg);color:#1F5A3A}
+.fb.err{border:3px solid var(--ko);background:var(--kobg);color:#7A2726}
+.fb.aiuto{border:3px solid var(--help);background:#F6E6E6;color:#5E2F2F}
+.fb.info{border:2px solid var(--line);color:var(--ink)}
+.qd{height:84px;border-radius:12px;background:var(--box);padding:6px 10px;display:flex;gap:10px;overflow:auto}
+.qd b.t{flex:none;width:76px;font-size:14px;color:var(--tit);line-height:1.2;padding-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:5px 8px;align-content:flex-start}
+.chip{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 10px;border-radius:8px;background:var(--bg);border:2px solid var(--c);font-size:15px;white-space:nowrap}
+.bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.bt{min-height:50px;padding:0 16px;font-size:16px;border-radius:12px;border:0;display:inline-flex;align-items:center;gap:8px}
+.bt.sec{background:var(--sec)}.bt.help{background:var(--help)}.bt.out{background:var(--bg);border:2px solid var(--tit)}
+.bt.main{background:var(--main);font-weight:700;margin-left:auto}
+.ink{fill:var(--ink)}
+svg text{font-family:Verdana,Arial,sans-serif;font-weight:700;text-anchor:middle;dominant-baseline:central;fill:var(--ink)}
+.cl{cursor:pointer}.cl rect{fill:var(--bg);stroke:var(--line);stroke-width:2;stroke-dasharray:6 5}
+.cl.sel rect{fill:var(--t);stroke:var(--c);stroke-width:5;stroke-dasharray:none}.cl.sel text{fill:var(--c)}
+.cl.hot rect{stroke:var(--c);stroke-width:3}
+.cl.off{cursor:default}.cl.off rect{fill:none;stroke:none}
+.old{fill:#7A827D}
+.ov{position:absolute;inset:0;background:rgba(38,51,46,.45);display:flex;align-items:center;justify-content:center;padding:12px;z-index:5}
+.card{background:var(--bg);border-radius:16px;border:3px solid var(--tit);padding:18px;max-width:640px;width:100%;max-height:100%;overflow:auto;display:flex;flex-direction:column;gap:12px}
+.card h2{margin:0;color:var(--tit);font-size:22px}
+.card p{margin:0}
+.sig{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
+.dr{position:absolute;top:66px;right:14px;width:400px;max-width:calc(100% - 28px);background:var(--bg);border:3px solid var(--tit);border-radius:16px;padding:10px;z-index:4;display:flex;flex-direction:column;gap:8px}
+.dr .top{display:flex;align-items:center;justify-content:space-between;font-weight:700;color:var(--tit)}
+.tav{border-collapse:collapse;width:100%;table-layout:fixed}
+.tav td,.tav th{height:32px;text-align:center;font-size:15px;border:1px solid #D8CFBB;padding:0}
+.tav th{background:var(--sec)}.tav td.h{background:#FBE9B4}.tav td.x{background:var(--main);font-weight:700}
+.tav td{cursor:pointer}
+.ck{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+pre{margin:0;max-height:220px;overflow:auto;background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px;font-size:12px}
+.rip li{margin-bottom:8px}
+@keyframes pop{0%{transform:scale(.92)}45%{transform:scale(1.04)}100%{transform:scale(1)}}
+@keyframes shk{20%{transform:translateX(-10px)}40%{transform:translateX(9px)}60%{transform:translateX(-6px)}80%{transform:translateX(4px)}}
+@keyframes okf{0%,60%{border-color:var(--ok);background:var(--okbg)}}
+@keyframes kof{0%,60%{border-color:var(--ko);background:var(--kobg)}}
+.fb.fresh{animation:pop .5s ease-out 1}
+.scn.fresh-ok{animation:okf .9s ease-out 1}
+.scn.fresh-err{animation:kof .9s ease-out 1,shk .45s ease-out 1}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:940px){.tb .lb{display:none}.hd h1{font-size:18px}.ph{font-size:14px;padding:0 8px}.pan{width:250px}}
+@media(max-width:940px){.dots{display:none}}
+@media(max-height:680px) and (min-width:721px){.qd{height:46px}.fb{min-height:46px;font-size:15px}.ph{min-height:36px}.ph small{display:none}.ins{font-size:16px;min-height:24px}.pan{padding:8px;gap:6px}.pan h2{font-size:16px}.k{min-height:36px;font-size:20px}.wide{min-height:38px;font-size:15px}.lnk{min-height:30px}.disp{min-height:38px;font-size:22px}.bt{min-height:44px}.tb,.seg{height:42px}}
+@media(max-width:720px){#app{height:auto;min-height:0;overflow:visible}.mid{flex-direction:column}.scn{height:66vw;min-height:230px;flex:none}.pan{width:auto}.ph:not(.on) .lb{display:none}.ph:not(.on){flex:none}.ph{min-width:0;padding:4px 8px;line-height:1.15}.ph small{display:none}.qd{height:auto;min-height:60px}.dr{top:8px;right:8px;max-width:calc(100% - 16px)}.bt.main{margin-left:0}}
+</style></head><body><div id="app"></div>
+<script>
+(function(G){'use strict';
+/* ============ CONFIGURAZIONE (l'educatore può cambiare questi valori) ============ */
+const CONFIG={
+ app:'frazioni-moltiplicazione',versione:'1.0.0',
+ minEsercizi:10,          /* esercizi minimi per chiudere la seduta */
+ modoProva:false,         /* true: alla fine mostra la ricevuta (solo per l'educatore) */
+ serieSuggerimento:3,     /* esercizi giusti di fila prima di proporre il livello dopo */
+ divisori:[2,3,4,5,6,7,8,9,10],
+ sigle:['A01','A02','A03','A04','A05','A06','A07','A08','A09','A10','A11','A12','A13','A14','A15','A16','A17','A18','A19']
+};
+
+/* ============ 1. MODEL: stato puro e serializzabile ============ */
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+function rngSeme(s){return function(){s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const cella=(id,ruolo,valore)=>({id,ruolo,valore,stato:'normale',sostituitoDa:[],colore:null});
+const val=c=>c.sostituitoDa.length?c.sostituitoDa[c.sostituitoDa.length-1].valore:c.valore;
+const celle=expr=>expr.frazioni.flatMap(f=>[f.num,f.den]);
+const trova=(expr,id)=>celle(expr).find(c=>c.id===id);
+function sostituisci(c,valore,divisore,dir){c.stato='sostituito';c.sostituitoDa.push({valore,divisore,dir});c.colore=dir}
+function espressione(n0,d0,n1,d1,meta){return Object.assign({frazioni:[{id:'f0',num:cella('f0n','num',n0),den:cella('f0d','den',d0)},{id:'f1',num:cella('f1n','num',n1),den:cella('f1d','den',d1)}],operatori:['·']},meta||{})}
+function relazione(a,b){if(a[1]===b[1])return'vert';return a[2]===b[2]?'oriz':'diag'}
+function nuovoStato(P,livello,rng,epoca,expr){expr=expr||P.genera(livello,rng);
+ return{epoca:epoca||0,argomento:P.id,livello,expr,fase:0,sel:[],ris:{},input:'',passi:[],storia:[],fb:null,finito:false,aiutoLiv:0,
+  stat:{errori:0,codici:[],aiuti:0,annulla:0,mosse:0}}}
+
+/* ============ MOTORE: una sola funzione pura, uguale per tutti gli argomenti ============ */
+function riduci(P,s0,az){const s=JSON.parse(JSON.stringify(s0));s.fb=null;
+ const fase=P.fasi[s.fase];
+ const fb=(tipo,codice,dati)=>{s.fb={tipo,codice,dati:dati||{}};return s};
+ const err=(codice,dati)=>{s.stat.errori++;s.stat.codici.push(codice);return fb('err',codice,dati)};
+ const salva=()=>{s.storia.push(JSON.stringify({expr:s0.expr,fase:s0.fase,ris:s0.ris,passi:s0.passi}));s.stat.mosse++;s.aiutoLiv=0};
+ if(s.finito){if(az.t==='annulla'||az.t==='aiuto')return fb('info','GIA_FINITO');s.fb=s0.fb;return s}
+ if(az.t==='annulla'){if(!s.storia.length)return fb('info','NIENTE_DA_ANNULLARE');
+  Object.assign(s,JSON.parse(s.storia.pop()));s.sel=[];s.input='';s.aiutoLiv=0;s.stat.annulla++;return fb('info','ANNULLATO')}
+ if(az.t==='aiuto'){s.stat.aiuti++;s.aiutoLiv=Math.min(3,s.aiutoLiv+1);return fb('aiuto','AIUTO',P.aiuto(s,s.aiutoLiv))}
+ if(az.t==='deseleziona'){s.sel=[];s.input='';return s}
+ if(fase.tipo==='semplifica'){const D=fase.dir.toUpperCase();
+  if(az.t==='tocca'){
+   if(!trova(s.expr,az.id)){s.sel=[];return err('ORIZ_TROPPO_PRESTO')}
+   if(s.sel.includes(az.id)){s.sel=s.sel.filter(x=>x!==az.id);return s}
+   if(s.sel.length!==1){s.sel=[az.id];return s}
+   const rel=relazione(s.sel[0],az.id);
+   if(rel===fase.dir){s.sel.push(az.id);return s}
+   s.sel=[];return err(D+'_COPPIA_'+({vert:'VERTICALE',oriz:'ORIZZONTALE',diag:'DIAGONALE'})[rel])}
+  if(az.t==='dividi'||az.t==='nonSemplifica'){if(s.sel.length!==2)return s;
+   const ca=trova(s.expr,s.sel[0]),cb=trova(s.expr,s.sel[1]),a=val(ca),b=val(cb);
+   if(az.t==='nonSemplifica'){if(gcd(a,b)>1)return err('COPPIA_HA_DIVISORE',{a,b});
+    salva();s.passi.push({tipo:'no',dir:fase.dir,a,b});s.sel=[];return fb('ok','NON_SI_SEMPLIFICA',{a,b})}
+   const d=az.d,no=[a,b].filter(x=>x%d);
+   if(no.length)return err('DIV_NON_ESATTA',{a,b,d,no});
+   salva();sostituisci(ca,a/d,d,fase.dir);sostituisci(cb,b/d,d,fase.dir);
+   s.passi.push({tipo:'div',dir:fase.dir,a,b,d,ra:a/d,rb:b/d});s.sel=[];
+   return fb('ok','DIVISO',{a,b,d,ra:a/d,rb:b/d,ancora:gcd(a/d,b/d)>1})}
+  if(az.t==='fineFase'){
+   for(const[x,y]of fase.coppie){const a=val(trova(s.expr,x)),b=val(trova(s.expr,y));if(gcd(a,b)>1){s.sel=[];return err(D+'_RESTA_DIVISORE',{a,b})}}
+   salva();s.passi.push({tipo:'fase',dir:fase.dir});s.fase++;s.sel=[];return fb('ok','FASE_FINITA',{dir:fase.dir})}
+  return s}
+ if(fase.tipo==='calcola'){
+  if(az.t==='tocca'){const c=fase.caselle.find(k=>k.id===az.id);
+   if(!c)return fb('info','TOCCA_CASELLA');if(s.ris[c.id]!=null)return s;s.sel=[c.id];s.input='';return s}
+  if(!s.sel.length)return s;
+  if(az.t==='tasto'){if(az.k==='canc')s.input=s.input.slice(0,-1);else if(s.input.length<4)s.input+=String(az.k);return s}
+  if(az.t==='ok'){if(s.input==='')return fb('info','SCRIVI_NUMERO');
+   const c=fase.caselle.find(k=>k.id===s.sel[0]),a=val(trova(s.expr,c.da[0])),b=val(trova(s.expr,c.da[1])),n=+s.input,att=P.calcola(c.op,a,b);
+   if(n!==att){s.input='';return err(n===a+b?'ORIZ_SOMMA_INVECE_DI_PRODOTTO':'ORIZ_PRODOTTO_SBAGLIATO',{a,b,n,parte:c.parte})}
+   salva();s.ris[c.id]=n;s.passi.push({tipo:'calc',dir:fase.dir,a,b,op:c.op,r:n,parte:c.parte});s.sel=[];s.input='';
+   if(fase.caselle.every(k=>s.ris[k.id]!=null)){s.finito=true;return fb('ok','ESERCIZIO_FINITO',{rn:s.ris.rn,rd:s.ris.rd})}
+   return fb('ok','PRODOTTO_GIUSTO',{a,b,r:n})}}
+ return s}
+
+/* ============ 2. REGOLE DELL'ARGOMENTO (plugin): moltiplicazione di frazioni ============ */
+const liscio=g=>{for(const p of[2,3,5,7])while(g%p===0)g/=p;return g===1};
+function analizza(n0,d0,n1,d1){const gA=gcd(n0,d1),gB=gcd(n1,d0),vA=gcd(n0/gA,d0/gB),vB=gcd(n1/gB,d1/gA),gs=[gA,gB,vA,vB];
+ return{nd:(gA>1)+(gB>1),nv:(vA>1)+(vB>1),max:Math.max(...gs),liscio:gs.every(liscio)}}
+const A_='frazioni.moltiplicazione.';
+const PLUGIN={
+ id:'frazioni.moltiplicazione',
+ titolo:{it:'Moltiplicazione di frazioni',fr:'Multiplication de fractions'},
+ etichetteAbilita:[A_+'semplifica-diagonale',A_+'semplifica-verticale',A_+'moltiplica-orizzontale',A_+'riconosce-non-semplificabile'],
+ codiciErrore:['DIAG_COPPIA_VERTICALE','DIAG_COPPIA_ORIZZONTALE','VERT_COPPIA_DIAGONALE','VERT_COPPIA_ORIZZONTALE','DIV_NON_ESATTA','COPPIA_HA_DIVISORE','DIAG_RESTA_DIVISORE','VERT_RESTA_DIVISORE','ORIZ_TROPPO_PRESTO','ORIZ_SOMMA_INVECE_DI_PRODOTTO','ORIZ_PRODOTTO_SBAGLIATO'],
+ fasi:[
+  {id:'diag',tipo:'semplifica',dir:'diag',coppie:[['f0n','f1d'],['f1n','f0d']]},
+  {id:'vert',tipo:'semplifica',dir:'vert',coppie:[['f0n','f0d'],['f1n','f1d']]},
+  {id:'oriz',tipo:'calcola',dir:'oriz',caselle:[{id:'rn',parte:'num',op:'×',da:['f0n','f1n']},{id:'rd',parte:'den',op:'×',da:['f0d','f1d']}]}],
+ calcola:(op,a,b)=>op==='×'?a*b:op==='÷'?a/b:op==='+'?a+b:a-b,
+ genera(livello,rng){const R=(a,b)=>a+Math.floor(rng()*(b-a+1)),Pk=a=>a[R(0,a.length-1)],max=[0,20,40,60][livello]||20;
+  const q=rng(),want=livello<3?'':q<.15?'no':q<.35?'vert':'tappe';
+  for(let t=0;t<6000;t++){const top=livello===1?5:7;let n0=R(1,top),d0=R(1,top),n1=R(1,top),d1=R(1,top),f=[1,1,1,1];
+   if(livello===1)f[R(0,1)]=Pk([2,3,4,5,6]);
+   else if(livello===2){f[R(0,1)]=Pk(CONFIG.divisori);let j=R(0,3);f[j]=f[j]>1?f[j]:Pk(CONFIG.divisori);if(f.filter(x=>x>1).length<2)f[(j+1)%4]=Pk([2,3,5])}
+   else{
+    if(want==='vert')f[R(2,3)]=Pk([2,3,4,5]);
+    if(want==='tappe'){const g=Pk([12,14,15,16,18,20]),x=g*R(1,2),y=g*R(1,3);if(x>=59)continue;
+     if(R(0,1)){n0=x;d1=y;d0=R(x+1,60);n1=R(1,y-1)}else{n1=x;d0=y;d1=R(x+1,60);n0=R(1,y-1)}}}
+   n0*=f[0]*f[2];d1*=f[0]*f[3];n1*=f[1]*f[3];d0*=f[1]*f[2];
+   if(n0>=d0||n1>=d1||Math.max(d0,d1)>max||(n0===n1&&d0===d1))continue;
+   const a=analizza(n0,d0,n1,d1);if(!a.liscio)continue;
+   const ok=livello===1?a.nd===1&&a.nv===0&&a.max<=10:livello===2?a.nd>=1&&a.nd+a.nv===2&&a.max<=10:want==='no'?a.nd===0&&a.nv===0:want==='vert'?a.nd===0&&a.nv>=1:a.nd>=1&&a.max>10;
+   if(ok)return espressione(n0,d0,n1,d1,PLUGIN.meta(livello,a))}
+  const fb=[[3,5,2,9],[4,9,3,10],[5,12,7,9]][0|livello>1?livello-1:0];const m=analizza(...fb);return espressione(...fb,PLUGIN.meta(livello,m))},
+ meta(livello,a){const ab=[A_+'moltiplica-orizzontale'];if(a.nd)ab.push(A_+'semplifica-diagonale');if(a.nv)ab.push(A_+'semplifica-verticale');if(a.nd<2||a.nv<2)ab.push(A_+'riconosce-non-semplificabile');
+  return{tipologia:a.nd===0?(a.nv?'solo-verticale':'nessuna-semplificazione'):a.max>10?'a-tappe':a.nd+a.nv===1?'una-semplificazione':'piu-semplificazioni',abilita:ab}},
+ /* la prossima mossa giusta secondo il metodo del docente */
+ mossaGiusta(s){const fase=PLUGIN.fasi[s.fase];if(s.finito)return[];
+  if(fase.tipo==='semplifica'){for(const[x,y]of fase.coppie){const g=gcd(val(trova(s.expr,x)),val(trova(s.expr,y)));
+    if(g>1){const d=[...CONFIG.divisori].reverse().find(k=>g%k===0);return[{t:'tocca',id:x},{t:'tocca',id:y},{t:'dividi',d}]}}
+   return[{t:'fineFase'}]}
+  const c=fase.caselle.find(k=>s.ris[k.id]==null),r=PLUGIN.calcola(c.op,val(trova(s.expr,c.da[0])),val(trova(s.expr,c.da[1])));
+  return[{t:'tocca',id:c.id},...String(r).split('').map(k=>({t:'tasto',k})),{t:'ok'}]},
+ risolvi(expr){let s=nuovoStato(PLUGIN,0,null,0,JSON.parse(JSON.stringify(expr)));const out=[];let g=0;
+  while(!s.finito&&g++<200){for(const az of PLUGIN.mossaGiusta(s)){out.push(az);s=riduci(PLUGIN,s,az)}}return out},
+ aiuto(s,liv){const fase=PLUGIN.fasi[s.fase];
+  if(fase.tipo==='semplifica'){for(const[x,y]of fase.coppie){const a=val(trova(s.expr,x)),b=val(trova(s.expr,y)),g=gcd(a,b);
+    if(g>1)return liv===1?{k:'CERCA',dir:fase.dir}:liv===2?{k:'COPPIA',a,b}:{k:'DIVISORE',a,b,d:[2,3,5,7].find(p=>g%p===0)}}
+   return{k:'FASE_COMPLETA'}}
+  const c=fase.caselle.find(k=>s.ris[k.id]==null);return liv===1?{k:'ORIZ1'}:{k:'ORIZ2',a:val(trova(s.expr,c.da[0])),b:val(trova(s.expr,c.da[1])),parte:c.parte}},
+ spiega(fb,lang){return testoFeedback(fb,lang)}
+};
+
+/* ============ TESTI IT / FR ============ */
+const T={
+it:{titolo:'Moltiplicazione di frazioni',liv:'Livello',es:'Esercizio',di:'di',tavola:'Tavola',calc:'Calcolatrice',ripasso:'Ripasso',sigla:'Sigla',
+ fasi:{diag:'Semplifico in diagonale',vert:'Semplifico in verticale',oriz:'Moltiplico in orizzontale'},adesso:'ADESSO',fatto:'FATTO',
+ ins:{diag:['Tocca due numeri in diagonale.','Tocca il secondo numero, in diagonale.','Scegli per quale numero dividerli.'],vert:['Tocca due numeri in verticale: sopra e sotto, nella stessa frazione.','Tocca il secondo numero, sopra o sotto.','Scegli per quale numero dividerli.'],oriz:['Tocca una casella vuota del risultato.','','Scrivi il risultato e premi OK.'],fine:'Esercizio finito!'},
+ panVuoto:{diag:'Scegli due numeri in diagonale: uno sopra e uno sotto, in due frazioni diverse.',vert:'Scegli due numeri uno sopra l’altro, nella stessa frazione.',oriz:'Sopra: numeratore × numeratore. Sotto: denominatore × denominatore.'},
+ panUno:n=>`Hai scelto ${n}. Tocca l’altro numero.`,divido:(a,b)=>`Divido ${a} e ${b} per…`,nonSi:'Questi due non si semplificano',cambio:'Cambio numeri',
+ canc:'Cancella',okk:'OK',finePan:'Hai finito questo esercizio.',suLiv:n=>`Prova il livello ${n}`,chiudi:'Ho finito per oggi',
+ indietro:'Indietro',aiuto:'Aiuto',nuovo:'Nuovo esercizio',fineFase:{diag:'In diagonale ho finito',vert:'In verticale ho finito'},
+ passi:'I miei passi',passiVuoto:'Qui restano scritti i tuoi passi.',fbVuoto:'Qui compare la risposta.',noSemp:(a,b)=>`${a} e ${b}: non si semplifica`,
+ scegliSigla:'Scegli la tua sigla',inizia:'Tocca la tua sigla per iniziare.',chiudiX:'Chiudi',
+ fineTit:'Allenamento completato!',fineTxt:(n,p)=>`Hai fatto ${n} esercizi. ${p} al primo colpo. Ogni esercizio ti allena.`,chiudoQui:'Chiudo qui',continuo:'Continuo ancora',salvato:'Bravo! Per oggi hai finito.',nuovaSeduta:'Nuova seduta',ricevuta:'Ricevuta (solo per l’educatore)',
+ rip:['<b>Diagonale</b> (blu): un numero sopra e uno sotto, in due frazioni diverse. Li divido per lo stesso numero.','<b>Verticale</b> (rosso): sopra e sotto nella stessa frazione. Li divido per lo stesso numero.','<b>Orizzontale</b> (verde): sopra × sopra, sotto × sotto. Il puntino · vuol dire ×.','Quando divido: <b>barro</b> il numero vecchio e scrivo quello nuovo.'],
+ ok:{DIVISO:d=>`Giusto! ${d.a} ÷ ${d.d} = ${d.ra} e ${d.b} ÷ ${d.d} = ${d.rb}.`+(d.ancora?' Questi due si possono semplificare ancora.':''),NON_SI_SEMPLIFICA:d=>`Giusto! ${d.a} e ${d.b} non hanno divisori comuni.`,
+  FASE_FINITA:d=>d.dir==='diag'?'Giusto! In diagonale hai finito. Adesso guarda in verticale.':'Giusto! Hai semplificato tutto. Adesso moltiplica in orizzontale.',
+  PRODOTTO_GIUSTO:d=>`Giusto! ${d.a} × ${d.b} = ${d.r}.`,ESERCIZIO_FINITO:d=>`Bravo! Esercizio finito. Il risultato è ${d.rn}/${d.rd}.`},
+ err:{DIAG_COPPIA_VERTICALE:()=>'Questi due numeri sono uno sopra l’altro: è la verticale. Adesso scegli due numeri in diagonale.',
+  DIAG_COPPIA_ORIZZONTALE:()=>'Questi due numeri sono sulla stessa riga. In diagonale: uno sopra e uno sotto, in due frazioni diverse.',
+  VERT_COPPIA_DIAGONALE:()=>'Questi due numeri sono in diagonale. Adesso scegli sopra e sotto nella stessa frazione.',
+  VERT_COPPIA_ORIZZONTALE:()=>'Questi due numeri sono sulla stessa riga. In verticale: sopra e sotto nella stessa frazione.',
+  DIV_NON_ESATTA:d=>d.no.includes(1)?'Il numero 1 non si può dividere ancora. Scegli altri due numeri.':d.no.length===1?`${d.no[0]} ÷ ${d.d} non dà un numero intero. Il ${d.d} deve dividere tutti e due i numeri.`:`${d.a} e ${d.b} non si dividono per ${d.d}. Cerca un numero che divide tutti e due.`,
+  COPPIA_HA_DIVISORE:d=>`${d.a} e ${d.b} si possono semplificare: stanno nella stessa tabellina. Guarda la tavola pitagorica.`,
+  DIAG_RESTA_DIVISORE:d=>`Non hai ancora finito: in diagonale ${d.a} e ${d.b} si possono dividere per lo stesso numero.`,
+  VERT_RESTA_DIVISORE:d=>`Non hai ancora finito: in verticale ${d.a} e ${d.b} si possono dividere per lo stesso numero.`,
+  ORIZ_TROPPO_PRESTO:()=>'Il risultato si scrive alla fine. Prima semplifica, poi premi il tasto giallo.',
+  ORIZ_SOMMA_INVECE_DI_PRODOTTO:d=>`Hai fatto ${d.a} + ${d.b}. Il puntino · vuol dire ×: calcola ${d.a} × ${d.b}.`,
+  ORIZ_PRODOTTO_SBAGLIATO:d=>`${d.a} × ${d.b} non fa ${d.n}. Guarda la tavola pitagorica e riprova.`},
+ info:{NIENTE_DA_ANNULLARE:'Non c’è niente da annullare.',ANNULLATO:'Ho annullato l’ultima mossa.',TOCCA_CASELLA:'Adesso tocca una casella vuota del risultato.',SCRIVI_NUMERO:'Scrivi prima un numero.',GIA_FINITO:'Questo esercizio è finito. Premi “Nuovo esercizio”.'},
+ aiutoT:{CERCA:d=>d.dir==='diag'?'Cerca due numeri in diagonale che stanno nella stessa tabellina.':'Cerca due numeri, sopra e sotto nella stessa frazione, che stanno nella stessa tabellina.',COPPIA:d=>`Guarda ${d.a} e ${d.b}.`,DIVISORE:d=>`${d.a} e ${d.b} si dividono tutti e due per ${d.d}.`,FASE_COMPLETA:()=>'Qui non c’è più niente da semplificare. Premi il tasto giallo.',ORIZ1:()=>'Tocca una casella vuota. Sopra: numeratore × numeratore. Sotto: denominatore × denominatore.',ORIZ2:d=>`Calcola ${d.a} × ${d.b}. Puoi usare la tavola pitagorica.`},
+ giusto:'Giusto',sbagliato:'Riprova',aiutoL:'Aiuto'},
+fr:{titolo:'Multiplication de fractions',liv:'Niveau',es:'Exercice',di:'sur',tavola:'Table',calc:'Calculatrice',ripasso:'Rappel',sigla:'Code',
+ fasi:{diag:'Je simplifie en diagonale',vert:'Je simplifie à la verticale',oriz:'Je multiplie à l’horizontale'},adesso:'ICI',fatto:'FAIT',
+ ins:{diag:['Touche deux nombres en diagonale.','Touche le deuxième nombre, en diagonale.','Choisis par quel nombre les diviser.'],vert:['Touche deux nombres à la verticale : en haut et en bas, dans la même fraction.','Touche le deuxième nombre, en haut ou en bas.','Choisis par quel nombre les diviser.'],oriz:['Touche une case vide du résultat.','','Écris le résultat et appuie sur OK.'],fine:'Exercice terminé !'},
+ panVuoto:{diag:'Choisis deux nombres en diagonale : un en haut et un en bas, dans deux fractions différentes.',vert:'Choisis deux nombres l’un au-dessus de l’autre, dans la même fraction.',oriz:'En haut : numérateur × numérateur. En bas : dénominateur × dénominateur.'},
+ panUno:n=>`Tu as choisi ${n}. Touche l’autre nombre.`,divido:(a,b)=>`Je divise ${a} et ${b} par…`,nonSi:'Ces deux nombres ne se simplifient pas',cambio:'Je change de nombres',
+ canc:'Effacer',okk:'OK',finePan:'Tu as terminé cet exercice.',suLiv:n=>`Essaie le niveau ${n}`,chiudi:'J’ai fini pour aujourd’hui',
+ indietro:'Retour',aiuto:'Aide',nuovo:'Nouvel exercice',fineFase:{diag:'En diagonale, j’ai fini',vert:'À la verticale, j’ai fini'},
+ passi:'Mes étapes',passiVuoto:'Tes étapes restent écrites ici.',fbVuoto:'La réponse apparaît ici.',noSemp:(a,b)=>`${a} et ${b} : pas de simplification`,
+ scegliSigla:'Choisis ton code',inizia:'Touche ton code pour commencer.',chiudiX:'Fermer',
+ fineTit:'Entraînement terminé !',fineTxt:(n,p)=>`Tu as fait ${n} exercices. ${p} du premier coup. Chaque exercice t’entraîne.`,chiudoQui:'Je m’arrête ici',continuo:'Je continue encore',salvato:'Bravo ! Pour aujourd’hui, tu as fini.',nuovaSeduta:'Nouvelle séance',ricevuta:'Reçu (seulement pour l’éducateur)',
+ rip:['<b>Diagonale</b> (bleu) : un nombre en haut et un en bas, dans deux fractions différentes. Je les divise par le même nombre.','<b>Verticale</b> (rouge) : en haut et en bas dans la même fraction. Je les divise par le même nombre.','<b>Horizontale</b> (vert) : haut × haut, bas × bas. Le point · veut dire ×.','Quand je divise : je <b>barre</b> l’ancien nombre et j’écris le nouveau.'],
+ ok:{DIVISO:d=>`C’est juste ! ${d.a} ÷ ${d.d} = ${d.ra} et ${d.b} ÷ ${d.d} = ${d.rb}.`+(d.ancora?' On peut encore simplifier ces deux nombres.':''),NON_SI_SEMPLIFICA:d=>`C’est juste ! ${d.a} et ${d.b} n’ont pas de diviseur commun.`,
+  FASE_FINITA:d=>d.dir==='diag'?'C’est juste ! En diagonale, tu as fini. Maintenant regarde à la verticale.':'C’est juste ! Tu as tout simplifié. Maintenant multiplie à l’horizontale.',
+  PRODOTTO_GIUSTO:d=>`C’est juste ! ${d.a} × ${d.b} = ${d.r}.`,ESERCIZIO_FINITO:d=>`Bravo ! Exercice terminé. Le résultat est ${d.rn}/${d.rd}.`},
+ err:{DIAG_COPPIA_VERTICALE:()=>'Ces deux nombres sont l’un au-dessus de l’autre : c’est la verticale. Maintenant choisis deux nombres en diagonale.',
+  DIAG_COPPIA_ORIZZONTALE:()=>'Ces deux nombres sont sur la même ligne. En diagonale : un en haut et un en bas, dans deux fractions différentes.',
+  VERT_COPPIA_DIAGONALE:()=>'Ces deux nombres sont en diagonale. Maintenant choisis en haut et en bas dans la même fraction.',
+  VERT_COPPIA_ORIZZONTALE:()=>'Ces deux nombres sont sur la même ligne. À la verticale : en haut et en bas dans la même fraction.',
+  DIV_NON_ESATTA:d=>d.no.includes(1)?'Le nombre 1 ne peut plus être divisé. Choisis deux autres nombres.':d.no.length===1?`${d.no[0]} ÷ ${d.d} ne donne pas un nombre entier. Le ${d.d} doit diviser les deux nombres.`:`${d.a} et ${d.b} ne se divisent pas par ${d.d}. Cherche un nombre qui divise les deux.`,
+  COPPIA_HA_DIVISORE:d=>`${d.a} et ${d.b} peuvent se simplifier : ils sont dans la même table. Regarde la table de multiplication.`,
+  DIAG_RESTA_DIVISORE:d=>`Tu n’as pas encore fini : en diagonale, ${d.a} et ${d.b} peuvent être divisés par le même nombre.`,
+  VERT_RESTA_DIVISORE:d=>`Tu n’as pas encore fini : à la verticale, ${d.a} et ${d.b} peuvent être divisés par le même nombre.`,
+  ORIZ_TROPPO_PRESTO:()=>'Le résultat s’écrit à la fin. D’abord simplifie, puis appuie sur le bouton jaune.',
+  ORIZ_SOMMA_INVECE_DI_PRODOTTO:d=>`Tu as fait ${d.a} + ${d.b}. Le point · veut dire × : calcule ${d.a} × ${d.b}.`,
+  ORIZ_PRODOTTO_SBAGLIATO:d=>`${d.a} × ${d.b} ne fait pas ${d.n}. Regarde la table de multiplication et réessaie.`},
+ info:{NIENTE_DA_ANNULLARE:'Il n’y a rien à annuler.',ANNULLATO:'J’ai annulé la dernière étape.',TOCCA_CASELLA:'Maintenant touche une case vide du résultat.',SCRIVI_NUMERO:'Écris d’abord un nombre.',GIA_FINITO:'Cet exercice est terminé. Appuie sur « Nouvel exercice ».'},
+ aiutoT:{CERCA:d=>d.dir==='diag'?'Cherche deux nombres en diagonale qui sont dans la même table.':'Cherche deux nombres, en haut et en bas dans la même fraction, qui sont dans la même table.',COPPIA:d=>`Regarde ${d.a} et ${d.b}.`,DIVISORE:d=>`${d.a} et ${d.b} se divisent tous les deux par ${d.d}.`,FASE_COMPLETA:()=>'Ici, il n’y a plus rien à simplifier. Appuie sur le bouton jaune.',ORIZ1:()=>'Touche une case vide. En haut : numérateur × numérateur. En bas : dénominateur × dénominateur.',ORIZ2:d=>`Calcule ${d.a} × ${d.b}. Tu peux utiliser la table de multiplication.`},
+ giusto:'Juste',sbagliato:'Réessaie',aiutoL:'Aide'}};
+/* francese: spazio non separabile prima di : ! ? » e dopo « */
+(function nb(o){for(const k in o){const v=o[k],f=x=>typeof x==='string'?x.replace(/ ([:!?»])/g,'\u00a0$1').replace(/« /g,'«\u00a0'):x;
+ if(typeof v==='string')o[k]=f(v);else if(typeof v==='function')o[k]=(...a)=>f(v(...a));else if(v&&typeof v==='object')nb(v)}})(T.fr);
+function testoFeedback(fb,lang){const L=T[lang]||T.it;if(!fb)return'';
+ if(fb.tipo==='ok')return L.ok[fb.codice](fb.dati);if(fb.tipo==='err')return L.err[fb.codice](fb.dati);
+ if(fb.tipo==='aiuto')return L.aiutoT[fb.dati.k](fb.dati);return L.info[fb.codice]||''}
+
+/* ============ 4. REGISTRO E CONSEGNA (schema token-v1) ============ */
+function codiceCasuale(n,rng){const abc='ABCDEFGHJKMNPQRSTUVWXYZ23456789';let o='';
+ if(!rng&&G.crypto&&G.crypto.getRandomValues){const b=new Uint8Array(n);G.crypto.getRandomValues(b);for(const x of b)o+=abc[x%abc.length];return o}
+ rng=rng||Math.random;for(let i=0;i<n;i++)o+=abc[Math.floor(rng()*abc.length)];return o}
+function nuovoRegistro(sigla,lingua,ora,rng){return{codice:codiceCasuale(16,rng),sigla,lingua,app:CONFIG.app,versione:CONFIG.versione,inizio:ora,fine:null,esercizi:[]}}
+function registraEsercizio(reg,s,completato){reg.esercizi.push({argomento:s.argomento,tipologia:s.expr.tipologia,livello:s.livello,abilita:s.expr.abilita.slice(),
+ esito:!completato?'non_completato':s.stat.errori?'con_errori':'primo_tentativo',errori:s.stat.errori,codiciErrore:s.stat.codici.slice(),aiuti:s.stat.aiuti,annulla:s.stat.annulla})}
+function costruisciRicevuta(reg){const e=reg.esercizi,c=k=>e.filter(x=>x.esito===k).length,sum=k=>e.reduce((t,x)=>t+x[k],0);
+ return{schema:'token-v1',seduta:{codice:reg.codice,sigla:reg.sigla,app:reg.app,versione:reg.versione,lingua:reg.lingua,inizio:reg.inizio,fine:reg.fine},
+  riepilogo:{esercizi:e.length,primo_tentativo:c('primo_tentativo'),con_errori:c('con_errori'),non_completato:c('non_completato'),errori:sum('errori'),aiuti:sum('aiuti'),annulla:sum('annulla')},
+  esercizi:e.map(x=>({argomento:x.argomento,tipologia:x.tipologia,livello:x.livello,abilita:x.abilita.slice(),esito:x.esito,errori:x.errori,codiciErrore:x.codiciErrore.slice(),aiuti:x.aiuti,annulla:x.annulla}))}}
+function validaRicevuta(r){const E=[],str=v=>typeof v==='string'&&v.length>0,int=v=>Number.isInteger(v)&&v>=0,iso=v=>str(v)&&!isNaN(Date.parse(v));
+ if(!r||r.schema!=='token-v1')return['schema'];const s=r.seduta||{},p=r.riepilogo||{};
+ if(!str(s.codice)||s.codice.length<12)E.push('seduta.codice');['sigla','app','versione','lingua'].forEach(k=>str(s[k])||E.push('seduta.'+k));['inizio','fine'].forEach(k=>iso(s[k])||E.push('seduta.'+k));
+ ['esercizi','primo_tentativo','con_errori','non_completato','errori','aiuti','annulla'].forEach(k=>int(p[k])||E.push('riepilogo.'+k));
+ if(!Array.isArray(r.esercizi))return E.concat('esercizi');if(p.esercizi!==r.esercizi.length)E.push('riepilogo.esercizi≠');
+ r.esercizi.forEach((x,i)=>{const q='esercizi['+i+'].';['argomento','tipologia'].forEach(k=>str(x[k])||E.push(q+k));[1,2,3].includes(x.livello)||E.push(q+'livello');
+  ['primo_tentativo','con_errori','non_completato'].includes(x.esito)||E.push(q+'esito');['errori','aiuti','annulla'].forEach(k=>int(x[k])||E.push(q+k));
+  Array.isArray(x.abilita)&&x.abilita.length&&x.abilita.every(a=>PLUGIN.etichetteAbilita.includes(a))||E.push(q+'abilita');
+  Array.isArray(x.codiciErrore)&&x.codiciErrore.length===x.errori&&x.codiciErrore.every(a=>PLUGIN.codiciErrore.includes(a))||E.push(q+'codiciErrore');
+  if(x.esito==='primo_tentativo'&&x.errori)E.push(q+'esito/errori');Object.keys(x).some(k=>/tempo|durata|secondi/.test(k))&&E.push(q+'tempo')});
+ return E}
+/* Fase 1: consegna provvisoria, nessun invio. In Fase 2 si sostituisce solo questo oggetto. */
+const Consegna={deposita(ricevuta){return Promise.resolve({ok:true,codice:null,provvisoria:true})}};
+
+G.BANCO={CONFIG,PLUGIN,T,gcd,val,trova,celle,rngSeme,nuovoStato,riduci,analizza,testoFeedback,nuovoRegistro,registraEsercizio,costruisciRicevuta,validaRicevuta,Consegna};
+if(typeof document==='undefined')return;
+
+/* ============ 3. VIEW: render(stato) ridisegna tutto in un solo contenitore ============ */
+const P=PLUGIN,DIR={diag:'#1D4ED8',vert:'#C81E1E',oriz:'#15803D'},TINT={diag:'#E3EBFD',vert:'#FCE4E4',oriz:'#DDF3E4'};
+const IC={
+ diag:c=>`<svg width="24" height="24" viewBox="0 0 26 26" fill="none" stroke="${c||DIR.diag}" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 5l16 16M21 5L5 21"/></svg>`,
+ vert:c=>`<svg width="24" height="24" viewBox="0 0 26 26" fill="none" stroke="${c||DIR.vert}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 4v18M8 8l5-5 5 5M8 18l5 5 5-5"/></svg>`,
+ oriz:c=>`<svg width="24" height="24" viewBox="0 0 26 26" fill="none" stroke="${c||DIR.oriz}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h20M18 8l5 5-5 5"/></svg>`,
+ tav:'<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="16" height="16" rx="2"/><path d="M2 7.5h16M2 12.5h16M7.5 2v16M12.5 2v16"/></svg>',
+ calc:'<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="1.5" width="14" height="17" rx="2"/><path d="M6 5.5h8M6.5 10h.01M10 10h.01M13.5 10h.01M6.5 14h.01M10 14h.01M13.5 14h.01"/></svg>',
+ libro:'<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M10 4.5C8 3 5 3 2.5 3.5v12C5 15 8 15 10 16.5c2-1.5 5-1.5 7.5-1v-12C15 3 12 3 10 4.5zM10 4.5v12"/></svg>',
+ ok:'<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#2F7D52" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg>',
+ ko:'<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#A8403F" stroke-width="3.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+ help:'<svg width="26" height="26" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="9"/><path d="M8.5 8.5a2.5 2.5 0 114 2c-1 .7-1.5 1.2-1.5 2.3M11 16h.01"/></svg>',
+ undo:'<svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4L3 9l5 5M3 9h10a5 5 0 010 10h-3"/></svg>',
+ av:'<svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11h16M13 5l6 6-6 6"/></svg>'};
+const A={lang:'it',livello:1,sigla:null,reg:null,s:null,epoca:0,serie:0,fresh:false,avvisoFine:false,chiusa:false,ricevuta:null,
+ ui:{ov:'sigla',dr:null,tav:null,calc:{acc:null,op:null,cur:'',disp:'0'}}};
+try{const m=JSON.parse(localStorage.getItem('frazioni-motore-v1'));if(m){if(T[m.lang])A.lang=m.lang;if([1,2,3].includes(m.livello))A.livello=m.livello}}catch(e){}
+const ricorda=()=>{try{localStorage.setItem('frazioni-motore-v1',JSON.stringify({lang:A.lang,livello:A.livello}))}catch(e){}};
+let prova=CONFIG.modoProva;try{if(/[?&]prova=1/.test(location.search))prova=true}catch(e){}
+const rng=Math.random,root=document.getElementById('app'),adesso=()=>new Date().toISOString();
+const completati=()=>A.reg?A.reg.esercizi.filter(e=>e.esito!=='non_completato').length:0;
+/* ritardi futuri: un timer di un esercizio vecchio non può toccare quello nuovo */
+function dopo(ms,fn){const ep=A.epoca;return setTimeout(()=>{if(ep===A.epoca)fn()},ms)}
+G.BANCO.dopo=dopo;G.BANCO.A=A;
+
+function scena(s,L){const fase=P.fasi[s.fase],tipo=s.finito?'fine':fase.tipo,dir=fase.dir,cs=celle(s.expr),X=[200,440];
+ const maxN=Math.max(2,...cs.map(c=>c.sostituitoDa.length)),H=74+(maxN-1)*34+68,pos={};let o='',fr='';
+ const barr=(x,y,fs,v,d)=>{const w=fs*.3*String(v).length+7,h=fs*.36;return`<text class="old" x="${x}" y="${y}" font-size="${fs}">${v}</text><line x1="${x-w}" y1="${y+h}" x2="${x+w}" y2="${y-h}" stroke="${DIR[d]}" stroke-width="${fs>40?5:3}" stroke-linecap="round"/>`};
+ const tag=(x,y,fs,r)=>`<text x="${x}" y="${y}" font-size="${fs}" style="fill:${DIR[r.dir]}">÷${r.divisore}</text>`;
+ const btn=(id,x,y,w,h,fs,v,tocc,sel,hot,lab)=>`<g class="cl${sel?' sel':''}${hot?' hot':''}${tocc?'':' off'}" style="--c:${DIR[dir]};--t:${TINT[dir]}"${tocc?` data-a="tocca" data-id="${id}" tabindex="0" role="button" aria-pressed="${!!sel}" aria-label="${lab}"`:''}><rect x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="12"/><text x="${x}" y="${y}" font-size="${fs}">${v}</text></g>`;
+ cs.forEach(c=>{const fi=+c.id[1],x=X[fi],sg=c.ruolo==='num'?-1:1,n=c.sostituitoDa.length,side=fi?1:-1,tocc=tipo==='semplifica',sel=s.sel.includes(c.id);
+  if(!n){pos[c.id]={x,y:sg*40};fr+=btn(c.id,x,sg*40,88,66,56,c.valore,tocc,sel,0,c.valore)}
+  else{fr+=barr(x,sg*40,56,c.valore,c.sostituitoDa[0].dir);
+   c.sostituitoDa.forEach((r,j)=>{if(j<n-1){const y=sg*(74+j*34+17);fr+=barr(x,y,26,r.valore,c.sostituitoDa[j+1].dir)+tag(x+side*46,y,13,r)}
+    else{const y=sg*(74+j*34+34);pos[c.id]={x,y};fr+=btn(c.id,x,y,76,58,42,r.valore,tocc,sel,0,r.valore)+tag(x+side*64,y,17,r)}})}});
+ const RX=606,slot={rn:-40,rd:40};
+ /* frecce: disegnate una volta, con coordinate della scena */
+ if(tipo==='semplifica'&&s.sel.length===2){const p=pos[s.sel[0]],q=pos[s.sel[1]];
+  if(dir==='diag'){const l=Math.hypot(q.x-p.x,q.y-p.y),ux=(q.x-p.x)/l,uy=(q.y-p.y)/l;o+=`<line x1="${p.x+ux*50}" y1="${p.y+uy*50}" x2="${q.x-ux*50}" y2="${q.y-uy*50}" stroke="${DIR.diag}" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 13"/>`}
+  else{const i=p.x<320?1:-1;o+=`<path d="M${p.x+i*44} ${p.y}Q${p.x+i*104} 0 ${q.x+i*44} ${q.y}" fill="none" stroke="${DIR.vert}" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 13"/>`}}
+ if(tipo==='calcola'&&s.sel.length){const c=fase.caselle.find(k=>k.id===s.sel[0]),p=pos[c.da[0]],q=pos[c.da[1]],y=slot[c.id];
+  o+=`<path d="M${p.x+46} ${p.y}L${q.x-46} ${q.y}M${q.x+46} ${q.y}L${RX-44} ${y}" fill="none" stroke="${DIR.oriz}" stroke-width="5" stroke-linecap="round" marker-end="url(#fr)"/>`}
+ o+=`<rect x="152" y="-3" width="96" height="6" rx="3" class="ink"/><rect x="392" y="-3" width="96" height="6" rx="3" class="ink"/><circle cx="320" cy="0" r="7" class="ink"/><rect x="524" y="-11" width="32" height="6" rx="3" class="ink"/><rect x="524" y="5" width="32" height="6" rx="3" class="ink"/><rect x="574" y="-3" width="64" height="6" rx="3" class="ink"/>`+fr;
+ ['rn','rd'].forEach(id=>{const y=slot[id],v=s.ris[id];
+  if(v!=null)o+=`<text x="${RX}" y="${y}" font-size="46" style="fill:${DIR.oriz}">${v}</text>`;
+  else{const sel=s.sel[0]===id;o+=`<g class="cl${sel?' sel':''}${tipo==='calcola'?' hot':''}" style="--c:${DIR.oriz};--t:${TINT.oriz}" data-a="tocca" data-id="${id}" tabindex="0" role="button" aria-label="${id==='rn'?'risultato sopra':'risultato sotto'}"><rect x="${RX-32}" y="${y-31}" width="64" height="62" rx="12"/><text x="${RX}" y="${y}" font-size="${sel&&s.input.length>2?28:38}">${sel?(s.input||'?'):''}</text></g>`}});
+ const e=s.expr.frazioni;
+ return`<svg viewBox="0 ${-H} 650 ${2*H}" preserveAspectRatio="xMidYMid meet" role="group" aria-label="${e[0].num.valore}/${e[0].den.valore} · ${e[1].num.valore}/${e[1].den.valore}"><defs><marker id="fr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="${DIR.oriz}"/></marker></defs>${o}</svg>`}
+
+function pannello(s,L){const fase=P.fasi[s.fase],dir=fase.dir;
+ if(s.finito){const su=A.serie>=CONFIG.serieSuggerimento&&A.livello<3;
+  return`<h2>${L.finePan}</h2><p style="font-size:30px;font-weight:700;color:${DIR.oriz}">= ${s.ris.rn}/${s.ris.rd}</p>${su?`<button class="wide" data-a="livello" data-v="${A.livello+1}">${L.suLiv(A.livello+1)}</button>`:''}${completati()>=CONFIG.minEsercizi&&!A.chiusa?`<button class="wide" data-a="fine">${L.chiudi}</button>`:''}`}
+ if(fase.tipo==='semplifica'){
+  if(s.sel.length===2){const a=val(trova(s.expr,s.sel[0])),b=val(trova(s.expr,s.sel[1]));
+   return`<h2>${L.divido(`<span style="color:${DIR[dir]}">${a}</span>`,`<span style="color:${DIR[dir]}">${b}</span>`)}</h2><div class="grid3">${CONFIG.divisori.map(d=>`<button class="k" data-a="dividi" data-v="${d}">${d}</button>`).join('')}</div><button class="wide" data-a="nonSemplifica">${L.nonSi}</button><button class="lnk" data-a="deseleziona">${L.cambio}</button>`}
+  if(s.sel.length===1)return`<h2>${L.panUno(val(trova(s.expr,s.sel[0])))}</h2><button class="lnk" data-a="deseleziona">${L.cambio}</button>`;
+  return`<p>${L.panVuoto[dir]}</p>`}
+ if(s.sel.length){const c=fase.caselle.find(k=>k.id===s.sel[0]),a=val(trova(s.expr,c.da[0])),b=val(trova(s.expr,c.da[1]));
+  return`<div class="disp"><span>${a} ${c.op} ${b} =</span><span style="color:${DIR.oriz}">${s.input||'?'}</span></div><div class="grid3">${[1,2,3,4,5,6,7,8,9].map(k=>`<button class="k" data-a="tasto" data-v="${k}">${k}</button>`).join('')}<button class="k" style="font-size:14px" data-a="tasto" data-v="canc">${L.canc}</button><button class="k" data-a="tasto" data-v="0">0</button><button class="k" style="background:var(--main)" data-a="ok">${L.okk}</button></div>`}
+ return`<p>${L.panVuoto.oriz}</p>`}
+
+function overlay(L){const u=A.ui;
+ if(u.ov==='sigla')return`<div class="ov"><div class="card" role="dialog" aria-label="${L.scegliSigla}"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h2>${L.scegliSigla}</h2>${lingua()}</div><p>${L.inizia}</p><div class="sig">${CONFIG.sigle.map(x=>`<button class="wide" data-a="sigla" data-v="${x}"><b>${x}</b></button>`).join('')}</div></div></div>`;
+ if(u.ov==='ripasso')return`<div class="ov"><div class="card" role="dialog" aria-label="${L.ripasso}"><h2>${L.ripasso}</h2><ol class="rip" style="margin:0;padding-left:22px">${L.rip.map((t,i)=>`<li>${i<3?IC[['diag','vert','oriz'][i]]()+' ':''}${t}</li>`).join('')}</ol><button class="bt main" style="margin:0" data-a="chiudiOv">${L.chiudiX}</button></div></div>`;
+ if(u.ov==='fine'){const n=completati(),p=A.reg.esercizi.filter(e=>e.esito==='primo_tentativo').length;
+  return`<div class="ov"><div class="card" role="dialog" aria-label="${L.fineTit}">${IC.ok}<h2>${L.fineTit}</h2><p>${L.fineTxt(n,p)}</p>${A.chiusa?`<p><b>${L.salvato}</b></p>${prova&&A.ricevuta?`<p style="font-size:14px">${L.ricevuta}</p><pre>${JSON.stringify(A.ricevuta,null,1)}</pre>`:''}<button class="bt main" style="margin:0" data-a="nuovaSeduta">${L.nuovaSeduta}</button>`:`<div class="bar"><button class="bt main" style="margin:0" data-a="chiudiSeduta">${L.chiudoQui}</button><button class="bt out" data-a="chiudiOv">${L.continuo}</button></div>`}</div></div>`}
+ return''}
+function cassetto(L){const u=A.ui;if(!u.dr)return'';
+ const top=t=>`<div class="top"><span>${t}</span><button class="tb" data-a="dr" data-v="${u.dr}" aria-label="${L.chiudiX}">✕</button></div>`;
+ if(u.dr==='tav'){let h='<tr><th>×</th>';for(let c=1;c<=10;c++)h+=`<th>${c}</th>`;h+='</tr>';
+  for(let r=1;r<=10;r++){h+=`<tr><th>${r}</th>`;for(let c=1;c<=10;c++){const t=u.tav,k=t&&t[0]===r&&t[1]===c?'x':t&&(t[0]===r&&c<t[1]||t[1]===c&&r<t[0])?'h':'';h+=`<td class="${k}" data-a="tav" data-v="${r},${c}">${r*c}</td>`}h+='</tr>'}
+  return`<div class="dr">${top(L.tavola)}<table class="tav">${h}</table></div>`}
+ return`<div class="dr" style="width:300px">${top(L.calc)}<div class="disp" style="justify-content:flex-end;padding:0 12px">${u.calc.disp}</div><div class="ck">${['7','8','9','÷','4','5','6','×','1','2','3','−','C','0','=','+'].map(k=>`<button class="k" data-a="ck" data-v="${k}">${k}</button>`).join('')}</div></div>`}
+const lingua=()=>`<span class="seg" role="group" aria-label="Lingua / Langue">${['it','fr'].map(l=>`<button class="${A.lang===l?'on':''}" data-a="lang" data-v="${l}" aria-pressed="${A.lang===l}">${l.toUpperCase()}</button>`).join('')}</span>`;
+
+let tastiera=false;
+function render(){const L=T[A.lang],s=A.s;document.documentElement.lang=A.lang;
+ const foc=document.activeElement&&document.activeElement.getAttribute&&document.activeElement.getAttribute('data-a')?[document.activeElement.getAttribute('data-a'),document.activeElement.getAttribute('data-id')||document.activeElement.getAttribute('data-v')||'']:null;
+ if(!s){root.innerHTML=`<div class="hd"><h1>${L.titolo}</h1></div>`+overlay(L);return}
+ const fase=P.fasi[s.fase],dir=fase.dir,n=completati(),k=n+(s.finito?0:1),tot=Math.max(CONFIG.minEsercizi,k);
+ let dots='';for(let i=1;i<=Math.min(tot,20);i++)dots+=`<i class="${i<=n?'f':i===k?'c':''}"></i>`;
+ const fb=s.fb,fbt=fb?fb.tipo:'',fresh=A.fresh&&fb?' fresh':'',scF=A.fresh&&fb?(fbt==='ok'?' fresh-ok':fbt==='err'?' fresh-err':''):'';
+ const insK=s.finito?L.ins.fine:L.ins[dir][Math.min(2,fase.tipo==='calcola'?(s.sel.length?2:0):s.sel.length)];
+ const chips=s.passi.filter(p=>p.tipo!=='fase').map((p,i)=>`<span class="chip" style="--c:${DIR[p.dir]}">${IC[p.dir]().replace(/width="24" height="24"/,'width="16" height="16"')}<b>${i+1}</b> ${p.tipo==='div'?`${p.a}, ${p.b} ÷ ${p.d} → <b>${p.ra}</b>, <b>${p.rb}</b>`:p.tipo==='no'?L.noSemp(p.a,p.b):`${p.a} ${p.op} ${p.b} = <b>${p.r}</b>`}</span>`).join('');
+ root.innerHTML=`<div class="hd"><div><h1>${L.titolo}</h1><div class="sub"><span>${L.sigla}: <b>${A.sigla}</b> · ${L.es} ${k}${n<CONFIG.minEsercizi?` ${L.di} ${CONFIG.minEsercizi}`:''}</span><span class="dots" aria-hidden="true">${dots}</span></div></div>
+ <div class="tools"><span class="seg" role="group" aria-label="${L.liv}"><span>${L.liv}</span>${[1,2,3].map(v=>`<button class="${A.livello===v?'on':''}" data-a="livello" data-v="${v}" aria-pressed="${A.livello===v}">${v}</button>`).join('')}</span>
+ <button class="tb${A.ui.dr==='tav'?' on':''}" data-a="dr" data-v="tav" aria-label="${L.tavola}">${IC.tav}<span class="lb">${L.tavola}</span></button><button class="tb${A.ui.dr==='calc'?' on':''}" data-a="dr" data-v="calc" aria-label="${L.calc}">${IC.calc}<span class="lb">${L.calc}</span></button><button class="tb" data-a="ripasso" aria-label="${L.ripasso}">${IC.libro}<span class="lb">${L.ripasso}</span></button>${lingua()}</div></div>
+ <div class="phs">${P.fasi.map((f,i)=>`<div class="ph${!s.finito&&i===s.fase?' on':''}${i<s.fase||s.finito?' done':''}" style="--c:${DIR[f.dir]};--t:${TINT[f.dir]}">${IC[f.dir]()}<span>${i+1}</span><span class="lb">· ${L.fasi[f.dir]}</span>${!s.finito&&i===s.fase?`<small>${L.adesso}</small>`:i<s.fase||s.finito?`<small>✓ ${L.fatto}</small>`:''}</div>`).join('')}</div>
+ <div class="ins">${insK}</div>
+ <div class="mid"><div class="scn${scF}">${scena(s,L)}</div><div class="pan" style="--c:${s.finito?DIR.oriz:s.sel.length?DIR[dir]:'#E3D3CF'}">${pannello(s,L)}</div></div>
+ <div class="fb ${fbt}${fresh}" role="status" aria-live="polite">${fb?`${fbt==='ok'?IC.ok:fbt==='err'?IC.ko:fbt==='aiuto'?IC.help:''}<span>${fbt==='err'?`<b>${L.sbagliato}.</b> `:fbt==='aiuto'?`<b>${L.aiutoL}:</b> `:''}${testoFeedback(fb,A.lang)}</span>`:L.fbVuoto}</div>
+ <div class="qd"><b class="t">${L.passi}</b><div class="chips">${chips||`<span style="color:var(--mut);font-size:15px">${L.passiVuoto}</span>`}</div></div>
+ <div class="bar"><button class="bt sec" data-a="annulla">${IC.undo}${L.indietro}</button><button class="bt help" data-a="aiuto">${IC.help}${L.aiuto}</button>${s.finito?`<button class="bt main" data-a="nuovo">${L.nuovo}${IC.av}</button>`:`<button class="bt out" data-a="nuovo">${L.nuovo}</button>${fase.tipo==='semplifica'?`<button class="bt main" data-a="fineFase">${L.fineFase[dir]}${IC.av}</button>`:''}`}</div>`+cassetto(L)+overlay(L);
+ A.fresh=false;
+ if(foc&&tastiera){const el=[...root.querySelectorAll(`[data-a="${foc[0]}"]`)].find(e=>(e.getAttribute('data-id')||e.getAttribute('data-v')||'')===foc[1]);if(el)try{el.focus({preventScroll:true})}catch(e){}}}
+
+function chiudiEsercizio(completato){const s=A.s;if(!s||s.registrato)return;if(!completato&&!(s.stat.mosse||s.stat.errori||s.stat.aiuti))return;
+ s.registrato=true;registraEsercizio(A.reg,s,completato);A.serie=completato&&!s.stat.errori?A.serie+1:0}
+function nuovoEsercizio(){chiudiEsercizio(false);A.epoca++;A.s=nuovoStato(P,A.livello,rng,A.epoca)}
+function azione(az){A.s=riduci(P,A.s,az);A.fresh=true;
+ if(A.s.finito&&!A.s.registrato){chiudiEsercizio(true);if(completati()>=CONFIG.minEsercizi&&!A.avvisoFine){A.avvisoFine=true;A.ui.ov='fine'}}}
+function calcolatrice(k){const c=A.ui.calc,f=(a,o,b)=>o==='+'?a+b:o==='−'?a-b:o==='×'?a*b:b===0?NaN:a/b,mostra=v=>isFinite(v)?String(Math.round(v*1e6)/1e6):'—';
+ if(k==='C'){A.ui.calc={acc:null,op:null,cur:'',disp:'0'};return}
+ if(/\d/.test(k)){if(c.cur.length<9)c.cur=(c.cur==='0'?'':c.cur)+k;c.disp=c.cur;return}
+ const v=c.cur===''?null:+c.cur;
+ if(c.op&&v!=null&&c.acc!=null)c.acc=f(c.acc,c.op,v);else if(v!=null)c.acc=v;
+ c.cur='';c.op=k==='='?null:k;c.disp=c.acc==null?'0':mostra(c.acc)}
+function gestisci(el){const a=el.getAttribute('data-a'),v=el.getAttribute('data-v'),u=A.ui;
+ switch(a){
+  case'sigla':A.sigla=v;A.reg=nuovoRegistro(v,A.lang,adesso());A.serie=0;A.avvisoFine=false;A.chiusa=false;A.ricevuta=null;A.s=null;nuovoEsercizio();u.ov=null;break;
+  case'lang':A.lang=v;if(A.reg)A.reg.lingua=v;ricorda();break;
+  case'livello':A.livello=+v;A.serie=0;ricorda();nuovoEsercizio();break;
+  case'dr':u.dr=u.dr===v?null:v;break;
+  case'tav':u.tav=v.split(',').map(Number);break;
+  case'ck':calcolatrice(v);break;
+  case'ripasso':u.ov='ripasso';break;
+  case'chiudiOv':u.ov=null;break;
+  case'fine':u.ov='fine';break;
+  case'chiudiSeduta':chiudiEsercizio(false);A.reg.fine=adesso();A.ricevuta=costruisciRicevuta(A.reg);A.chiusa=true;Consegna.deposita(A.ricevuta);break;
+  case'nuovaSeduta':A.s=null;A.sigla=null;A.reg=null;u.ov='sigla';u.dr=null;break;
+  case'nuovo':nuovoEsercizio();break;
+  case'tocca':azione({t:'tocca',id:el.getAttribute('data-id')});break;
+  case'dividi':azione({t:'dividi',d:+v});break;
+  case'tasto':azione({t:'tasto',k:v});break;
+  default:azione({t:a})}
+ render()}
+root.addEventListener('pointerdown',()=>{tastiera=false});root.addEventListener('keydown',()=>{tastiera=true},true);
+root.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(el&&root.contains(el))gestisci(el)});
+root.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('g[data-a]')){e.preventDefault();gestisci(e.target)}});
+render();
+})(typeof window!=='undefined'?window:globalThis);
+</script></body></html>
