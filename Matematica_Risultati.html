@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Risultati</title>
+<style>
+:root{--bg:#F5F3EE;--surf:#FFFFFF;--ink:#1F2429;--mut:#61676D;--line:#E2DED5;--soft:#EEEBE4;--div:#2E5AA8;--divt:#E8EEF8;--mul:#B0502B;--ok:#2F7A4D;--okbg:#E6F2EA;--ko:#B03A36;--kobg:#F8E4E2}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg)}
+body{color:var(--ink);font:16px/1.45 Verdana,Geneva,sans-serif}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,input:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--div);outline-offset:2px}
+#app{max-width:980px;margin:0 auto;padding:16px 18px 40px;display:flex;flex-direction:column;gap:14px}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.hd h1{margin:0;font-size:20px}
+.sub{font-size:13px;color:var(--mut);margin-top:2px}
+.tools{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.seg{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:20px;background:var(--surf);height:40px;padding:3px;gap:2px}
+.seg button{height:32px;min-width:34px;padding:0 10px;border:0;border-radius:16px;background:none;font-size:14px}
+.seg button.on{background:var(--ink);color:#fff;font-weight:700}
+.bt{min-height:42px;padding:0 16px;font-size:14px;border-radius:21px;border:1px solid var(--line);background:var(--surf);display:inline-flex;align-items:center;gap:8px}
+.bt.pri{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:700}
+.bt.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.bt.dan{color:var(--ko);border-color:var(--kobg)}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:18px;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.card h2{margin:0;font-size:16px}
+.card p{margin:0}
+.mut{color:var(--mut);font-size:14px}
+textarea{width:100%;min-height:70px;resize:vertical;border:1px solid var(--line);border-radius:12px;padding:10px;font:13px/1.4 Menlo,Consolas,monospace;background:var(--bg)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.msg{font-size:14px;padding:8px 12px;border-radius:10px}
+.msg.ok{background:var(--okbg);color:#1D4E31}.msg.ko{background:var(--kobg);color:#7A2522}.msg.in{background:var(--soft)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{min-height:42px;padding:0 16px;border-radius:21px;border:1px solid var(--line);background:var(--surf);font-weight:700;font-size:15px}
+.chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:14px}
+svg{width:100%;height:auto;display:block}
+svg text{font-family:Verdana,Geneva,sans-serif}
+.kpi{display:flex;gap:10px;flex-wrap:wrap}
+.kpi div{flex:1;min-width:120px;background:var(--bg);border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font-size:24px}.kpi span{font-size:12px;color:var(--mut)}
+.leg{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mut)}
+.leg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{text-align:left;font-weight:400;color:var(--mut);font-size:12px;letter-spacing:.04em;text-transform:uppercase;padding:6px 8px;border-bottom:1px solid var(--line)}
+td{padding:9px 8px;border-bottom:1px solid var(--soft)}
+tr.cl{cursor:pointer}tr.cl:hover td{background:var(--bg)}
+.v{font-weight:700}.v.ok{color:var(--ok)}.v.ko{color:var(--ko)}
+.bars div{display:grid;grid-template-columns:minmax(120px,190px) 1fr 40px;gap:10px;align-items:center;margin:6px 0;font-size:14px}
+.bars span.b{height:14px;border-radius:7px;background:var(--mul);display:block}
+.bars span.tr{background:var(--soft);border-radius:7px;display:block}
+.tw{overflow-x:auto}
+.ov{position:fixed;inset:0;background:rgba(31,36,41,.42);display:flex;align-items:center;justify-content:center;padding:14px;z-index:5}
+.ov .card{max-width:420px;width:100%;box-shadow:0 12px 40px rgba(0,0,0,.18)}
+input.pin{height:46px;border:1px solid var(--line);border-radius:12px;padding:0 12px;font-size:20px;letter-spacing:.3em;width:100%;background:var(--bg)}
+.x{border:0;background:none;color:var(--mut);min-width:36px;min-height:36px;font-size:16px}
+@media(max-width:560px){#app{padding:12px}.bars div{grid-template-columns:110px 1fr 30px}}
+</style></head><body><div id="app"></div>
+<script>
+(function(G){'use strict';
+/* ================= DATI DELL'APP ================= */
+const APP_ID='risultati',VERSIONE='1.0.1';   /* questa app non invia report: legge i codici delle altre */
+/* ================= CONFIGURAZIONE ================= */
+const CONFIG={
+ chiave:'didattigame-risultati-v1',  /* uguale nelle app che producono i codici */
+ pinDocente:'2468',                  /* cambialo: serve solo a non mostrare tutta la classe agli alunni */
+ soglia:6
+};
+/* Registro delle app che producono codici. Per una nuova app si aggiunge una voce: codici e fasi solo in fondo, mai riordinati. */
+const APPS={
+ 'frazioni-somma':{titolo:{it:'Somma e sottrazione di frazioni',fr:'Addition et soustraction de fractions'},
+  codici:['SEGNO_SBAGLIATO','MCM_SOMMA_DENOMINATORI','MCM_NON_MINIMO','MCM_NON_COMUNE','QUOZIENTE_SBAGLIATO','NUM_SOMMA_INVECE_DI_PRODOTTO','NUM_PRODOTTO_SBAGLIATO','RIS_OPERAZIONE_SBAGLIATA','RIS_CALCOLO_SBAGLIATO','DIV_NON_ESATTA','COPPIA_HA_DIVISORE','RIS_RESTA_DIVISORE','FUORI_ORDINE'],
+  fase:['mcm','mcm','mcm','mcm','num','num','num','calc','calc','semp','semp','semp',null],
+  fasi:{it:{mcm:'Denominatore comune',num:'Nuovi numeratori',calc:'Calcolo sopra la linea',semp:'Semplificazione'},fr:{mcm:'Dénominateur commun',num:'Nouveaux numérateurs',calc:'Calcul au-dessus de la barre',semp:'Simplification'}}}
+};
+const T={
+it:{tit:'Risultati',sub:'I codici delle app di matematica, in un grafico.',agg:'Aggiungi un codice',aggP:'Incolla qui uno o più codici (iniziano con DG2.)',carica:'Carica',
+ car:(n,d,x)=>[n?`${n} ${n===1?'risultato aggiunto':'risultati aggiunti'}.`:'',d?`${d} già presenti.`:'',x?`${x} non validi: controlla di averli copiati per intero.`:''].filter(Boolean).join(' '),
+ vuoto:'Nessun codice per ora. Finisci una seduta in un’app, copia il codice e incollalo qui.',chi:'Di chi sono i risultati?',docente:'Docente',esci:'Esci',
+ pinT:'Area docente',pinP:'Scrivi il codice docente',entra:'Entra',pinNo:'Codice non corretto.',annulla:'Annulla',
+ kSed:'sedute',kUlt:'ultimo voto',kMed:'media',kEs:'esercizi',
+ gVoto:'Il voto nelle sedute',gEs:'Gli esercizi di ogni seduta',l1:'al primo colpo',l2:'con errori',l3:'non finiti',
+ rip:'Cosa ripassare',ripSub:'Errori nelle ultime 3 sedute',ripNo:'Nessun errore nelle ultime sedute. Ottimo!',
+ sed:'Sedute',hData:'data',hApp:'app',hLiv:'livelli',hVoto:'voto',hEs:'esercizi',
+ classe:'La classe',hSig:'sigla',hSed:'sedute',hUlt:'ultimo',hMed:'media',hQ:'ultima seduta',
+ backup:'Copia tutti i codici',backupT:'Copia questo testo e incollalo in un altro dispositivo per ritrovare tutti i risultati.',cancT:'Cancella tutto',cancQ:'Cancello tutti i risultati da questo dispositivo?',si:'Sì, cancella',
+ elim:'Elimina questa seduta',copiato:'Copiato ✓',noSalva:'Attenzione: questo dispositivo non conserva i dati. Tieni una copia dei codici.'},
+fr:{tit:'Résultats',sub:'Les codes des apps de maths, dans un graphique.',agg:'Ajouter un code',aggP:'Colle ici un ou plusieurs codes (ils commencent par DG2.)',carica:'Charger',
+ car:(n,d,x)=>[n?`${n} ${n===1?'résultat ajouté':'résultats ajoutés'}.`:'',d?`${d} déjà présents.`:'',x?`${x} non valables : vérifie que tu les as copiés en entier.`:''].filter(Boolean).join(' '),
+ vuoto:'Aucun code pour l’instant. Termine une séance dans une app, copie le code et colle-le ici.',chi:'À qui sont les résultats ?',docente:'Enseignant',esci:'Sortir',
+ pinT:'Espace enseignant',pinP:'Écris le code enseignant',entra:'Entrer',pinNo:'Code incorrect.',annulla:'Annuler',
+ kSed:'séances',kUlt:'dernière note',kMed:'moyenne',kEs:'exercices',
+ gVoto:'La note des séances',gEs:'Les exercices de chaque séance',l1:'du premier coup',l2:'avec erreurs',l3:'pas finis',
+ rip:'Ce qu’il faut réviser',ripSub:'Erreurs des 3 dernières séances',ripNo:'Aucune erreur dans les dernières séances. Excellent !',
+ sed:'Séances',hData:'date',hApp:'app',hLiv:'niveaux',hVoto:'note',hEs:'exercices',
+ classe:'La classe',hSig:'code',hSed:'séances',hUlt:'dernière',hMed:'moyenne',hQ:'dernière séance',
+ backup:'Copier tous les codes',backupT:'Copie ce texte et colle-le sur un autre appareil pour retrouver tous les résultats.',cancT:'Tout effacer',cancQ:'J’efface tous les résultats de cet appareil ?',si:'Oui, effacer',
+ elim:'Supprimer cette séance',copiato:'Copié ✓',noSalva:'Attention : cet appareil ne garde pas les données. Garde une copie des codes.'}};
+(function nb(o){for(const k in o){const v=o[k],f=x=>typeof x==='string'?x.replace(/ ([:!?»])/g,' $1'):x;if(typeof v==='string')o[k]=f(v);else if(typeof v==='function')o[k]=(...a)=>f(v(...a));else if(v&&typeof v==='object')nb(v)}})(T.fr);
+
+/* ================= DECODIFICA DEI CODICI ================= */
+const fnv=str=>{let h=0x811c9dc5;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,0x01000193)}return(h>>>0).toString(36)};
+const b64d=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return typeof atob!=='undefined'?atob(s):Buffer.from(s,'base64').toString('binary')};
+const ESITI=['primo_tentativo','con_errori','non_completato'];
+const estrai=testo=>String(testo||'').match(/DG2\.[A-Za-z0-9_-]+\.[0-9a-z]+/g)||[];
+function decodifica(tok){const m=/^DG2\.([A-Za-z0-9_-]+)\.([0-9a-z]+)$/.exec(String(tok).trim());if(!m||fnv(m[1])!==m[2])return null;
+ let p;try{p=JSON.parse(b64d(m[1]))}catch(e){return null}
+ if(!p||p.v!==2||typeof p.c!=='string'||typeof p.s!=='string'||!Array.isArray(p.e)||typeof p.vo!=='number')return null;
+ const ap=APPS[p.a];
+ return{token:tok.trim(),codice:p.c,sigla:p.s,app:p.a,appId:p.id||null,versione:p.ve,lingua:p.l,inizio:p.i*60000,fine:p.f*60000,voto:p.vo,
+  esercizi:p.e.map(x=>({livello:x[0],esito:ESITI[x[3]],errori:x[4],codici:x[9].map(i=>ap?ap.codici[i]:'#'+i),fasi:x[9].map(i=>ap?ap.fase[i]:null).filter(Boolean)}))}}
+G.RISULTATI={APP_ID,VERSIONE,decodifica,estrai,APPS,CONFIG};
+if(typeof document==='undefined')return;
+
+/* ================= STATO E ARCHIVIO ================= */
+const A={lang:'it',tok:[],sigla:null,docente:false,ov:null,msg:null,pinErr:false,backup:false,copiato:false,salva:true};
+function carica0(){try{const l=JSON.parse(localStorage.getItem(CONFIG.chiave)||'[]');if(Array.isArray(l))A.tok=l.filter(t=>decodifica(t))}catch(e){A.salva=false}
+ try{const p=JSON.parse(localStorage.getItem('didattigame-risultati-pref')||'{}');if(T[p.lang])A.lang=p.lang}catch(e){}}
+function salva(){try{localStorage.setItem(CONFIG.chiave,JSON.stringify(A.tok));A.salva=true}catch(e){A.salva=false}}
+const sedute=()=>{const m=new Map();A.tok.forEach(t=>{const d=decodifica(t);if(d&&!m.has(d.codice))m.set(d.codice,d)});return[...m.values()].sort((a,b)=>a.fine-b.fine)};
+function aggiungi(testo){const L=T[A.lang],list=estrai(testo),cod=new Set(sedute().map(s=>s.codice));let n=0,d=0,x=0;
+ const bozze=String(testo||'').trim();if(bozze&&!list.length)x=1;
+ list.forEach(t=>{const s=decodifica(t);if(!s){x++;return}if(cod.has(s.codice)){d++;return}cod.add(s.codice);A.tok.push(t);n++});
+ salva();A.msg={t:n?'ok':x?'ko':'in',s:L.car(n,d,x)||L.car(0,0,1)};if(n){const ult=decodifica(A.tok[A.tok.length-1]);if(!A.docente)A.sigla=ult.sigla}}
+
+/* ================= GRAFICI (SVG, nessuna libreria) ================= */
+const data=(ms,l)=>new Date(ms).toLocaleDateString(l==='fr'?'fr-FR':'it-IT',{day:'2-digit',month:'2-digit'});
+const ora=(ms,l)=>new Date(ms).toLocaleTimeString(l==='fr'?'fr-FR':'it-IT',{hour:'2-digit',minute:'2-digit'});
+const fv=v=>String(v).replace('.',',');
+const conta=s=>{const c={p:0,e:0,n:0};s.esercizi.forEach(x=>x.esito==='primo_tentativo'?c.p++:x.esito==='con_errori'?c.e++:c.n++);return c};
+function graficoVoto(ss,L){const W=520,H=250,l=40,r=20,t=22,b=40,n=ss.length,xs=i=>n===1?(l+W-r)/2:l+(W-l-r)*i/(n-1),ys=v=>t+(H-t-b)*(1-v/10);
+ let g='';for(let v=0;v<=10;v+=2)g+=`<line x1="${l}" x2="${W-r}" y1="${ys(v)}" y2="${ys(v)}" stroke="#EEEBE4"/><text x="${l-10}" y="${ys(v)+4}" font-size="15" text-anchor="end" fill="#61676D">${v}</text>`;
+ g+=`<line x1="${l}" x2="${W-r}" y1="${ys(CONFIG.soglia)}" y2="${ys(CONFIG.soglia)}" stroke="#61676D" stroke-dasharray="5 5"/>`;
+ if(n>1)g+=`<polyline points="${ss.map((s,i)=>xs(i)+','+ys(s.voto)).join(' ')}" fill="none" stroke="#1F2429" stroke-width="2"/>`;
+ const passo=Math.max(1,Math.ceil(n/8));
+ ss.forEach((s,i)=>{const x=xs(i),y=ys(s.voto),ok=s.voto>=CONFIG.soglia;
+  g+=ok?`<circle cx="${x}" cy="${y}" r="7" fill="#2F7A4D" stroke="#fff" stroke-width="2"/>`:`<rect x="${x-7}" y="${y-7}" width="14" height="14" rx="2" fill="#B03A36" stroke="#fff" stroke-width="2"/>`;
+  g+=`<text x="${x}" y="${y-14}" font-size="16" font-weight="700" text-anchor="middle" fill="${ok?'#2F7A4D':'#B03A36'}">${fv(s.voto)}</text>`;
+  if(i%passo===0||i===n-1)g+=`<text x="${x}" y="${H-14}" font-size="15" text-anchor="middle" fill="#61676D">${data(s.fine,A.lang)}</text>`});
+ return`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${L.gVoto}">${g}</svg>`}
+function graficoEs(ss,L){const W=520,H=250,l=40,r=20,t=22,b=40,n=ss.length,mx=Math.max(...ss.map(s=>s.esercizi.length),10),bw=Math.min(46,(W-l-r)/n*.6),xs=i=>l+(W-l-r)*(i+.5)/n,ys=v=>t+(H-t-b)*(1-v/mx);
+ let g='';for(let v=0;v<=mx;v+=5)g+=`<line x1="${l}" x2="${W-r}" y1="${ys(v)}" y2="${ys(v)}" stroke="#EEEBE4"/><text x="${l-10}" y="${ys(v)+4}" font-size="15" text-anchor="end" fill="#61676D">${v}</text>`;
+ const passo=Math.max(1,Math.ceil(n/8));
+ ss.forEach((s,i)=>{const c=conta(s),x=xs(i)-bw/2;let y0=ys(0);
+  [[c.p,'#2F7A4D'],[c.e,'#D9A27F'],[c.n,'#C9C4B8']].forEach(([v,col])=>{if(!v)return;const h=ys(0)-ys(v);g+=`<rect x="${x}" y="${y0-h}" width="${bw}" height="${h}" fill="${col}" stroke="#fff" stroke-width="1"/>`;y0-=h});
+  g+=`<text x="${xs(i)}" y="${y0-6}" font-size="15" font-weight="700" text-anchor="middle" fill="#1F2429">${s.esercizi.length}</text>`;
+  if(i%passo===0||i===n-1)g+=`<text x="${xs(i)}" y="${H-14}" font-size="15" text-anchor="middle" fill="#61676D">${data(s.fine,A.lang)}</text>`});
+ return`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${L.gEs}">${g}</svg><div class="leg"><span><i style="background:#2F7A4D"></i>${L.l1}</span><span><i style="background:#D9A27F"></i>${L.l2}</span><span><i style="background:#C9C4B8"></i>${L.l3}</span></div>`}
+function ripasso(ss,L){const c={},lab={};ss.slice(-3).forEach(s=>{const ap=APPS[s.app];s.esercizi.forEach(e=>e.fasi.forEach(f=>{const k=s.app+'|'+f;c[k]=(c[k]||0)+1;lab[k]=ap?ap.fasi[A.lang][f]:f}))});
+ const l=Object.keys(c).sort((a,b)=>c[b]-c[a]);if(!l.length)return`<p class="mut">${L.ripNo}</p>`;const mx=c[l[0]];
+ return`<div class="bars">${l.map(k=>`<div><span>${lab[k]}</span><span class="tr"><span class="b" style="width:${Math.max(6,c[k]/mx*100)}%"></span></span><b>${c[k]}</b></div>`).join('')}</div>`}
+
+/* ================= VISTA ================= */
+const root=document.getElementById('app');
+const media=ss=>Math.round(ss.reduce((t,s)=>t+s.voto,0)/ss.length*10)/10;
+function vista(){const L=T[A.lang],ss=sedute(),sig=[...new Set(ss.map(s=>s.sigla))].sort();document.documentElement.lang=A.lang;
+ if(A.sigla&&!sig.includes(A.sigla))A.sigla=null;
+ let h=`<div class="hd"><div><h1>${L.tit}</h1><div class="sub">${L.sub} · v${VERSIONE}</div></div><div class="tools"><span class="seg">${['it','fr'].map(l=>`<button class="${A.lang===l?'on':''}" data-a="lang" data-v="${l}" aria-pressed="${A.lang===l}">${l.toUpperCase()}</button>`).join('')}</span>
+  <button class="bt${A.docente?' on':''}" data-a="${A.docente?'esci':'pin'}"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="9" width="12" height="9" rx="2"/><path d="M7 9V6.5a3 3 0 016 0V9"/></svg>${A.docente?L.esci:L.docente}</button></div></div>`;
+ if(!A.salva)h+=`<div class="msg ko">${L.noSalva}</div>`;
+ h+=`<div class="card"><h2>${L.agg}</h2><textarea id="inc" placeholder="${L.aggP}" aria-label="${L.agg}"></textarea><div class="row"><button class="bt pri" data-a="carica">${L.carica}</button>${A.msg?`<span class="msg ${A.msg.t}">${A.msg.s}</span>`:''}</div></div>`;
+ if(!ss.length){root.innerHTML=h+`<div class="card"><p class="mut">${L.vuoto}</p></div>`+ov(L);return}
+ if(A.docente){h+=`<div class="card"><h2>${L.classe}</h2><div class="tw"><table><tr><th>${L.hSig}</th><th>${L.hSed}</th><th>${L.hUlt}</th><th>${L.hMed}</th><th>${L.hQ}</th></tr>${sig.map(x=>{const q=ss.filter(s=>s.sigla===x),u=q[q.length-1],m=media(q);
+   return`<tr class="cl" data-a="sigla" data-v="${x}"><td><b>${x}</b></td><td>${q.length}</td><td class="v ${u.voto>=CONFIG.soglia?'ok':'ko'}">${fv(u.voto)}</td><td class="v ${m>=CONFIG.soglia?'ok':'ko'}">${fv(m)}</td><td>${data(u.fine,A.lang)}</td></tr>`}).join('')}</table></div>
+   <div class="row"><button class="bt" data-a="backup">${L.backup}</button><button class="bt dan" data-a="canc">${L.cancT}</button></div>${A.backup?`<p class="mut">${L.backupT}</p><textarea id="bk" readonly>${A.tok.join('\n')}</textarea><div class="row"><button class="bt" data-a="copiaBk">${L.backup}</button>${A.copiato?`<span class="msg ok">${L.copiato}</span>`:''}</div>`:''}</div>`}
+ h+=`<div class="card"><h2>${L.chi}</h2><div class="chips">${sig.map(x=>`<button class="chip${A.sigla===x?' on':''}" data-a="sigla" data-v="${x}" aria-pressed="${A.sigla===x}">${x}</button>`).join('')}</div></div>`;
+ if(A.sigla){const q=ss.filter(s=>s.sigla===A.sigla),u=q[q.length-1],m=media(q),tot=q.reduce((t,s)=>t+s.esercizi.length,0);
+  h+=`<div class="kpi"><div><b>${q.length}</b><span>${L.kSed}</span></div><div><b class="v ${u.voto>=CONFIG.soglia?'ok':'ko'}">${fv(u.voto)}</b><span>${L.kUlt}</span></div><div><b class="v ${m>=CONFIG.soglia?'ok':'ko'}">${fv(m)}</b><span>${L.kMed}</span></div><div><b>${tot}</b><span>${L.kEs}</span></div></div>
+  <div class="grid"><div class="card"><h2>${L.gVoto}</h2>${graficoVoto(q,L)}</div><div class="card"><h2>${L.gEs}</h2>${graficoEs(q,L)}</div></div>
+  <div class="card"><h2>${L.rip}</h2><p class="mut">${L.ripSub}</p>${ripasso(q,L)}</div>
+  <div class="card"><h2>${L.sed}</h2><div class="tw"><table><tr><th>${L.hData}</th><th>${L.hApp}</th><th>${L.hLiv}</th><th>${L.hEs}</th><th>${L.hVoto}</th>${A.docente?'<th></th>':''}</tr>${q.slice().reverse().map(s=>{const lv=[...new Set(s.esercizi.map(e=>e.livello))].sort().join(', '),ap=APPS[s.app];
+   return`<tr><td>${data(s.fine,A.lang)} ${ora(s.fine,A.lang)}</td><td>${ap?ap.titolo[A.lang]:s.app}</td><td>${lv}</td><td>${s.esercizi.length}</td><td class="v ${s.voto>=CONFIG.soglia?'ok':'ko'}">${fv(s.voto)}</td>${A.docente?`<td><button class="x" data-a="elim" data-v="${s.codice}" aria-label="${L.elim}">✕</button></td>`:''}</tr>`}).join('')}</table></div></div>`}
+ root.innerHTML=h+ov(L)}
+function ov(L){if(A.ov==='pin')return`<div class="ov"><div class="card" role="dialog" aria-label="${L.pinT}"><h2>${L.pinT}</h2><input class="pin" id="pin" type="password" inputmode="numeric" autocomplete="off" placeholder="${L.pinP}" aria-label="${L.pinP}">${A.pinErr?`<span class="msg ko">${L.pinNo}</span>`:''}<div class="row"><button class="bt pri" data-a="entra">${L.entra}</button><button class="bt" data-a="chiudi">${L.annulla}</button></div></div></div>`;
+ if(A.ov==='canc')return`<div class="ov"><div class="card" role="dialog"><h2>${L.cancQ}</h2><div class="row"><button class="bt pri" style="background:var(--ko);border-color:var(--ko)" data-a="cancSi">${L.si}</button><button class="bt" data-a="chiudi">${L.annulla}</button></div></div></div>`;return''}
+function azione(el){const a=el.getAttribute('data-a'),v=el.getAttribute('data-v');
+ switch(a){case'lang':A.lang=v;try{localStorage.setItem('didattigame-risultati-pref',JSON.stringify({lang:v}))}catch(e){}break;
+  case'carica':{const t=root.querySelector('#inc');aggiungi(t?t.value:'');break}
+  case'sigla':A.sigla=A.sigla===v?null:v;break;
+  case'pin':A.ov='pin';A.pinErr=false;break;
+  case'entra':{const p=root.querySelector('#pin');if(p&&p.value===CONFIG.pinDocente){A.docente=true;A.ov=null}else A.pinErr=true;break}
+  case'esci':A.docente=false;A.backup=false;A.sigla=null;break;
+  case'chiudi':A.ov=null;break;
+  case'backup':A.backup=!A.backup;A.copiato=false;break;
+  case'copiaBk':{const t=root.querySelector('#bk');const fatto=()=>{A.copiato=true;vista()};try{if(navigator.clipboard&&G.isSecureContext){navigator.clipboard.writeText(t.value).then(fatto,()=>{t.select();try{document.execCommand('copy')}catch(e){}fatto()});return}}catch(e){}t.select();try{document.execCommand('copy')}catch(e){}A.copiato=true;break}
+  case'canc':A.ov='canc';break;
+  case'cancSi':A.tok=[];salva();A.sigla=null;A.ov=null;A.msg=null;break;
+  case'elim':A.tok=A.tok.filter(t=>{const d=decodifica(t);return d&&d.codice!==v});salva();break}
+ vista();if(A.ov==='pin'){const p=root.querySelector('#pin');if(p)p.focus()}}
+root.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(el&&root.contains(el))azione(el)});
+root.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='pin')azione({getAttribute:k=>k==='data-a'?'entra':null})});
+G.addEventListener('storage',e=>{if(e.key===CONFIG.chiave){carica0();vista()}});
+carica0();vista();
+})(typeof window!=='undefined'?window:globalThis);
+</script></body></html>

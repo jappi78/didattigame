@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Il minimo comune multiplo (mcm)</title>
+<style>
+:root{--bg:#F5F3EE;--surf:#FFFFFF;--ink:#1F2429;--mut:#61676D;--line:#E2DED5;--soft:#EEEBE4;--div:#2E5AA8;--divt:#E8EEF8;--mul:#B0502B;--mult:#F7EAE3;--ok:#2F7A4D;--okbg:#E6F2EA;--ko:#B03A36;--kobg:#F8E4E2;--A:#3F86B0;--At:#E1F0F8;--B:#7A5A9E;--Bt:#EEE6F5}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg)}
+body{color:var(--ink);font:16px/1.4 Verdana,Geneva,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:disabled{cursor:default;opacity:.45}
+button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--div);outline-offset:2px}
+svg [tabindex]:focus{outline:none}
+svg .tc:focus-visible rect:first-child{stroke:var(--div)!important;stroke-width:4!important}
+#app{position:relative;height:100vh;height:100dvh;min-height:470px;max-width:1180px;margin:0 auto;padding:14px 18px;display:flex;flex-direction:column;gap:10px;overflow:hidden}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.hd h1{margin:0;font-size:18px;letter-spacing:-.01em}
+.meta{font-size:13px;color:var(--mut);margin-top:3px}
+.tools{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.ic{height:40px;min-width:40px;padding:0 12px;border-radius:20px;border:1px solid var(--line);background:var(--surf);display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:14px}
+.ic.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.seg{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:20px;background:var(--surf);height:40px;padding:3px;gap:2px}
+.seg span.t{padding:0 6px 0 9px;font-size:13px;color:var(--mut)}
+.seg button{height:32px;min-width:34px;padding:0 8px;border:0;border-radius:16px;background:none;font-size:14px;white-space:nowrap}
+.seg button.on{background:var(--ink);color:#fff;font-weight:700}
+.stp{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mut)}
+.stp .s{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.stp .n{width:26px;height:26px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-size:12px;flex:none;background:var(--surf)}
+.stp .s.on{color:var(--ink);font-weight:700}.stp .s.on .n{background:var(--ink);border-color:var(--ink);color:#fff}
+.stp .s.ok .n{border-color:var(--ok);color:var(--ok)}
+.stp .ln{flex:1;height:1px;background:var(--line);min-width:10px}
+.ins{font-size:17px;min-height:24px}
+.mid{flex:1;min-height:0;display:flex;gap:12px}
+.scn{flex:1;min-width:0;border-radius:18px;background:var(--surf);border:1px solid var(--line);display:flex;overflow:hidden}
+.scn svg{width:100%;height:100%;display:block}
+.pan{width:272px;flex:none;border-radius:18px;background:var(--surf);border:1px solid var(--line);padding:16px;display:flex;flex-direction:column;gap:10px;overflow:auto}
+.pan h2{margin:0;font-size:16px;line-height:1.4}
+.pan p{margin:0;font-size:15px;color:var(--mut);line-height:1.55}
+.pan p.nt{font-size:13px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.g5{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.g5 .k{font-size:18px;padding:0}
+.g2{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.k{min-height:46px;font-size:21px;font-weight:700;border-radius:12px;border:1px solid var(--line);background:var(--bg)}
+.k:active{background:var(--soft)}
+.k.pri{background:var(--ink);border-color:var(--ink);color:#fff;font-size:16px}
+.k.sm{font-size:13px;font-weight:400}
+.k.big{min-height:56px;font-size:22px;display:flex;align-items:center;justify-content:center;gap:6px}
+.k.dv{color:var(--div)}
+.wide{min-height:44px;padding:6px 12px;font-size:14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);text-align:left}
+.lnk{border:0;background:none;font-size:14px;color:var(--mut);text-decoration:underline;min-height:34px;padding:0;text-align:left}
+.disp{min-height:52px;border-radius:12px;background:var(--bg);font-size:23px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px}
+.disp b{min-width:2.2ch;text-align:center;border-bottom:2px solid currentColor}
+.fb{min-height:50px;border-radius:14px;display:flex;align-items:center;gap:12px;padding:6px 16px;font-size:15px;color:var(--mut);border:1px dashed var(--line)}
+.fb.ok{background:var(--okbg);color:#1D4E31;border-color:transparent}
+.fb.err{background:var(--kobg);color:#7A2522;border-color:transparent}
+.fb.aiuto{background:var(--divt);color:#213E72;border-color:transparent}
+.fb.info{background:var(--soft);color:var(--ink);border-color:transparent}
+.fb svg{flex:none}
+.qd{display:flex;gap:12px;align-items:center;min-height:34px}
+.qd .t{flex:none;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin;padding-bottom:2px}
+.chip{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 10px;border-radius:15px;background:var(--surf);border:1px solid var(--line);font-size:13px;white-space:nowrap;flex:none}
+.chip i{font-style:normal;font-weight:700;color:var(--c)}
+.cmd{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.bt{min-height:46px;padding:0 18px;font-size:15px;border-radius:23px;border:1px solid var(--line);background:var(--surf);display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink)}
+.bt.pri{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:700}
+.cmd .bt.pri{margin-left:auto}
+svg text{pointer-events:none;font-family:Verdana,Geneva,sans-serif;font-weight:700;text-anchor:middle;dominant-baseline:central;fill:var(--ink)}
+.tc{cursor:pointer}
+.frc{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.15;font-weight:700;margin:0 3px}
+.ov{position:absolute;inset:0;background:rgba(31,36,41,.42);display:flex;align-items:center;justify-content:center;padding:14px;z-index:5}
+.card{background:var(--surf);border-radius:20px;padding:22px;max-width:660px;width:100%;max-height:100%;overflow:auto;display:flex;flex-direction:column;gap:14px;box-shadow:0 12px 40px rgba(0,0,0,.18)}
+.card h2{margin:0;font-size:20px}
+.card h3{margin:0;font-size:16px}
+.card p{margin:0;line-height:1.55}
+.card ol{margin:0;padding-left:22px;line-height:1.6}.card li{margin-bottom:6px}
+.sig{display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:8px}
+.voto{display:flex;align-items:baseline;gap:10px;font-weight:700}
+.voto b{font-size:64px;line-height:1}.voto small{font-size:20px;color:var(--mut)}
+.vok{color:var(--ok)}.vko{color:var(--ko)}
+.box{border-radius:14px;background:var(--bg);padding:10px 12px;font-size:14px;line-height:1.55}
+.rule{border-radius:12px;background:var(--mult);color:#5E2A15;padding:10px 12px;font-size:14px;line-height:1.5;border-left:5px solid var(--mul)}
+.tok{width:100%;min-height:74px;resize:none;border:1px solid var(--line);border-radius:10px;padding:8px;font:12px/1.4 Menlo,Consolas,monospace;color:var(--ink);background:var(--surf);word-break:break-all}
+.dr{position:absolute;top:62px;right:18px;width:410px;max-width:calc(100% - 36px);background:var(--surf);border:1px solid var(--line);border-radius:18px;padding:12px;z-index:4;display:flex;flex-direction:column;gap:8px;box-shadow:0 12px 40px rgba(0,0,0,.14)}
+.dr .top{display:flex;align-items:center;justify-content:space-between;font-weight:700}
+.tav{border-collapse:collapse;width:100%;table-layout:fixed}
+.tav td,.tav th{height:31px;text-align:center;font-size:14px;border:1px solid var(--soft);padding:0}
+.tav th{background:var(--soft);color:var(--mut)}.tav td.h{background:var(--divt)}.tav td.x{background:var(--div);color:#fff;font-weight:700}
+.tav td{cursor:pointer}
+.ck{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.mg{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.mg b{height:30px;border-radius:8px;display:grid;place-items:center;font-size:13px;border:1.5px solid}
+.mg .a{background:var(--At);border-color:var(--A)}.mg .b{background:var(--Bt);border-color:var(--B)}
+.mg .x{border-width:3px;border-color:var(--ink)}
+.sc0{flex:1;min-height:0;display:flex;gap:12px}
+.mcard{flex:1;border-radius:18px;border:1px solid var(--line);background:var(--surf);padding:16px;display:flex;flex-direction:column;gap:8px;align-items:flex-start;text-align:left}
+.mcard.on{border:3px solid var(--ink);padding:14px}
+.mcard h2{margin:0;font-size:19px}.mcard p{margin:0;color:var(--mut);font-size:14px;line-height:1.5}
+.mcard svg{max-width:100%;height:auto}
+.num{width:36px;height:36px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:700;font-size:18px;flex:none}
+.lv{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.lv .t{font-size:13px;color:var(--mut);margin-right:4px}
+.lv button{min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:var(--surf);font-size:14px}
+.nums{display:flex;gap:12px}.nums label{flex:1;display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--mut)}
+.numin{font:700 32px Verdana,Geneva,sans-serif;height:64px;border-radius:12px;border:2px solid var(--line);text-align:center;width:100%;color:var(--ink);background:var(--bg)}.numin:focus{border-color:var(--ink);outline:none}
+#numStr{display:flex;flex-direction:column;gap:8px}
+.lv button.on{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:700}
+@keyframes pop{0%{transform:scale(.94)}50%{transform:scale(1.03)}100%{transform:scale(1)}}
+@keyframes shk{20%{transform:translateX(-9px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(3px)}}
+@keyframes okf{0%,55%{border-color:var(--ok);box-shadow:0 0 0 4px var(--okbg)}}
+@keyframes kof{0%,55%{border-color:var(--ko);box-shadow:0 0 0 4px var(--kobg)}}
+.fb.fresh{animation:pop .45s ease-out 1}
+.scn.f-ok{animation:okf 1s ease-out 1}
+.scn.f-err{animation:kof 1s ease-out 1,shk .45s ease-out 1}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:1100px){.ic .lb,.seg .nm{display:none}}
+@media(max-width:980px){.stp .s:not(.on) .lb{display:none}.pan{width:250px}.seg span.t{display:none}}
+@media(max-height:700px) and (min-width:721px){#app{padding:8px 12px;gap:6px}.hd h1{font-size:16px}.meta{display:none}.ic,.seg{height:36px}.seg button{height:28px}.stp .n{width:22px;height:22px}.ins{font-size:15px;min-height:20px}.pan{padding:10px;gap:6px}.pan h2{font-size:14px}.pan p{font-size:13px}.k{min-height:36px;font-size:18px}.k.big{min-height:42px;font-size:18px}.wide{min-height:36px;font-size:13px}.lnk{min-height:26px;font-size:13px}.disp{min-height:40px;font-size:19px}.fb{min-height:40px;font-size:14px;padding:4px 12px}.qd{min-height:30px}.bt{min-height:40px;font-size:14px}.box,.rule{font-size:12.5px;padding:7px 10px}.mcard{padding:10px;gap:5px}.mcard p{font-size:13px}.mcard svg{max-height:90px;width:auto}.lv button{min-height:38px}}
+@media(max-width:720px){#app{height:auto;min-height:0;overflow:visible;padding:10px}.mid{flex-direction:column}.scn{height:82vw;max-height:520px;min-height:260px;flex:none}.pan{width:auto}.stp .lb{display:none}.stp .s.on .lb{display:inline;overflow:hidden;text-overflow:ellipsis}.stp{gap:4px}.stp .ln{min-width:4px}.stp .s.on{min-width:0;flex-shrink:1}.cmd .bt.pri{margin-left:0}.dr{top:8px;right:8px;max-width:calc(100% - 16px)}.sc0{flex-direction:column}.mcard svg{max-height:80px;width:auto}}
+</style></head><body><div id="app"></div>
+<script>
+(function(G){'use strict';
+/* ================= DATI DELL'APP ================= */
+const APP_ID='mcm-tre-metodi',   /* slug dell'app (registro della cartella Matematica Palestra) */
+      VERSIONE='1.0.0';         /* prima uscita nella cartella; +1 a ogni modifica */
+/* ================= CONFIGURAZIONE (valori modificabili dall'educatore) ================= */
+const CONFIG={
+ app:'mcm',appId:APP_ID,versione:VERSIONE,   /* app = nome usato dall'app Risultati (voce APPS); NON cambiarlo */
+ minEsercizi:10,            /* esercizi minimi per chiudere la seduta e avere il codice */
+ modoProva:false,           /* true (o ?prova=1 nell'indirizzo): mostra la ricevuta completa */
+ serieSuggerimento:3,       /* esercizi giusti di fila prima di proporre il livello dopo */
+ fattori:[2,3,4,5,6,7,8,9,10,11,12,13,17,19], /* tastiera della scomposizione: anche i non primi (errore FATT_NON_PRIMO) */
+ esponenti:[1,2,3,4,5,6],
+ liberoMax:99,              /* «I miei numeri»: l'alunno scrive due numeri da 2 a liberoMax */
+ sigle:['A01','A02','A03','A04','A05','A06','A07','A08','A09','A10','A11','A12','A13','A14','A15','A16','A17','A18','A19'],
+ voto:{mostra:true,pesoErrore:0.15,pesoAiuto:0.05,minimoCompletato:0.4,min:4,max:10},
+ chiaveRisultati:'didattigame-risultati-v1', /* uguale nell'app Risultati */
+ urlRisultati:'Matematica_Risultati.html'    /* stessa cartella; '' per nascondere il pulsante */
+};
+
+/* ================= 1. MODEL ================= */
+const gcd=(a,b)=>b?gcd(b,a%b):a,lcm=(a,b)=>a/gcd(a,b)*b,clone=o=>JSON.parse(JSON.stringify(o));
+function rngSeme(s){return function(){s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const primo=n=>{if(n<2)return false;for(let d=2;d*d<=n;d++)if(n%d===0)return false;return true};
+const minDiv=n=>{for(let d=2;d*d<=n;d++)if(n%d===0)return d;return n};
+function fattorizza(n){const f={};let d=2;while(n>1){while(n%d===0){f[d]=(f[d]||0)+1;n/=d}d++}return f}
+const basi=f=>Object.keys(f).map(Number).sort((x,y)=>x-y);
+/* dati dei mazzetti cartacei: fronte = multipli da ×2 a ×10, retro = divisori propri in ordine decrescente */
+function mazzetto(n){const multipli=[],divisori=[];for(let k=2;k<=10;k++)multipli.push(n*k);for(let k=n-1;k>=1;k--)if(n%k===0)divisori.push(k);return{n,serie:n%2?'A':'B',multipli,divisori}}
+const mcmConMazzetti=(a,b)=>{const m=lcm(a,b);return a>=1&&b>=1&&a<=20&&b<=20&&m/a<=10&&m/b<=10};
+/* compatibilità con i plugin delle frazioni (fase semplifica) */
+const cella=(id,ruolo,valore)=>({id,ruolo,valore,stato:'normale',sostituitoDa:[],colore:null});
+const val=c=>c.sostituitoDa.length?c.sostituitoDa[c.sostituitoDa.length-1].valore:c.valore;
+const celle=expr=>(expr.frazioni||[]).flatMap(f=>[f.num,f.den]);
+const trova=(expr,id)=>celle(expr).find(c=>c.id===id);
+function sostituisci(c,valore,divisore,dir){c.stato='sostituito';c.sostituitoDa.push({valore,divisore,dir});c.colore=dir}
+/* v1.2: un plugin può avere più "percorsi" (uno per strada); bersagli, caselle ed elementi possono dipendere dallo stato */
+const dyn=(v,s)=>typeof v==='function'?v(s):v;
+const fasiDi=(P,s)=>P.percorsi?P.percorsi[s.expr.strada]:P.fasi;
+const leggi=(s,ref)=>{if(typeof ref==='number')return ref;if(s.ris[ref]!=null)return s.ris[ref];const c=trova(s.expr,ref);return c?val(c):undefined};
+const opDi=(s,p)=>p.op==='segno'?s.expr.operatori[0]:p.op;
+const passoCorrente=(s,c)=>c.passi.find(p=>s.ris[p.id]==null);
+const casellaFatta=(s,c)=>c.passi.every(p=>s.ris[p.id]!=null);
+function idsFase(f,s){return f.tipo==='scegli'?dyn(f.bersagli,s):f.tipo==='catena'?dyn(f.caselle,s).flatMap(c=>c.tocchi):f.tipo==='semplifica'?f.coppie.flat():(dyn(f.elementi,s)||[])}
+function bersaglio(F,s,id){const f=F[s.fase];if(f.tipo==='catena'){const c=dyn(f.caselle,s).find(c=>c.tocchi.includes(id));return c?c.id:null}return idsFase(f,s).includes(id)?id:null}
+const faseDi=(F,s,id)=>F.findIndex(f=>idsFase(f,s).includes(id));
+function entraFase(F,s){const f=F[s.fase];if(f.tipo==='colonna'&&!s.x[f.id])s.x[f.id]=[{n:f.numero(s),p:null,q:null}];if(f.entra)f.entra(s)}
+function nuovoStato(P,livello,rng,epoca,expr){expr=expr||P.genera(livello,rng);
+ const s={epoca:epoca||0,argomento:P.id,livello,expr,fase:0,sel:[],ris:{},x:{},input:'',passi:[],storia:[],fb:null,finito:false,aiutoLiv:0,
+  stat:{errori:0,codici:[],esplorazioni:0,aiuti:0,annulla:0,mosse:0}};entraFase(fasiDi(P,s),s);return s}
+
+/* ================= MOTORE: funzione pura, uguale per tutti gli argomenti =================
+ Tipi di fase: scegli · catena · semplifica (v1.1) + tocca · lista · colonna (v1.2).
+ tocca   = tocco elementi della scena; ogni tocco è controllato subito (P.validaTocco); con conFine si chiude con "fineFase" (P.validaFine).
+           con interruttore:true ogni tocco accende/spegne (al massimo fase.max accesi); la fase finisce quando completa(s) è vera.
+ prova   = (v1.3) tocchi liberi di esplorazione (P.esplora, mai errori), poi "risposta" sul valore scelto (P.validaRisposta).
+ lista   = elenco di valori (tocco o tastierino, P.validaValore) e per ognuno un verdetto Sì/No (P.validaVerdetto); "Sì" giusto chiude la fase.
+ colonna = divisioni successive in colonna: fattore (P.validaFattore) poi quoziente al tastierino, fino a 1. */
+function riduci(P,s0,az){const s=clone(s0);s.fb=null;const F=fasiDi(P,s),fase=F[s.fase];
+ const fb=(tipo,codice,dati)=>{s.fb={tipo,codice,dati:dati||{}};return s};
+ const err=(codice,dati)=>{if(P.tipoErrore[codice]==='esplorazione'){s.stat.esplorazioni++;return fb('info',codice,dati)}
+  s.stat.errori++;s.stat.codici.push(codice);return fb('err',codice,dati)};
+ const salva=()=>{s.storia.push(JSON.stringify({expr:s0.expr,fase:s0.fase,ris:s0.ris,passi:s0.passi,x:s0.x}));s.stat.mosse++;s.aiutoLiv=0};
+ const fine=()=>{s.finito=true;s.sel=[];s.input='';if(P.risultato)return fb('ok','ESERCIZIO_FINITO',P.risultato(s));const f=s.expr.frazioni[s.expr.frazioni.length-1];return fb('ok','ESERCIZIO_FINITO',{n:val(f.num),d:val(f.den)})};
+ const avanza=()=>{s.sel=[];s.input='';if(s.fase+1>=F.length)return true;s.fase++;entraFase(F,s);return false};
+ const chiudiFase=()=>avanza()?fine():fb('ok','FASE_FINITA',{fase:fase.id});
+ const tasti=()=>{if(az.k==='canc')s.input=s.input.slice(0,-1);else if(s.input.length<4)s.input+=String(az.k);return s};
+ if(s.finito){if(az.t==='annulla'||az.t==='aiuto')return fb('info','GIA_FINITO');s.fb=s0.fb;return s}
+ if(az.t==='annulla'){if(!s.storia.length)return fb('info','NIENTE_DA_ANNULLARE');
+  Object.assign(s,JSON.parse(s.storia.pop()));s.sel=[];s.input='';s.aiutoLiv=0;s.stat.annulla++;const nf=fasiDi(P,s)[s.fase];if(nf.entra&&nf.tipo!=='colonna')nf.entra(s);return fb('info','ANNULLATO')}
+ if(az.t==='aiuto'){s.stat.aiuti++;s.aiutoLiv=Math.min(3,s.aiutoLiv+1);return fb('aiuto','AIUTO',P.aiuto(s,s.aiutoLiv))}
+ if(az.t==='deseleziona'){s.sel=[];s.input='';return s}
+ if(az.t==='vista'){s.x.vista=az.v;s.fb=s0.fb;return s}
+ if(az.t==='tocca'){const tg=bersaglio(F,s,az.id);
+  if(tg==null){if(faseDi(F,s,az.id)>s.fase){s.sel=[];s.input='';return err('FUORI_ORDINE',{fase:fase.id})}return s}
+  if(fase.tipo==='semplifica'){if(fase.coppie.length===1){s.sel=s.sel.length===2?[]:fase.coppie[0].slice();return s}
+   if(s.sel.includes(tg)){s.sel=s.sel.filter(x=>x!==tg);return s}s.sel=s.sel.length===1?[s.sel[0],tg]:[tg];return s}
+  if(fase.tipo==='tocca'&&fase.interruttore){let Lc=(s.x[fase.id]||[]).slice();salva();const on=!Lc.includes(tg);
+   if(on){Lc.push(tg);if(Lc.length>fase.max)Lc.shift()}else Lc=Lc.filter(x=>x!==tg);s.x[fase.id]=Lc;s.passi.push({tipo:'riga',id:tg,on});
+   if(fase.completa(s)){s.passi.push({tipo:'fase',fase:fase.id});return chiudiFase()}
+   const r=P.validaTocco(s,fase,tg,on);if(r.errore)return err(r.errore,r.dati);return fb(r.info?'info':'ok',r.info||r.codice,r.dati)}
+  if(fase.tipo==='prova'){const v=fase.valoreDi(tg),Lp=s.x[fase.id]||[];salva();if(!Lp.some(q=>q.v===v))s.x[fase.id]=Lp.concat({v});
+   s.sel=[tg];s.passi.push({tipo:'prova',v,dati:P.esplora(s,fase,tg)});return fb('info','ESPLORA',P.esplora(s,fase,tg))}
+  if(fase.tipo==='tocca'){const fatti=s.x[fase.id]||[];if(fatti.includes(tg))return s;const r=P.validaTocco(s,fase,tg);
+   if(r.ignora)return s;if(r.errore)return err(r.errore,r.dati);
+   salva();s.x[fase.id]=fatti.concat(tg);s.passi.push({tipo:'tocco',fase:fase.id,id:tg,dati:r.dati});
+   if(!fase.conFine&&fase.completa(s))return chiudiFase();return fb('ok',r.codice,r.dati)}
+  if(fase.tipo==='lista')return valoreLista(fase.valoreDi(tg));
+  if(fase.tipo==='colonna')return s;
+  if(fase.tipo==='scegli'&&s.ris[tg]!=null)return s;
+  if(fase.tipo==='catena'&&casellaFatta(s,dyn(fase.caselle,s).find(c=>c.id===tg)))return s;
+  if(s.sel[0]!==tg){s.sel=[tg];s.input=''}return s}
+ function valoreLista(v){const L=s.x[fase.id]||(s.x[fase.id]=[]),u=L[L.length-1],dl=P.datiLista(s);
+  if(u&&u.r==null)return fb('info','PRIMA_RISPONDI',Object.assign({v:u.v},dl));
+  const e=P.validaValore(s,fase,v);if(e){s.input='';return err(e.codice,e.dati)}
+  salva();L.push({v,r:null});s.input='';s.passi.push({tipo:'valore',v,c:L.length});return fb('ok','VALORE_GIUSTO',Object.assign({v,c:L.length},dl))}
+ if(fase.tipo==='scegli'&&az.t==='scegli'){const id=az.id||s.sel[0];if(!id||s.ris[id]!=null)return s;
+  const e=P.validaScelta(s.expr,id,az.v);if(e)return err(e.codice,e.dati);
+  salva();s.ris[id]=az.v;s.passi.push({tipo:'scelta',id,v:az.v});s.sel=[];
+  if(dyn(fase.bersagli,s).every(b=>s.ris[b]!=null))return chiudiFase();
+  if(fase.autoAvanza){const nx=dyn(fase.bersagli,s).find(b=>s.ris[b]==null);s.sel=nx?[nx]:[]}
+  return fb('ok','SCELTA_GIUSTA',{id,v:az.v})}
+ if(fase.tipo==='catena'){if(!s.sel.length)return s;const c=dyn(fase.caselle,s).find(k=>k.id===s.sel[0]);
+  if(az.t==='tasto')return tasti();
+  if(az.t==='ok'){if(s.input==='')return fb('info','SCRIVI_NUMERO');
+   const p=passoCorrente(s,c),op=opDi(s,p),a=leggi(s,p.a),b=leggi(s,p.b),n=+s.input,r=P.calcola(op,a,b);
+   if(n!==r){s.input='';return err(P.erroreCalcolo(p,op,a,b,n),{a,b,n,op})}
+   salva();s.ris[p.id]=n;s.passi.push({tipo:'calc',id:p.id,a,b,op,r:n});s.input='';
+   if(!casellaFatta(s,c))return fb('ok','PASSO_GIUSTO',{a,b,op,r:n});
+   s.sel=[];if(dyn(fase.caselle,s).every(k=>casellaFatta(s,k)))return chiudiFase();
+   return fb('ok','CASELLA_FINITA',{r:n})}
+  return s}
+ if(fase.tipo==='semplifica'){
+  if(az.t==='dividi'||az.t==='nonSemplifica'){if(s.sel.length!==2)return s;
+   const ca=trova(s.expr,s.sel[0]),cb=trova(s.expr,s.sel[1]),a=val(ca),b=val(cb);
+   if(az.t==='nonSemplifica'){if(gcd(a,b)>1)return err('COPPIA_HA_DIVISORE',{a,b});
+    salva();s.passi.push({tipo:'no',a,b});s.sel=[];if(avanza())return fine();return fb('ok','NON_SI_SEMPLIFICA',{a,b})}
+   const d=az.d,no=[a,b].filter(x=>x%d);if(no.length)return err('DIV_NON_ESATTA',{a,b,d,no});
+   salva();sostituisci(ca,a/d,d,'div');sostituisci(cb,b/d,d,'div');s.passi.push({tipo:'div',a,b,d,ra:a/d,rb:b/d});s.sel=[];
+   return fb('ok','DIVISO',{a,b,d,ra:a/d,rb:b/d,ancora:gcd(a/d,b/d)>1})}
+  if(az.t==='fineFase'){for(const[x,y]of fase.coppie){const a=val(trova(s.expr,x)),b=val(trova(s.expr,y));if(gcd(a,b)>1){s.sel=[];return err('RIS_RESTA_DIVISORE',{a,b})}}
+   salva();s.passi.push({tipo:'fase'});if(avanza())return fine();return fb('ok','FASE_FINITA',{fase:fase.id})}}
+ if(fase.tipo==='tocca'&&az.t==='fineFase'&&fase.conFine){const e=P.validaFine(s,fase);if(e)return err(e.codice,e.dati);
+  salva();s.passi.push({tipo:'fase',fase:fase.id});return chiudiFase()}
+ if(fase.tipo==='prova'&&az.t==='risposta'){if(!s.sel.length)return fb('info','PRIMA_SCEGLI');const v=fase.valoreDi(s.sel[0]);
+  const e=P.validaRisposta(s,fase,v);if(e)return err(e.codice,e.dati);salva();s.x[fase.id+'R']=v;s.passi.push({tipo:'risposta',v});return chiudiFase()}
+ if(fase.tipo==='lista'){const L=s.x[fase.id]||[],u=L[L.length-1],attesa=u&&u.r==null,scrivi=fase.scrivi(s);
+  if(az.t==='tasto'){if(attesa||!scrivi)return s;return tasti()}
+  if(az.t==='ok'){if(attesa||!scrivi)return s;if(s.input==='')return fb('info','SCRIVI_NUMERO');return valoreLista(+s.input)}
+  if(az.t==='si'||az.t==='no'){const dl=P.datiLista(s);if(!attesa)return fb('info','PRIMA_VALORE',dl);const si=az.t==='si';
+   const e=P.validaVerdetto(s,fase,u.v,si);if(e)return err(e.codice,e.dati);
+   salva();s.x[fase.id][L.length-1].r=si;s.passi.push({tipo:'verdetto',v:u.v,si});
+   if(si)return chiudiFase();return fb('ok','NO_GIUSTO',Object.assign({v:u.v},dl))}
+  return s}
+ if(fase.tipo==='colonna'){const Cc=s.x[fase.id],r=Cc[Cc.length-1];
+  if(az.t==='scegli'){if(r.p!=null)return s;const e=P.validaFattore(s,fase,r.n,az.v);if(e)return err(e.codice,e.dati);
+   salva();r.p=az.v;s.passi.push({tipo:'fattore',n:r.n,p:az.v});s.input='';return fb('ok','FATTORE_GIUSTO',{n:r.n,p:az.v})}
+  if(az.t==='tasto'){if(r.p==null)return s;return tasti()}
+  if(az.t==='ok'){if(r.p==null)return s;if(s.input==='')return fb('info','SCRIVI_NUMERO');
+   const n=+s.input,q=r.n/r.p;if(n!==q){s.input='';return err('FATT_QUOZIENTE',{a:r.n,b:r.p,n})}
+   salva();r.q=q;s.passi.push({tipo:'calc',a:r.n,b:r.p,op:'÷',r:q});s.input='';
+   if(q===1)return chiudiFase();Cc.push({n:q,p:null,q:null});return fb('ok','QUOZIENTE_GIUSTO',{a:r.n,b:r.p,r:q})}
+  return s}
+ return s}
+
+/* ================= 2. REGOLE DELL'ARGOMENTO: minimo comune multiplo, tre strade ================= */
+const AB='frazioni.mcm.',STRADE=['mazzetti','lista','fattori'];
+const cellaM=(j,k)=>`U${j}_${k}`,cellaD=(j,i)=>`D${j}_${i}`;
+const valT=id=>{const[r,c]=id.slice(1).split('_').map(Number);return r*c};
+/* tavola della strada ②: righe 1-10 + le righe dei numeri maggiori di 10 */
+const righeTavola=e=>[1,2,3,4,5,6,7,8,9,10].concat([e.a,e.b].filter(n=>n>10).sort((x,y)=>x-y));
+/* linee accese della tavola: 'H6' = riga del 6 (dalla prima colonna), 'V6' = colonna del 6 (dalla prima riga) */
+const numLinea=id=>+id.slice(1),accesi=s=>(s.x.ac||[]).map(numLinea);
+function celleLinea(e,id){const n=numLinea(id),o=[];if(id[0]==='H')for(let k=1;k<=10;k++)o.push(`T${n}_${k}`);else righeTavola(e).forEach(r=>o.push(`T${r}_${n}`));return o}
+function cellaDi(e,id,v){const n=numLinea(id);if(v%n)return null;const q=v/n;if(id[0]==='H')return q<=10?`T${n}_${q}`:null;return righeTavola(e).includes(q)?`T${q}_${n}`:null}
+const crit=n=>{const d=String(n).split('');return{u:n%10,cifre:d.join(' + '),somma:d.reduce((t,x)=>t+ +x,0),una:d.length===1}};
+const listaFattori=f=>basi(f).flatMap(p=>Array(f[p]).fill(p));
+function passiMcm(e){const l=listaFattori(e.sol.fm),o=[];for(let i=1;i<l.length;i++)o.push({id:'R'+i,op:'×',a:i===1?l[0]:'R'+(i-1),b:l[i]});return o}
+const bersagliPot=e=>[...basi(e.sol.fa).map(p=>'Ea'+p),...basi(e.sol.fb).map(p=>'Eb'+p)];
+const elementiSc=e=>{const o=[];basi(e.sol.fm).forEach(p=>{if(e.sol.fa[p])o.push('Sa'+p);if(e.sol.fb[p])o.push('Sb'+p)});return o};
+/* una strada è possibile con questa coppia? null = sì; altrimenti il motivo (senza svelare l'mcm) */
+function stradaNonAdatta(a,b,strada){const m=lcm(a,b);
+ if(strada==='mazzetti')return mcmConMazzetti(a,b)?null:{k:'mazzetti',n:[a,b].find(n=>n>20)||[a,b].find(n=>m/n>10)};
+ if(strada==='lista')return m/Math.max(a,b)<=10?null:{k:'lista'};
+ return null} /* fattori: sempre possibile (i primi che non sono nei pulsanti si scrivono con «Un altro numero primo…») */
+function espressione(a,b,strada,libero){const m=lcm(a,b),fa=fattorizza(a),fb=fattorizza(b),ab=PLUGIN.etichetteAbilita;
+ return{a,b,strada,sol:{m,G:Math.max(a,b),S:Math.min(a,b),fa,fb,fm:fattorizza(m)},tipologia:libero?'libero':a%b===0||b%a===0?'multiplo':'mcm',
+  abilita:strada==='mazzetti'?[ab[0]]:strada==='lista'?[ab[1]]:[ab[2],ab[3],ab[4],ab[5],ab[6]]}}
+const PLUGIN={
+ id:'mcm.tre-strade',
+ titolo:{it:'Il minimo comune multiplo (mcm)',fr:'Le plus petit commun multiple (PPCM)'},
+ tipologie:['multiplo','mcm','libero'],      /* libero = numeri scritti dall'alunno */                                                 /* solo aggiunte in fondo */
+ operazioni:STRADE,                                                            /* nel token il campo "operazione" contiene la strada */
+ etichetteAbilita:[AB+'mazzetti',AB+'lista',AB+'fattori',AB+'scomposizione',AB+'potenze',AB+'regola',AB+'calcolo'],
+ codiciErrore:['MCM_PRODOTTO','MCM_MCD','MCM_SOMMA','MCM_NON_MINIMO','MCM_MASSIMO','MCM_NON_COMUNE','LISTA_MULTIPLO_SBAGLIATO','LISTA_NON_STA','LISTA_STA_INVECE',
+  'FATT_NON_PRIMO','FATT_NON_DIVIDE','FATT_QUOZIENTE','FATT_ESPONENTE','FATT_ESP_MINORE','FATT_DIMENTICA_NON_COMUNE','FATT_DIMENTICA_COMUNE','FATT_PRODOTTO',
+  'FUORI_ORDINE','MAZZETTO_SBAGLIATO','LATO_DIVISORI','SCEGLI_GRANDE','TABELLINA_ALTRA'],   /* solo aggiunte in fondo */
+ codiciNonUsati:['LISTA_MULTIPLO_SBAGLIATO','LISTA_STA_INVECE','SCEGLI_GRANDE'], /* restano nell'elenco per i codici DG2 già consegnati (v1.0) */
+ tipoErrore:{MCM_PRODOTTO:'metodo',MCM_MCD:'metodo',MCM_SOMMA:'metodo',MCM_NON_MINIMO:'metodo',MCM_MASSIMO:'metodo',MCM_NON_COMUNE:'calcolo',LISTA_MULTIPLO_SBAGLIATO:'calcolo',LISTA_NON_STA:'calcolo',LISTA_STA_INVECE:'metodo',
+  FATT_NON_PRIMO:'metodo',FATT_NON_DIVIDE:'calcolo',FATT_QUOZIENTE:'calcolo',FATT_ESPONENTE:'calcolo',FATT_ESP_MINORE:'metodo',FATT_DIMENTICA_NON_COMUNE:'metodo',FATT_DIMENTICA_COMUNE:'metodo',FATT_PRODOTTO:'calcolo',
+  FUORI_ORDINE:'esplorazione',MAZZETTO_SBAGLIATO:'esplorazione',LATO_DIVISORI:'esplorazione',SCEGLI_GRANDE:'esplorazione',TABELLINA_ALTRA:'esplorazione'},
+ fasiRipasso:['mazzetti','lista','scomposizione','potenze','regola','calcolo'],
+ faseErrore:{MCM_PRODOTTO:'mazzetti',MCM_MCD:'mazzetti',MCM_SOMMA:'lista',MCM_NON_MINIMO:'mazzetti',MCM_MASSIMO:'lista',MCM_NON_COMUNE:'mazzetti',LISTA_MULTIPLO_SBAGLIATO:'lista',LISTA_NON_STA:'lista',LISTA_STA_INVECE:'lista',
+  FATT_NON_PRIMO:'scomposizione',FATT_NON_DIVIDE:'scomposizione',FATT_QUOZIENTE:'scomposizione',FATT_ESPONENTE:'potenze',FATT_ESP_MINORE:'regola',FATT_DIMENTICA_NON_COMUNE:'regola',FATT_DIMENTICA_COMUNE:'regola',FATT_PRODOTTO:'calcolo'},
+ percorsi:{
+  mazzetti:[
+   {id:'mz',tipo:'tocca',elementi:()=>Array.from({length:20},(_,i)=>'M'+(i+1)),completa:s=>(s.x.mz||[]).length===2},
+   {id:'mu',tipo:'tocca',elementi:s=>{const o=[];[s.expr.a,s.expr.b].forEach((n,j)=>{if(s.x.vista==='divisori')mazzetto(n).divisori.forEach((d,i)=>o.push(cellaD(j,i)));else for(let k=1;k<=10;k++)o.push(cellaM(j,k))});return o},completa:s=>(s.x.mu||[]).length>0}],
+  lista:[
+   {id:'ac',tipo:'tocca',interruttore:true,max:2,elementi:s=>[...righeTavola(s.expr).map(r=>'H'+r),...[1,2,3,4,5,6,7,8,9,10].map(k=>'V'+k)],completa:s=>{const n=accesi(s);return n.includes(s.expr.a)&&n.includes(s.expr.b)}},
+   {id:'ce',tipo:'prova',elementi:s=>[...new Set((s.x.ac||[]).flatMap(l=>celleLinea(s.expr,l)))],valoreDi:id=>valT(id)}],
+  fattori:[
+   {id:'sa',tipo:'colonna',numero:s=>s.expr.a,elementi:['sa_P']},
+   {id:'sb',tipo:'colonna',numero:s=>s.expr.b,elementi:['sb_P']},
+   {id:'pot',tipo:'scegli',autoAvanza:true,bersagli:s=>bersagliPot(s.expr),entra(s){s.sel=[bersagliPot(s.expr).find(b=>s.ris[b]==null)].filter(Boolean)}},
+   {id:'sc',tipo:'tocca',conFine:true,elementi:s=>elementiSc(s.expr)},
+   {id:'cal',tipo:'catena',caselle:s=>[{id:'cM',tocchi:['cM'],passi:passiMcm(s.expr)}],entra(s){s.sel=['cM']}}]},
+ calcola:(op,a,b)=>op==='×'?a*b:op==='÷'?a/b:op==='+'?a+b:a-b,
+ erroreCalcolo:()=>'FATT_PRODOTTO',
+ datiLista:s=>({G:s.expr.sol.G,S:s.expr.sol.S}),
+ validaTocco(s,f,id,on){const e=s.expr,{m,G,S}=e.sol;
+  if(f.id==='mz'){const n=+id.slice(1);return n===e.a||n===e.b?{codice:'MAZZETTO_GIUSTO',dati:{n}}:{errore:'MAZZETTO_SBAGLIATO',dati:{n,a:e.a,b:e.b}}}
+  if(f.id==='mu'){const j=+id[1],n=j?e.b:e.a,o=j?e.a:e.b,i=+id.split('_')[1];
+   if(id[0]==='D'){const v=mazzetto(n).divisori[i];return o%v===0?{errore:'MCM_MCD',dati:{v}}:{errore:'LATO_DIVISORI',dati:{v}}}
+   const v=n*i;if(v===m)return{codice:'MCM_TROVATO',dati:{v}};
+   if(v%o===0)return{errore:v===e.a*e.b?'MCM_PRODOTTO':'MCM_NON_MINIMO',dati:{v,a:e.a,b:e.b}};
+   if(v===G)return{errore:'MCM_MASSIMO',dati:{v,x:S}};
+   return{errore:'MCM_NON_COMUNE',dati:{v,x:o}}}
+  if(f.id==='ac'){const n=+id.slice(1),giusta=n===e.a||n===e.b;if(!on)return{info:'TABELLINA_SPENTA',dati:{n}};return giusta?{codice:'TABELLINA_ACCESA',dati:{n}}:{errore:'TABELLINA_ALTRA',dati:{n,a:e.a,b:e.b}}}
+  if(f.id==='sc'){const j=id[1]==='b',p=+id.slice(2),fx=j?e.sol.fb:e.sol.fa,fo=j?e.sol.fa:e.sol.fb;
+   if((s.x.sc||[]).some(c=>+c.slice(2)===p)||!fx[p])return{ignora:true};
+   if(fo[p]&&fo[p]>fx[p])return{errore:'FATT_ESP_MINORE',dati:{p,e:fx[p]}};
+   return{codice:'FATTORE_PRESO',dati:{p,e:fx[p],comune:!!fo[p]}}}
+  return{ignora:true}},
+ validaFine(s,f){const e=s.expr,fat=s.x.sc||[],manca=basi(e.sol.fm).filter(p=>!fat.some(c=>+c.slice(2)===p));if(!manca.length)return null;
+  const p=manca[0];return{codice:e.sol.fa[p]&&e.sol.fb[p]?'FATT_DIMENTICA_COMUNE':'FATT_DIMENTICA_NON_COMUNE',dati:{p}}},
+ esplora(s,f,id){const e=s.expr,v=valT(id),n=v%e.a===0?e.a:e.b,x=n===e.a?e.b:e.a;return{v,a:e.a,b:e.b,n,x,comune:v%e.a===0&&v%e.b===0}},
+ validaRisposta(s,f,v){const e=s.expr,{m,G,S}=e.sol;if(v===m)return null;
+  if(v%e.a===0&&v%e.b===0)return{codice:v===e.a*e.b?'MCM_PRODOTTO':'MCM_NON_MINIMO',dati:{v,a:e.a,b:e.b}};
+  if(v===G)return{codice:'MCM_MASSIMO',dati:{v,x:S}};if(v===e.a+e.b)return{codice:'MCM_SOMMA',dati:{v,a:e.a,b:e.b,G}};
+  const x=v%e.a?e.a:e.b;return{codice:'LISTA_NON_STA',dati:{v,S:x,q:Math.floor(v/x)}}},
+ validaValore(s,f,v){const e=s.expr,{G}=e.sol,c=(s.x.li||[]).length+1;if(v===G*c)return null;
+  if(v===e.a+e.b)return{codice:'MCM_SOMMA',dati:{v,a:e.a,b:e.b,G}};return{codice:'LISTA_MULTIPLO_SBAGLIATO',dati:{v,G,c}}},
+ validaVerdetto(s,f,v,si){const{G,S}=s.expr.sol,div=v%S===0;if(si===div)return null;
+  if(si)return v===G?{codice:'MCM_MASSIMO',dati:{v,x:S}}:{codice:'LISTA_NON_STA',dati:{v,S,q:Math.floor(v/S)}};
+  return{codice:'LISTA_STA_INVECE',dati:{v,S,c:v/S}}},
+ validaFattore(s,f,n,p){if(!primo(p))return{codice:'FATT_NON_PRIMO',dati:{p,d:minDiv(p),n}};
+  if(n%p)return{codice:'FATT_NON_DIVIDE',dati:Object.assign({n,p},crit(n))};return null},
+ validaScelta(expr,id,v){const n=id[1]==='a'?expr.a:expr.b,fx=id[1]==='a'?expr.sol.fa:expr.sol.fb,p=+id.slice(2);
+  return v===fx[p]?null:{codice:'FATT_ESPONENTE',dati:{n,p,v}}},
+ risultato(s){const e=s.expr;let m;
+  if(e.strada==='mazzetti'){const id=s.x.mu[0],j=+id[1];m=(j?e.b:e.a)*+id.split('_')[1]}
+  else if(e.strada==='lista')m=s.x.ceR
+  else{const ps=passiMcm(e);m=s.ris[ps[ps.length-1].id]}
+  return{m,a:e.a,b:e.b,strada:e.strada}},
+ genera(livello,rng,strada){strada=strada||'mazzetti';const R=(x,y)=>x+Math.floor(rng()*(y-x+1)),solo=(n,ps)=>basi(fattorizza(n)).every(p=>ps.includes(p)),mul=(a,b)=>a%b===0||b%a===0;
+  for(let t=0;t<100000;t++){let a,b;
+   if(strada==='mazzetti'){if(livello===1){const k=R(2,10);a=R(2,10);b=a*k;if(b>20)continue}
+    else if(livello===2){a=R(2,10);b=R(2,10)}else{a=R(2,20);b=R(2,20);if(Math.max(a,b)<=10)continue}
+    if(livello>1&&mul(a,b))continue;if(!mcmConMazzetti(a,b))continue}
+   else if(strada==='lista'){if(livello===1){const k=R(2,5);a=R(2,5);b=a*k;if(b>10)continue}
+    else if(livello===2){a=R(2,10);b=R(2,10)}else{a=R(11,20);b=R(2,20)}
+    if(livello>1&&mul(a,b))continue;if(lcm(a,b)/Math.max(a,b)>10)continue}
+   else{if(livello===1){a=R(4,30);b=R(4,30);if(!solo(a,[2,3])||!solo(b,[2,3])||!mul(a,b))continue}
+    else if(livello===2){a=R(4,40);b=R(4,40);if(!solo(a,[2,3,5])||!solo(b,[2,3,5])||mul(a,b)||lcm(a,b)>120)continue}
+    else{a=R(10,60);b=R(10,60);if(mul(a,b)||lcm(a,b)>360||!solo(a,[2,3,5,7,11,13])||!solo(b,[2,3,5,7,11,13]))continue;if(![a,b].some(n=>n%7===0||n%11===0||n%13===0))continue}}
+   if(a===b)continue;if(rng()<.5)[a,b]=[b,a];return espressione(a,b,strada)}
+  throw new Error('generatore')},
+ mossaGiusta(s,scegliFattore){if(s.finito)return[];const F=fasiDi(PLUGIN,s),f=F[s.fase],e=s.expr,{m,G,S}=e.sol;
+  const cifre=v=>String(v).split('').map(k=>({t:'tasto',k}));
+  if(f.id==='mz'){const n=[e.a,e.b].find(n=>!(s.x.mz||[]).includes('M'+n));return[{t:'tocca',id:'M'+n}]}
+  if(f.id==='mu')return[...(s.x.vista==='divisori'?[{t:'vista',v:'multipli'}]:[]),{t:'tocca',id:cellaM(0,m/e.a)}];
+  if(f.id==='ac'){const L=s.x.ac||[],visti=[],off=L.find(h=>{const n=numLinea(h),no=![e.a,e.b].includes(n)||visti.includes(n);visti.push(n);return no});if(off)return[{t:'tocca',id:off}];
+   const n=[e.a,e.b].find(n=>!accesi(s).includes(n));return[{t:'tocca',id:(n===e.b&&n<=10?'V':'H')+n}]}
+  if(f.id==='ce'){const id=(s.x.ac||[]).map(l=>cellaDi(e,l,m)).find(Boolean);return[...(s.sel[0]&&valT(s.sel[0])===m?[]:[{t:'tocca',id}]),{t:'risposta'}]}
+  if(f.id==='li'){const L=s.x.li||[],u=L[L.length-1];if(u&&u.r==null)return[{t:u.v%S?'no':'si'}];const c=L.length+1;
+   return G>10?[...cifre(G*c),{t:'ok'}]:[{t:'tocca',id:`T${G}_${c}`}]}
+  if(f.tipo==='colonna'){const Cc=s.x[f.id],r=Cc[Cc.length-1];if(r.p==null)return[{t:'scegli',v:(scegliFattore||minDiv)(r.n)}];return[...cifre(r.n/r.p),{t:'ok'}]}
+  if(f.id==='pot'){const id=bersagliPot(e).find(b=>s.ris[b]==null),fx=id[1]==='a'?e.sol.fa:e.sol.fb;return[{t:'scegli',id,v:fx[+id.slice(2)]}]}
+  if(f.id==='sc'){const fat=s.x.sc||[],p=basi(e.sol.fm).find(p=>!fat.some(c=>+c.slice(2)===p));if(p==null)return[{t:'fineFase'}];
+   return[{t:'tocca',id:'S'+((e.sol.fa[p]||0)>=(e.sol.fb[p]||0)?'a':'b')+p}]}
+  const c=dyn(f.caselle,s).find(k=>!casellaFatta(s,k)),p=passoCorrente(s,c);
+  return[...(s.sel[0]===c.id?[]:[{t:'tocca',id:c.tocchi[0]}]),...cifre(PLUGIN.calcola(p.op,leggi(s,p.a),leggi(s,p.b))),{t:'ok'}]},
+ risolvi(expr,scegliFattore){let s=nuovoStato(PLUGIN,0,null,0,clone(expr));const out=[];let g=0;
+  while(!s.finito&&g++<400){for(const az of PLUGIN.mossaGiusta(s,scegliFattore)){out.push(az);s=riduci(PLUGIN,s,az)}}return{azioni:out,stato:s}},
+ aiuto(s,liv){const F=fasiDi(PLUGIN,s),f=F[s.fase],e=s.expr,{m,G,S,fa,fb,fm}=e.sol;
+  if(f.id==='mz'){const n=[e.a,e.b].find(n=>!(s.x.mz||[]).includes('M'+n));return liv===1?{k:'MZ1',a:e.a,b:e.b}:liv===2?{k:'MZ2',n}:{k:'MZ3'}}
+  if(f.id==='mu')return liv===1?{k:'MU1'}:liv===2?{k:'MU2'}:{k:'MU3',a:e.a,b:e.b,ka:m/e.a,kb:m/e.b,m};
+  if(f.id==='ac'){const A=accesi(s),n=[e.a,e.b].find(n=>!A.includes(n)),off=A.find(r=>r!==e.a&&r!==e.b);
+   return liv===1?{k:'AC1',a:e.a,b:e.b}:liv===2?{k:'AC2',n,off}:{k:'AC3'}}
+  if(f.id==='ce')return liv===1?{k:'CE1'}:liv===2?{k:'CE2'}:{k:'MU3',a:e.a,b:e.b,ka:m/e.a,kb:m/e.b,m};
+  if(f.id==='li'){const L=s.x.li||[],u=L[L.length-1];
+   if(u&&u.r==null){const si=u.v%S===0;return liv===1?{k:'LV1',S,v:u.v}:liv===2?{k:'LV2',S,lista:[1,2,3,4,5,6,7,8,9,10].map(i=>S*i).join(', ')}:{k:'LV3',S,v:u.v,si,c:u.v/S}}
+   const c=L.length+1;return liv===1?{k:'LI1',G,c}:liv===2?{k:'LI2',G,c,scrivi:G>10}:{k:'LI3',G,c,v:G*c}}
+  if(f.tipo==='colonna'){const Cc=s.x[f.id],r=Cc[Cc.length-1];
+   if(r.p==null){const p=minDiv(r.n);return liv===1?{k:'FA1'}:liv===2?Object.assign({k:'FA2',n:r.n,p},crit(r.n)):{k:'FA3',n:r.n,p}}
+   return liv<3?{k:'OP2',a:r.n,b:r.p,op:'÷'}:{k:'OP3',a:r.n,b:r.p,op:'÷',r:r.n/r.p}}
+  if(f.id==='pot'){const id=s.sel[0]||bersagliPot(e).find(b=>s.ris[b]==null),n=id[1]==='a'?e.a:e.b,fx=id[1]==='a'?fa:fb,p=+id.slice(2);
+   return liv===1?{k:'PO1'}:liv===2?{k:'PO2',n,p,prod:listaFattori(fx).join(' × ')}:{k:'PO3',p,e:fx[p],n}}
+  if(f.id==='sc'){const fat=s.x.sc||[],p=basi(fm).find(p=>!fat.some(c=>+c.slice(2)===p));if(liv===1)return{k:'SC1'};if(p==null)return{k:'SC0'};
+   return liv===2?{k:'SC2',p,a:e.a,b:e.b,ea:fa[p]||0,eb:fb[p]||0}:{k:'SC3',p,e:fm[p]}}
+  const c=dyn(f.caselle,s)[0],p=passoCorrente(s,c),a=leggi(s,p.a),b=leggi(s,p.b);
+  return liv===1?{k:'CAL1'}:liv===2?{k:'OP2',a,b,op:'×'}:{k:'OP3',a,b,op:'×',r:a*b}},
+ spiega:(fb,lang)=>testoFeedback(fb,lang)
+};
+
+/* ================= TESTI IT / FR ================= */
+const pw=(p,e)=>e>1?`${p}<sup>${e}</sup>`:String(p);
+const T={
+it:{titolo:'Il minimo comune multiplo (mcm)',liv:'Livello',es:'Esercizio',di:'di',tavola:'Tavola',calc:'Calcolatrice',ripasso:'Ripasso',sigla:'Sigla',strada:'Strada',
+ strade:{mazzetti:'I mazzetti',lista:'Tavola e lista',fattori:'I fattori primi'},stradeBreve:{mazzetti:'Mazzetti',lista:'Lista',fattori:'Fattori'},
+ stradeD:{mazzetti:'Apro i due mazzetti e cerco il primo numero uguale.',lista:'Accendo nella tavola le due tabelline e cerco il primo numero che c’è in tutte e due.',fattori:'Divido per i numeri primi fino a 1, poi prendo i fattori con l’esponente più grande.'},
+ soloVenti:'Solo numeri fino a 20.',libro:'È il metodo del libro.',sceltaT:'Come vuoi cercare l’mcm? Scegli una strada.',livD:['uno sta nella tabellina dell’altro','numeri piccoli','numeri più grandi'],inizia2:'Inizia',
+ mcmDi:(a,b)=>`mcm di ${a} e ${b}`,
+ fasi:{ac:'Accendo le due tabelline',ce:'Cerco il primo comune',mz:'Scelgo i mazzetti',mu:'Cerco il primo uguale',gr:'Il numero più grande',li:'Multipli e tabellina',sa:'Scompongo il primo numero',sb:'Scompongo il secondo numero',pot:'Potenze',sc:'Scelgo i fattori',cal:'Calcolo'},
+ scomp:n=>`Scompongo ${n}`,multDi:n=>`Multipli di ${n}`,
+ gruppi:{mazzetti:'I mazzetti',lista:'La lista dei multipli',scomposizione:'La scomposizione',potenze:'Le potenze',regola:'La regola dei fattori',calcolo:'Il calcolo finale'},
+ ins:{mz:()=>'Trova questi due mazzetti e toccali.',ac:(a,b)=>`Accendi le due tabelline: tocca il ${a} e il ${b} nella prima riga o nella prima colonna.`,ce:'Tocca i multipli che vuoi: cerca il più piccolo che c’è in tutte e due le tabelline accese.',ceSel:v=>`${v} è l’mcm?`,mu:'Tocca il primo numero che sta in tutti e due i mazzetti.',muD:'Questo è il lato dei divisori. Per l’mcm premi «Gira» e torna ai multipli.',
+  gr:'Tocca il numero più grande.',liT:(G,c)=>c===1?`Tocca il primo multiplo del ${G}: ${G} × 1.`:`Tocca nella tavola il multiplo dopo del ${G}.`,liS:G=>`Scrivi il multiplo dopo del ${G}.`,liQ:(v,S)=>`${v} sta anche nella tabellina del ${S}?`,
+  col:n=>`Per quale numero primo si divide ${n}?`,colQ:(n,p)=>`Scrivi il risultato: ${n} ÷ ${p}.`,pot:'Scrivi gli esponenti: quante volte c’è ogni fattore?',sc:'Per ogni fattore tocca la potenza da prendere.',cal:'Moltiplica i fattori, uno alla volta.',fine:'Esercizio finito!'},
+ dispari:'dispari',pari:'pari',mazzetto:n=>`mazzetto del ${n}`,qualeGrande:'Quale numero è più grande?',
+ mzT:(a,b)=>`Cerca i mazzetti del ${a} e del ${b}`,mzP2:'Quando li hai presi tutti e due, si aprono uno accanto all’altro.',cerca:'Cerca:',daTrovare:'da trovare',presoM:'✓ preso',
+ acT:(a,b)=>`Accendi le tabelline del ${a} e del ${b}`,acP:'Tocca i numeri nella prima riga (in alto) o nella prima colonna (a sinistra): si accende la tabellina in verticale o in orizzontale. Al massimo due tabelline accese: tocca di nuovo per spegnere. Una in orizzontale e una in verticale si incrociano su un multiplo comune.',tabDi:n=>`tabellina del ${n}`,
+ ceTutte:v=>`${v} è in tutte e due le tabelline.`,ceSolo:(v,n)=>`${v} sta solo nella tabellina del ${n}.`,cePiccolo:'È il più piccolo? Allora è l’mcm.',ceBtn:v=>`${v} è l’mcm`,ceCont:'Continuo a cercare',ceBox:'Puoi toccare i multipli in qualsiasi ordine, anche saltando. Conta solo la risposta finale.',ceP:'Tocca un numero in una delle due tabelline accese.',toccati:'Numeri che ho toccato',daAccendere:'Tabelline da accendere',etC:(a,b)=>`${a} e ${b} ✓`,etS:n=>`solo ${n}`,chTab:(a,b)=>`tabelline ${a} e ${b}`,chProva:(v,t)=>`${v} → ${t}`,mzP:'A azzurro = dispari · B viola = pari',aperti:'Mazzetti aperti',gira:'Gira: vedo i divisori',giraM:'Gira: torno ai multipli',
+ latoM:'Lato dei multipli: il numero in alto è × 1.',latoD:'Lato dei divisori: servono per semplificare, non per l’mcm.',tre:'Le 3 strade per l’mcm',
+ si:'Sì',no:'No',siP:v=>`Se sì, ${v} è l’mcm. Se no, cerca il multiplo dopo.`,liTP:'Tocca il multiplo dopo nella riga colorata della tavola.',liSP:'Scrivi il multiplo con il tastierino.',
+ divido:n=>`Divido ${n} per…`,criteri:'Come capisco se si divide',crit:['l’ultima cifra è pari (0 2 4 6 8)','la somma delle cifre sta nella tabellina del 3','finisce con 0 o con 5'],
+ quante:(p,n)=>`Quante volte c’è il ${p} nella colonna del ${n}?`,potP:'Tocca un quadratino vicino a un fattore.',
+ regola:'<b>Regola:</b> prendo i fattori <b>comuni e non comuni</b>, una sola volta, con l’<b>esponente più grande</b>.',regolaSvg:['Regola: fattori comuni e non comuni,','presi una sola volta, con l’esponente più grande.'],
+ scP:'Tocca nella tabella la potenza da prendere per ogni fattore. Poi premi «Ho preso tutti i fattori».',preso:'Ho preso tutti i fattori',
+ comune:'comune',nonComune:'non comune',canc:'Cancella',okk:'OK',
+ finePan:'Risultato',suLiv:n=>`Prova il livello ${n}`,chiudi:'Ho finito per oggi',confrTit:(a,b)=>`<b>Strade per ${a} e ${b}</b>`,stesso:'Stesso mcm!',controlla:'Controllo con un’altra strada:',
+ noAdatta:r=>r.k==='mazzetti'?(r.n>20?'I mazzetti arrivano solo fino al 20.':`Il mazzetto del ${r.n} arriva solo a ${10*r.n}: l’mcm è più grande.`):r.k==='lista'?'Servono più di 10 multipli: la lista è troppo lunga.':`Il ${r.p} è un numero primo che non c’è nella tastiera.`,
+ mieiNum:'I miei numeri',mieiT:'Scrivo io i due numeri',mieiP:'Per esempio i denominatori di un altro esercizio. Numeri da 2 a 99.',n1:'1° numero',n2:'2° numero',numErr:'Scrivi due numeri da 2 a 99.',numUguali:n=>`I due numeri sono uguali: l’mcm è ${n}.`,conQuale:'Con quale strada?',altri:'Scrivo altri numeri',altroP:'Un altro numero primo…',altroNo:'Torna ai pulsanti',
+ indietro:'Indietro',aiuto:'Aiuto',nuovo:'Nuovo esercizio',
+ passi:'Passi',passiVuoto:'Qui restano scritti i tuoi passi.',fbVuoto:'Qui compare la risposta.',
+ chMz:n=>`mazzetto ${n}`,chGr:v=>`il più grande: ${v}`,chV:(v,c,G)=>`${G}×${c} = ${v}`,chSi:v=>`${v} → sì`,chNo:v=>`${v} → no`,chPot:(n,p,e)=>`${n}: ${pw(p,e)}`,chSc:(p,e)=>`prendo ${pw(p,e)}`,
+ scegliSigla:'Scegli la tua sigla',inizia:'Tocca la tua sigla per iniziare.',chiudiX:'Chiudi',
+ fineTit:'Allenamento completato!',fineTxt:(n,p)=>`Hai fatto ${n} esercizi, ${p} al primo colpo.`,vedoVoto:'Vedo il mio voto',continuo:'Continuo ancora',
+ votoTit:'Il tuo voto',statT:(n,p,e)=>`${n} esercizi · ${p} al primo colpo · ${e} errori`,daRip:'Da ripassare',errN:n=>n===1?'1 errore':`${n} errori`,
+ tokTit:'Il tuo codice risultato',tokIstr:'Copialo e incollalo nell’app Risultati, oppure consegnalo su Classroom.',copia:'Copia il codice',copiato:'Copiato ✓',copiaMan:'Tieni premuto sul codice, scegli «Seleziona tutto» e poi «Copia».',apriRis:'Apri i Risultati',nuovaSeduta:'Nuova seduta',ricevuta:'Ricevuta completa (solo per l’educatore)',
+ giud:{g4:'Non ancora sufficiente. Non scoraggiarti: ogni esercizio ti allena. Ripassa e riprova.',g5:'Quasi sufficiente: ti manca poco. Ripassa e riprova.',g6:'Sufficiente: ce l’hai fatta!',g7:'Bene! Stai prendendo il ritmo.',g8:'Molto bene! Il metodo funziona.',g9:'Ottimo lavoro! Sei preciso.',g10:'Eccellente! Un lavoro perfetto.'},
+ rip:['Prendo i <b>mazzetti</b> dei due numeri. Sul lato dei multipli cerco il <b>primo numero uguale</b>: è l’mcm. Il numero in alto conta come × 1.',
+  'Nella tavola pitagorica <b>accendo le tabelline</b> dei due numeri (in orizzontale o in verticale). Cerco il <b>primo numero</b> che c’è <b>in tutte e due</b>: è l’mcm. Dove una riga e una colonna si incrociano c’è sempre un multiplo comune (il loro prodotto), ma non sempre il più piccolo. (Il libro parte dai multipli del numero più grande.)',
+  'Divido ogni numero per i <b>numeri primi</b> (2, 3, 5, 7, 11, 13…) fino ad arrivare a 1. Scrivo il numero come <b>prodotto di potenze</b>. mcm = fattori <b>comuni e non comuni</b>, presi una sola volta, con l’<b>esponente più grande</b>.'],
+ ripEs:'Esempio: 12 e 18',ripEsL:['① mazzetti: 12, 24, <b>36</b> e 18, <b>36</b>','② tabelline del 12 e del 18: 12, 24, <b>36</b> e 18, <b>36</b>','③ 12 = 2<sup>2</sup> × 3, 18 = 2 × 3<sup>2</sup> → mcm = 2<sup>2</sup> × 3<sup>2</sup> = <b>36</b>'],
+ ripSempre:'Le tre strade danno sempre lo stesso mcm.',
+ ok:{TABELLINA_ACCESA:d=>`Giusto: la tabellina del ${d.n} è accesa.`,MAZZETTO_GIUSTO:d=>`Giusto: hai preso il mazzetto del ${d.n}.`,
+  FASE_FINITA:d=>({ac:'Giusto! Adesso tocca i multipli e cerca il primo che c’è in tutte e due le tabelline.',mz:'Giusto! Adesso cerca il primo numero uguale nei due mazzetti.',gr:'Giusto! Adesso scrivi i multipli del numero più grande.',sa:'Giusto! Adesso scomponi il secondo numero.',sb:'Giusto! Adesso scrivi i due numeri come prodotto di potenze.',
+   pot:'Giusto! Ora ricorda la regola: fattori comuni e non comuni, presi una sola volta, con l’esponente più grande.',sc:'Giusto! Adesso moltiplica i fattori.'})[d.fase]||'Giusto!',
+  VALORE_GIUSTO:d=>`Giusto: ${d.G} × ${d.c} = ${d.v}. Sta anche nella tabellina del ${d.S}?`,NO_GIUSTO:d=>`Giusto: ${d.v} non sta nella tabellina del ${d.S}. Cerca il multiplo dopo.`,
+  FATTORE_GIUSTO:d=>`Giusto: ${d.n} si divide per ${d.p}. Adesso scrivi ${d.n} ÷ ${d.p}.`,QUOZIENTE_GIUSTO:d=>`Giusto: ${d.a} ÷ ${d.b} = ${d.r}.`,
+  SCELTA_GIUSTA:d=>`Giusto: esponente ${d.v}.`,FATTORE_PRESO:d=>`Giusto: prendo ${pw(d.p,d.e)}`+(d.comune?' (fattore comune, esponente più grande).':' (fattore non comune: si prende lo stesso).'),
+  PASSO_GIUSTO:d=>`Giusto: ${d.a} ${d.op} ${d.b} = ${d.r}.`,CASELLA_FINITA:d=>`Giusto: ${d.r}.`,
+  ESERCIZIO_FINITO:d=>`Bravo! L’mcm di ${d.a} e ${d.b} è ${d.m}.`},
+ err:{MCM_PRODOTTO:d=>`${d.v} è ${d.a} × ${d.b}: sta in tutti e due i mazzetti, ma c’è un numero uguale più piccolo. Guarda più in alto.`,
+  MCM_MCD:d=>`${d.v} è un divisore comune: serve per semplificare. L’mcm è un multiplo: premi «Gira» e torna ai multipli.`,
+  MCM_SOMMA:d=>`${d.v} è ${d.a} + ${d.b}: i numeri non si sommano. Scrivi i multipli del ${d.G}.`,
+  MCM_NON_MINIMO:d=>`${d.v} sta in tutti e due i mazzetti, ma non è il primo. Cerca un numero uguale più in alto.`,
+  MCM_MASSIMO:d=>`${d.v} è il numero più grande, ma non sta nella tabellina del ${d.x}.`,
+  MCM_NON_COMUNE:d=>`${d.v} non sta nel mazzetto del ${d.x}. Cerca un numero che c’è in tutti e due.`,
+  LISTA_MULTIPLO_SBAGLIATO:d=>d.c===1?`${d.v} non è il primo multiplo del ${d.G}: il primo multiplo è ${d.G} × 1.`:`${d.v} non è ${d.G} × ${d.c}. Calcola ${d.G} × ${d.c} con la tavola, oppure aggiungi ${d.G} al multiplo di prima.`,
+  LISTA_NON_STA:d=>`${d.v} non sta nella tabellina del ${d.S}: ${d.S} × ${d.q} = ${d.S*d.q} e ${d.S} × ${d.q+1} = ${d.S*(d.q+1)}.`,
+  LISTA_STA_INVECE:d=>`${d.v} sta nella tabellina del ${d.S}: ${d.S} × ${d.c} = ${d.v}.`,
+  FATT_NON_PRIMO:d=>`${d.p} non è un numero primo: si divide anche per ${d.d}. Usa solo numeri primi (2, 3, 5, 7, 11, 13…).`,
+  FATT_NON_DIVIDE:d=>d.p===2?`${d.n} non si divide per 2: l’ultima cifra, ${d.u}, è dispari.`:d.p===3?(d.una?`${d.n} non sta nella tabellina del 3.`:`${d.n} non si divide per 3: ${d.cifre} = ${d.somma}, e ${d.somma} non sta nella tabellina del 3.`):d.p===5?`${d.n} non si divide per 5: non finisce con 0 o con 5.`:`${d.n} ÷ ${d.p} non dà un numero intero. Prova un altro numero primo.`,
+  FATT_QUOZIENTE:d=>`${d.a} ÷ ${d.b} non fa ${d.n}. Pensa: ${d.b} × quanto fa ${d.a}?`,
+  FATT_ESPONENTE:d=>`Il ${d.p} non c’è ${d.v} ${d.v===1?'volta':'volte'} nella colonna del ${d.n}. Conta di nuovo i ${d.p} a destra della linea.`,
+  FATT_ESP_MINORE:d=>`${d.p}<sup>${d.e}</sup> ha l’esponente più piccolo. Il ${d.p} è comune: prendi l’esponente più grande.`,
+  FATT_DIMENTICA_NON_COMUNE:d=>`Manca il ${d.p}: è un fattore non comune, ma si prende lo stesso.`,
+  FATT_DIMENTICA_COMUNE:d=>`Manca il ${d.p}: è un fattore comune, si prende con l’esponente più grande.`,
+  FATT_PRODOTTO:d=>`${d.a} × ${d.b} non fa ${d.n}. Guarda la tavola pitagorica o usa la calcolatrice.`},
+ info:{TABELLINA_SPENTA:d=>`Hai spento la tabellina del ${d.n}.`,TABELLINA_ALTRA:d=>`Hai acceso la tabellina del ${d.n}. Per l’mcm di ${d.a} e ${d.b} servono le tabelline del ${d.a} e del ${d.b}.`,
+  ESPLORA:d=>d.comune?`${d.v} sta nella tabellina del ${d.a} e in quella del ${d.b}.`:`${d.v} sta nella tabellina del ${d.n}, ma non in quella del ${d.x}.`,PRIMA_SCEGLI:()=>'Prima tocca un numero nella tavola.',
+  FUORI_ORDINE:d=>`Un passo alla volta: adesso tocca a «${T.it.fasi[d.fase]}».`,MAZZETTO_SBAGLIATO:d=>`Questo è il mazzetto del ${d.n}. Cerca il ${d.a} e il ${d.b}.`,
+  LATO_DIVISORI:d=>`${d.v} è un divisore. L’mcm si cerca tra i multipli: premi «Gira».`,SCEGLI_GRANDE:d=>`${d.v} è il più piccolo. Si parte dal numero più grande: così si fa prima.`,
+  PRIMA_RISPONDI:d=>`Prima rispondi: ${d.v} sta nella tabellina del ${d.S}?`,PRIMA_VALORE:()=>'Prima trova il multiplo dopo.',
+  NIENTE_DA_ANNULLARE:()=>'Non c’è niente da annullare.',ANNULLATO:()=>'Ho annullato l’ultima mossa.',SCRIVI_NUMERO:()=>'Scrivi prima un numero.',GIA_FINITO:()=>'Questo esercizio è finito. Premi «Nuovo esercizio».'},
+ aiutoT:{AC1:d=>`Nella prima riga o nella prima colonna della tavola tocca il ${d.a} e il ${d.b}: si accendono le loro tabelline.`,AC2:d=>d.off?`Spegni la tabellina del ${d.off} e accendi quella del ${d.n}.`:`Manca la tabellina del ${d.n}.`,AC3:()=>'I numeri da toccare hanno il bordo tratteggiato.',
+  CE1:()=>'L’mcm è il numero più piccolo che c’è in tutte e due le tabelline accese.',CE2:()=>'I numeri con il bordo nero sono in tutte e due le tabelline. Quale è il più piccolo?',
+  MZ1:d=>`Cerca i numeri ${d.a} e ${d.b} nelle due file di mazzetti.`,MZ2:d=>`${d.n} è ${d.n%2?'dispari: sta nella fila A (azzurra)':'pari: sta nella fila B (viola)'}.`,MZ3:()=>'I mazzetti da toccare hanno il bordo nero tratteggiato.',
+  MU1:()=>'L’mcm è il primo numero che c’è in tutti e due i mazzetti. Parti dall’alto e scendi.',MU2:()=>'I numeri uguali hanno il bordo spesso e il segno =. Quale è il più piccolo?',MU3:d=>`${d.a} × ${d.ka} = ${d.m} e ${d.b} × ${d.kb} = ${d.m}: l’mcm è ${d.m}.`,
+  GR1:()=>'Nella lista si scrivono i multipli del numero più grande.',GR2:d=>`Confronta ${d.a} e ${d.b}: quale viene dopo, quando conti?`,GR3:d=>`Il più grande è ${d.G}.`,
+  LI1:d=>`Il multiplo dopo è ${d.G} × ${d.c}.`,LI2:d=>d.scrivi?`Al multiplo di prima aggiungi ${d.G}.`:`Nella riga del ${d.G} guarda sotto la colonna ${d.c}.`,LI3:d=>`${d.G} × ${d.c} = ${d.v}.`,
+  LV1:d=>`Guarda la tabellina del ${d.S}: c’è anche ${d.v}?`,LV2:d=>`Tabellina del ${d.S}: ${d.lista}.`,LV3:d=>d.si?`Sì: ${d.S} × ${d.c} = ${d.v}.`:`No: ${d.v} non sta nella tabellina del ${d.S}.`,
+  FA1:()=>'Cerca un numero primo che divide il numero. Guarda i criteri del 2, del 3 e del 5.',
+  FA2:d=>d.p===d.n?`${d.n} è un numero primo: si divide solo per sé stesso.`:d.p===2?`${d.n} finisce con ${d.u}, una cifra pari: si divide per 2.`:d.p===3?`${d.una?d.n:d.cifre+' = '+d.somma}: sta nella tabellina del 3.`:d.p===5?`${d.n} finisce con ${d.u}: si divide per 5.`:`${d.n} non si divide per 2, 3 e 5. Prova con ${d.p}.`,
+  FA3:d=>`${d.n} si divide per ${d.p}.`,
+  OP2:d=>d.op==='÷'?`Calcola ${d.a} ÷ ${d.b}: pensa ${d.b} × quanto fa ${d.a}.`:`Calcola ${d.a} × ${d.b}. Puoi usare la tavola pitagorica.`,OP3:d=>`${d.a} ${d.op} ${d.b} = ${d.r}.`,
+  PO1:()=>'L’esponente dice quante volte c’è il fattore nella colonna, a destra della linea.',PO2:d=>`${d.n} = ${d.prod}: conta i ${d.p}.`,PO3:d=>`Nella colonna del ${d.n} il ${d.p} c’è ${d.e} ${d.e===1?'volta':'volte'}: esponente ${d.e}.`,
+  SC1:()=>'Regola: fattori comuni e non comuni, presi una sola volta, con l’esponente più grande.',SC0:()=>'Hai preso tutti i fattori: premi «Ho preso tutti i fattori».',
+  SC2:d=>d.ea&&d.eb?`Il ${d.p} è comune: in ${d.a} c’è ${pw(d.p,d.ea)}, in ${d.b} c’è ${pw(d.p,d.eb)}. Prendi l’esponente più grande.`:`Il ${d.p} c’è solo in ${d.ea?d.a:d.b}: è non comune, ma si prende lo stesso.`,
+  SC3:d=>`Prendi ${pw(d.p,d.e)}.`,CAL1:()=>'Moltiplica i primi due fattori, poi il risultato per il fattore dopo.'},
+ giusto:'Giusto',sbagliato:'Riprova',aiutoL:'Aiuto'},
+fr:{titolo:'Le plus petit commun multiple (PPCM)',liv:'Niveau',es:'Exercice',di:'sur',tavola:'Table',calc:'Calculatrice',ripasso:'Rappel',sigla:'Code',strada:'Méthode',
+ strade:{mazzetti:'Les paquets',lista:'Table et liste',fattori:'Les facteurs premiers'},stradeBreve:{mazzetti:'Paquets',lista:'Liste',fattori:'Facteurs'},
+ stradeD:{mazzetti:'J’ouvre les deux paquets et je cherche le premier nombre égal.',lista:'J’allume dans la table les deux tables de multiplication et je cherche le premier nombre qui est dans les deux.',fattori:'Je divise par les nombres premiers jusqu’à 1, puis je prends les facteurs avec le plus grand exposant.'},
+ soloVenti:'Seulement les nombres jusqu’à 20.',libro:'C’est la méthode du livre.',sceltaT:'Comment veux-tu chercher le PPCM ? Choisis une méthode.',livD:['l’un est dans la table de l’autre','petits nombres','nombres plus grands'],inizia2:'Commencer',
+ mcmDi:(a,b)=>`PPCM de ${a} et ${b}`,
+ fasi:{ac:'J’allume les deux tables',ce:'Je cherche le premier commun',mz:'Je choisis les paquets',mu:'Je cherche le premier égal',gr:'Le plus grand nombre',li:'Multiples et table',sa:'Je décompose le premier nombre',sb:'Je décompose le deuxième nombre',pot:'Puissances',sc:'Je choisis les facteurs',cal:'Calcul'},
+ scomp:n=>`Je décompose ${n}`,multDi:n=>`Multiples de ${n}`,
+ gruppi:{mazzetti:'Les paquets',lista:'La liste des multiples',scomposizione:'La décomposition',potenze:'Les puissances',regola:'La règle des facteurs',calcolo:'Le calcul final'},
+ ins:{mz:()=>'Trouve ces deux paquets et touche-les.',ac:(a,b)=>`Allume les deux tables : touche ${a} et ${b} dans la première ligne ou dans la première colonne.`,ce:'Touche les multiples que tu veux : cherche le plus petit qui est dans les deux tables allumées.',ceSel:v=>`${v} est le PPCM ?`,mu:'Touche le premier nombre qui est dans les deux paquets.',muD:'C’est le côté des diviseurs. Pour le PPCM, appuie sur « Retourne » et reviens aux multiples.',
+  gr:'Touche le plus grand nombre.',liT:(G,c)=>c===1?`Touche le premier multiple de ${G} : ${G} × 1.`:`Touche dans la table le multiple suivant de ${G}.`,liS:G=>`Écris le multiple suivant de ${G}.`,liQ:(v,S)=>`${v} est aussi dans la table de ${S} ?`,
+  col:n=>`Par quel nombre premier se divise ${n} ?`,colQ:(n,p)=>`Écris le résultat : ${n} ÷ ${p}.`,pot:'Écris les exposants : combien de fois il y a chaque facteur ?',sc:'Pour chaque facteur, touche la puissance à prendre.',cal:'Multiplie les facteurs, un à la fois.',fine:'Exercice terminé !'},
+ dispari:'impairs',pari:'pairs',mazzetto:n=>`paquet de ${n}`,qualeGrande:'Quel nombre est le plus grand ?',
+ mzT:(a,b)=>`Cherche les paquets de ${a} et de ${b}`,mzP2:'Quand tu les as pris tous les deux, ils s’ouvrent l’un à côté de l’autre.',cerca:'Cherche :',daTrovare:'à trouver',presoM:'✓ pris',
+ acT:(a,b)=>`Allume les tables de ${a} et de ${b}`,acP:'Touche les nombres dans la première ligne (en haut) ou dans la première colonne (à gauche) : la table s’allume à la verticale ou à l’horizontale. Au maximum deux tables allumées : touche encore pour éteindre. Une horizontale et une verticale se croisent sur un multiple commun.',tabDi:n=>`table de ${n}`,
+ ceTutte:v=>`${v} est dans les deux tables.`,ceSolo:(v,n)=>`${v} est seulement dans la table de ${n}.`,cePiccolo:'C’est le plus petit ? Alors c’est le PPCM.',ceBtn:v=>`${v} est le PPCM`,ceCont:'Je continue à chercher',ceBox:'Tu peux toucher les multiples dans n’importe quel ordre, même en sautant. Seule la réponse finale compte.',ceP:'Touche un nombre dans une des deux tables allumées.',toccati:'Nombres que j’ai touchés',daAccendere:'Tables à allumer',etC:(a,b)=>`${a} et ${b} ✓`,etS:n=>`seulement ${n}`,chTab:(a,b)=>`tables ${a} et ${b}`,chProva:(v,t)=>`${v} → ${t}`,mzP:'A bleu = impairs · B violet = pairs',aperti:'Paquets ouverts',gira:'Retourne : je vois les diviseurs',giraM:'Retourne : je reviens aux multiples',
+ latoM:'Côté des multiples : le nombre en haut est × 1.',latoD:'Côté des diviseurs : ils servent à simplifier, pas pour le PPCM.',tre:'Les 3 méthodes pour le PPCM',
+ si:'Oui',no:'Non',siP:v=>`Si oui, ${v} est le PPCM. Sinon, cherche le multiple suivant.`,liTP:'Touche le multiple suivant dans la ligne colorée de la table.',liSP:'Écris le multiple avec le clavier.',
+ divido:n=>`Je divise ${n} par…`,criteri:'Comment savoir s’il se divise',crit:['le dernier chiffre est pair (0 2 4 6 8)','la somme des chiffres est dans la table de 3','il finit par 0 ou par 5'],
+ quante:(p,n)=>`Combien de fois il y a ${p} dans la colonne de ${n} ?`,potP:'Touche une petite case à côté d’un facteur.',
+ regola:'<b>Règle :</b> je prends les facteurs <b>communs et non communs</b>, une seule fois, avec le <b>plus grand exposant</b>.',regolaSvg:['Règle : facteurs communs et non communs,','pris une seule fois, avec le plus grand exposant.'],
+ scP:'Dans le tableau, touche la puissance à prendre pour chaque facteur. Puis appuie sur « J’ai pris tous les facteurs ».',preso:'J’ai pris tous les facteurs',
+ comune:'commun',nonComune:'non commun',canc:'Effacer',okk:'OK',
+ finePan:'Résultat',suLiv:n=>`Essaie le niveau ${n}`,chiudi:'J’ai fini pour aujourd’hui',confrTit:(a,b)=>`<b>Méthodes pour ${a} et ${b}</b>`,stesso:'Même PPCM !',controlla:'Je vérifie avec une autre méthode :',
+ noAdatta:r=>r.k==='mazzetti'?(r.n>20?'Les paquets vont seulement jusqu’à 20.':`Le paquet de ${r.n} va seulement jusqu’à ${10*r.n} : le PPCM est plus grand.`):r.k==='lista'?'Il faut plus de 10 multiples : la liste est trop longue.':`${r.p} est un nombre premier qui n’est pas sur le clavier.`,
+ mieiNum:'Mes nombres',mieiT:'J’écris les deux nombres',mieiP:'Par exemple les dénominateurs d’un autre exercice. Nombres de 2 à 99.',n1:'1er nombre',n2:'2e nombre',numErr:'Écris deux nombres de 2 à 99.',numUguali:n=>`Les deux nombres sont égaux : le PPCM est ${n}.`,conQuale:'Avec quelle méthode ?',altri:'J’écris d’autres nombres',altroP:'Un autre nombre premier…',altroNo:'Retour aux boutons',
+ indietro:'Retour',aiuto:'Aide',nuovo:'Nouvel exercice',
+ passi:'Étapes',passiVuoto:'Tes étapes restent écrites ici.',fbVuoto:'La réponse apparaît ici.',
+ chMz:n=>`paquet ${n}`,chGr:v=>`le plus grand : ${v}`,chV:(v,c,G)=>`${G}×${c} = ${v}`,chSi:v=>`${v} → oui`,chNo:v=>`${v} → non`,chPot:(n,p,e)=>`${n} : ${pw(p,e)}`,chSc:(p,e)=>`je prends ${pw(p,e)}`,
+ scegliSigla:'Choisis ton code',inizia:'Touche ton code pour commencer.',chiudiX:'Fermer',
+ fineTit:'Entraînement terminé !',fineTxt:(n,p)=>`Tu as fait ${n} exercices, ${p} du premier coup.`,vedoVoto:'Je vois ma note',continuo:'Je continue encore',
+ votoTit:'Ta note',statT:(n,p,e)=>`${n} exercices · ${p} du premier coup · ${e} erreurs`,daRip:'À réviser',errN:n=>n===1?'1 erreur':`${n} erreurs`,
+ tokTit:'Ton code résultat',tokIstr:'Copie-le et colle-le dans l’app Résultats, ou rends-le sur Classroom.',copia:'Copier le code',copiato:'Copié ✓',copiaMan:'Appuie longtemps sur le code, choisis « Tout sélectionner » puis « Copier ».',apriRis:'Ouvrir les Résultats',nuovaSeduta:'Nouvelle séance',ricevuta:'Reçu complet (seulement pour l’éducateur)',
+ giud:{g4:'Pas encore suffisant. Ne te décourage pas : chaque exercice t’entraîne. Révise et réessaie.',g5:'Presque suffisant : il te manque peu. Révise et réessaie.',g6:'Suffisant : tu as réussi !',g7:'Bien ! Tu prends le rythme.',g8:'Très bien ! La méthode fonctionne.',g9:'Super travail ! Tu es précis.',g10:'Parfait ! Un travail excellent.'},
+ rip:['Je prends les <b>paquets</b> des deux nombres. Du côté des multiples, je cherche le <b>premier nombre égal</b> : c’est le PPCM. Le nombre en haut compte comme × 1.',
+  'Dans la table de Pythagore, <b>j’allume les tables</b> des deux nombres (à l’horizontale ou à la verticale). Je cherche le <b>premier nombre</b> qui est <b>dans les deux</b> : c’est le PPCM. Là où une ligne et une colonne se croisent, il y a toujours un multiple commun (leur produit), mais pas toujours le plus petit. (Le livre part des multiples du plus grand nombre.)',
+  'Je divise chaque nombre par les <b>nombres premiers</b> (2, 3, 5, 7, 11, 13…) jusqu’à arriver à 1. J’écris le nombre comme <b>produit de puissances</b>. PPCM = facteurs <b>communs et non communs</b>, pris une seule fois, avec le <b>plus grand exposant</b>.'],
+ ripEs:'Exemple : 12 et 18',ripEsL:['① paquets : 12, 24, <b>36</b> et 18, <b>36</b>','② tables de 12 et de 18 : 12, 24, <b>36</b> et 18, <b>36</b>','③ 12 = 2<sup>2</sup> × 3, 18 = 2 × 3<sup>2</sup> → PPCM = 2<sup>2</sup> × 3<sup>2</sup> = <b>36</b>'],
+ ripSempre:'Les trois méthodes donnent toujours le même PPCM.',
+ ok:{TABELLINA_ACCESA:d=>`C’est juste : la table de ${d.n} est allumée.`,MAZZETTO_GIUSTO:d=>`C’est juste : tu as pris le paquet de ${d.n}.`,
+  FASE_FINITA:d=>({ac:'C’est juste ! Maintenant, touche les multiples et cherche le premier qui est dans les deux tables.',mz:'C’est juste ! Maintenant, cherche le premier nombre égal dans les deux paquets.',gr:'C’est juste ! Maintenant, écris les multiples du plus grand nombre.',sa:'C’est juste ! Maintenant, décompose le deuxième nombre.',sb:'C’est juste ! Maintenant, écris les deux nombres comme produit de puissances.',
+   pot:'C’est juste ! Maintenant, rappelle-toi la règle : facteurs communs et non communs, pris une seule fois, avec le plus grand exposant.',sc:'C’est juste ! Maintenant, multiplie les facteurs.'})[d.fase]||'C’est juste !',
+  VALORE_GIUSTO:d=>`C’est juste : ${d.G} × ${d.c} = ${d.v}. Est-il aussi dans la table de ${d.S} ?`,NO_GIUSTO:d=>`C’est juste : ${d.v} n’est pas dans la table de ${d.S}. Cherche le multiple suivant.`,
+  FATTORE_GIUSTO:d=>`C’est juste : ${d.n} se divise par ${d.p}. Maintenant, écris ${d.n} ÷ ${d.p}.`,QUOZIENTE_GIUSTO:d=>`C’est juste : ${d.a} ÷ ${d.b} = ${d.r}.`,
+  SCELTA_GIUSTA:d=>`C’est juste : exposant ${d.v}.`,FATTORE_PRESO:d=>`C’est juste : je prends ${pw(d.p,d.e)}`+(d.comune?' (facteur commun, plus grand exposant).':' (facteur non commun : on le prend quand même).'),
+  PASSO_GIUSTO:d=>`C’est juste : ${d.a} ${d.op} ${d.b} = ${d.r}.`,CASELLA_FINITA:d=>`C’est juste : ${d.r}.`,
+  ESERCIZIO_FINITO:d=>`Bravo ! Le PPCM de ${d.a} et ${d.b} est ${d.m}.`},
+ err:{MCM_PRODOTTO:d=>`${d.v}, c’est ${d.a} × ${d.b} : il est dans les deux paquets, mais il y a un nombre égal plus petit. Regarde plus haut.`,
+  MCM_MCD:d=>`${d.v} est un diviseur commun : il sert à simplifier. Le PPCM est un multiple : appuie sur « Retourne » et reviens aux multiples.`,
+  MCM_SOMMA:d=>`${d.v}, c’est ${d.a} + ${d.b} : on n’additionne pas les nombres. Écris les multiples de ${d.G}.`,
+  MCM_NON_MINIMO:d=>`${d.v} est dans les deux paquets, mais ce n’est pas le premier. Cherche un nombre égal plus haut.`,
+  MCM_MASSIMO:d=>`${d.v} est le plus grand nombre, mais il n’est pas dans la table de ${d.x}.`,
+  MCM_NON_COMUNE:d=>`${d.v} n’est pas dans le paquet de ${d.x}. Cherche un nombre qui est dans les deux.`,
+  LISTA_MULTIPLO_SBAGLIATO:d=>d.c===1?`${d.v} n’est pas le premier multiple de ${d.G} : le premier multiple est ${d.G} × 1.`:`${d.v} n’est pas ${d.G} × ${d.c}. Calcule ${d.G} × ${d.c} avec la table, ou ajoute ${d.G} au multiple d’avant.`,
+  LISTA_NON_STA:d=>`${d.v} n’est pas dans la table de ${d.S} : ${d.S} × ${d.q} = ${d.S*d.q} et ${d.S} × ${d.q+1} = ${d.S*(d.q+1)}.`,
+  LISTA_STA_INVECE:d=>`${d.v} est dans la table de ${d.S} : ${d.S} × ${d.c} = ${d.v}.`,
+  FATT_NON_PRIMO:d=>`${d.p} n’est pas un nombre premier : il se divise aussi par ${d.d}. Utilise seulement des nombres premiers (2, 3, 5, 7, 11, 13…).`,
+  FATT_NON_DIVIDE:d=>d.p===2?`${d.n} ne se divise pas par 2 : le dernier chiffre, ${d.u}, est impair.`:d.p===3?(d.una?`${d.n} n’est pas dans la table de 3.`:`${d.n} ne se divise pas par 3 : ${d.cifre} = ${d.somma}, et ${d.somma} n’est pas dans la table de 3.`):d.p===5?`${d.n} ne se divise pas par 5 : il ne finit pas par 0 ou par 5.`:`${d.n} ÷ ${d.p} ne donne pas un nombre entier. Essaie un autre nombre premier.`,
+  FATT_QUOZIENTE:d=>`${d.a} ÷ ${d.b} ne fait pas ${d.n}. Pense : ${d.b} × combien font ${d.a} ?`,
+  FATT_ESPONENTE:d=>`${d.p} n’apparaît pas ${d.v} fois dans la colonne de ${d.n}. Compte encore les ${d.p} à droite de la barre.`,
+  FATT_ESP_MINORE:d=>`${d.p}<sup>${d.e}</sup> a le plus petit exposant. ${d.p} est commun : prends le plus grand exposant.`,
+  FATT_DIMENTICA_NON_COMUNE:d=>`Il manque ${d.p} : c’est un facteur non commun, mais on le prend quand même.`,
+  FATT_DIMENTICA_COMUNE:d=>`Il manque ${d.p} : c’est un facteur commun, on le prend avec le plus grand exposant.`,
+  FATT_PRODOTTO:d=>`${d.a} × ${d.b} ne fait pas ${d.n}. Regarde la table de Pythagore ou utilise la calculatrice.`},
+ info:{TABELLINA_SPENTA:d=>`Tu as éteint la table de ${d.n}.`,TABELLINA_ALTRA:d=>`Tu as allumé la table de ${d.n}. Pour le PPCM de ${d.a} et ${d.b}, il faut les tables de ${d.a} et de ${d.b}.`,
+  ESPLORA:d=>d.comune?`${d.v} est dans la table de ${d.a} et dans celle de ${d.b}.`:`${d.v} est dans la table de ${d.n}, mais pas dans celle de ${d.x}.`,PRIMA_SCEGLI:()=>'Touche d’abord un nombre dans la table.',
+  FUORI_ORDINE:d=>`Une étape à la fois : maintenant, c’est « ${T.fr.fasi[d.fase]} ».`,MAZZETTO_SBAGLIATO:d=>`C’est le paquet de ${d.n}. Cherche ${d.a} et ${d.b}.`,
+  LATO_DIVISORI:d=>`${d.v} est un diviseur. Le PPCM se cherche parmi les multiples : appuie sur « Retourne ».`,SCEGLI_GRANDE:d=>`${d.v} est le plus petit. On part du plus grand nombre : c’est plus rapide.`,
+  PRIMA_RISPONDI:d=>`Réponds d’abord : ${d.v} est-il dans la table de ${d.S} ?`,PRIMA_VALORE:()=>'Trouve d’abord le multiple suivant.',
+  NIENTE_DA_ANNULLARE:()=>'Il n’y a rien à annuler.',ANNULLATO:()=>'J’ai annulé la dernière étape.',SCRIVI_NUMERO:()=>'Écris d’abord un nombre.',GIA_FINITO:()=>'Cet exercice est terminé. Appuie sur « Nouvel exercice ».'},
+ aiutoT:{AC1:d=>`Dans la première ligne ou la première colonne de la table, touche ${d.a} et ${d.b} : leurs tables s’allument.`,AC2:d=>d.off?`Éteins la table de ${d.off} et allume celle de ${d.n}.`:`Il manque la table de ${d.n}.`,AC3:()=>'Les nombres à toucher ont le bord en pointillés.',
+  CE1:()=>'Le PPCM est le plus petit nombre qui est dans les deux tables allumées.',CE2:()=>'Les nombres avec le bord noir sont dans les deux tables. Lequel est le plus petit ?',
+  MZ1:d=>`Cherche les nombres ${d.a} et ${d.b} dans les deux rangées de paquets.`,MZ2:d=>`${d.n} est ${d.n%2?'impair : il est dans la rangée A (bleue)':'pair : il est dans la rangée B (violette)'}.`,MZ3:()=>'Les paquets à toucher ont le bord noir en pointillés.',
+  MU1:()=>'Le PPCM est le premier nombre qui est dans les deux paquets. Pars du haut et descends.',MU2:()=>'Les nombres égaux ont un bord épais et le signe =. Lequel est le plus petit ?',MU3:d=>`${d.a} × ${d.ka} = ${d.m} et ${d.b} × ${d.kb} = ${d.m} : le PPCM est ${d.m}.`,
+  GR1:()=>'Dans la liste, on écrit les multiples du plus grand nombre.',GR2:d=>`Compare ${d.a} et ${d.b} : lequel vient après quand tu comptes ?`,GR3:d=>`Le plus grand est ${d.G}.`,
+  LI1:d=>`Le multiple suivant est ${d.G} × ${d.c}.`,LI2:d=>d.scrivi?`Ajoute ${d.G} au multiple d’avant.`:`Dans la ligne de ${d.G}, regarde sous la colonne ${d.c}.`,LI3:d=>`${d.G} × ${d.c} = ${d.v}.`,
+  LV1:d=>`Regarde la table de ${d.S} : il y a aussi ${d.v} ?`,LV2:d=>`Table de ${d.S} : ${d.lista}.`,LV3:d=>d.si?`Oui : ${d.S} × ${d.c} = ${d.v}.`:`Non : ${d.v} n’est pas dans la table de ${d.S}.`,
+  FA1:()=>'Cherche un nombre premier qui divise le nombre. Regarde les règles de 2, de 3 et de 5.',
+  FA2:d=>d.p===d.n?`${d.n} est un nombre premier : il se divise seulement par lui-même.`:d.p===2?`${d.n} finit par ${d.u}, un chiffre pair : il se divise par 2.`:d.p===3?`${d.una?d.n:d.cifre+' = '+d.somma} : c’est dans la table de 3.`:d.p===5?`${d.n} finit par ${d.u} : il se divise par 5.`:`${d.n} ne se divise pas par 2, 3 et 5. Essaie avec ${d.p}.`,
+  FA3:d=>`${d.n} se divise par ${d.p}.`,
+  OP2:d=>d.op==='÷'?`Calcule ${d.a} ÷ ${d.b} : pense ${d.b} × combien font ${d.a}.`:`Calcule ${d.a} × ${d.b}. Tu peux utiliser la table de Pythagore.`,OP3:d=>`${d.a} ${d.op} ${d.b} = ${d.r}.`,
+  PO1:()=>'L’exposant dit combien de fois il y a le facteur dans la colonne, à droite de la barre.',PO2:d=>`${d.n} = ${d.prod} : compte les ${d.p}.`,PO3:d=>`Dans la colonne de ${d.n}, ${d.p} apparaît ${d.e} fois : exposant ${d.e}.`,
+  SC1:()=>'Règle : facteurs communs et non communs, pris une seule fois, avec le plus grand exposant.',SC0:()=>'Tu as pris tous les facteurs : appuie sur « J’ai pris tous les facteurs ».',
+  SC2:d=>d.ea&&d.eb?`${d.p} est commun : dans ${d.a} il y a ${pw(d.p,d.ea)}, dans ${d.b} il y a ${pw(d.p,d.eb)}. Prends le plus grand exposant.`:`${d.p} est seulement dans ${d.ea?d.a:d.b} : il n’est pas commun, mais on le prend quand même.`,
+  SC3:d=>`Prends ${pw(d.p,d.e)}.`,CAL1:()=>'Multiplie les deux premiers facteurs, puis le résultat par le facteur suivant.'},
+ giusto:'Juste',sbagliato:'Réessaie',aiutoL:'Aide'}};
+/* italiano: elisione davanti ai numeri che iniziano per vocale (8, 11, 80-89…): del 8 → dell’8, il 11 → l’11 */
+(function el(o){const voc=n=>/^(1|8|11|8\d|8\d\d)$/.test(n),f=x=>typeof x==='string'?x.replace(/\b(del|il|Il|i) (\d+)\b/g,(m,a,n)=>voc(n)?(a==='del'?'dell’':a==='Il'?'L’':a==='i'?'gli ':'l’')+n:m):x;
+ for(const k in o){const v=o[k];if(typeof v==='string')o[k]=f(v);else if(typeof v==='function')o[k]=(...a)=>f(v(...a));else if(Array.isArray(v))v.forEach((x,i)=>{v[i]=f(x)});else if(v&&typeof v==='object')el(v)}})(T.it);
+/* francese: spazio non separabile prima di : ! ? » e dopo « */
+(function nb(o){for(const k in o){const v=o[k],f=x=>typeof x==='string'?x.replace(/ ([:!?»])/g,' $1').replace(/« /g,'« '):x;
+ if(typeof v==='string')o[k]=f(v);else if(typeof v==='function')o[k]=(...a)=>f(v(...a));else if(Array.isArray(v))v.forEach((x,i)=>{v[i]=f(x)});else if(v&&typeof v==='object')nb(v)}})(T.fr);
+function testoFeedback(fb,lang){const L=T[lang]||T.it;if(!fb)return'';
+ if(fb.tipo==='ok')return L.ok[fb.codice](fb.dati);if(fb.tipo==='err')return L.err[fb.codice](fb.dati);
+ if(fb.tipo==='aiuto')return L.aiutoT[fb.dati.k](fb.dati);const f=L.info[fb.codice];return f?f(fb.dati):''}
+
+/* ================= 4. REGISTRO, VOTO E TOKEN (schema token-v2) ================= */
+function codiceCasuale(n,rng){const abc='ABCDEFGHJKMNPQRSTUVWXYZ23456789';let o='';
+ if(!rng&&G.crypto&&G.crypto.getRandomValues){const b=new Uint8Array(n);G.crypto.getRandomValues(b);for(const x of b)o+=abc[x%abc.length];return o}
+ rng=rng||Math.random;for(let i=0;i<n;i++)o+=abc[Math.floor(rng()*abc.length)];return o}
+function nuovoRegistro(sigla,lingua,ora,rng){return{codice:codiceCasuale(16,rng),sigla,lingua,app:CONFIG.app,app_id:CONFIG.appId,versione:CONFIG.versione,inizio:ora,fine:null,esercizi:[]}}
+function registraEsercizio(reg,s,completato){reg.esercizi.push({argomento:s.argomento,tipologia:s.expr.tipologia,operazione:s.expr.strada,strada:s.expr.strada,livello:s.livello,abilita:s.expr.abilita.slice(),
+ esito:!completato?'non_completato':s.stat.errori?'con_errori':'primo_tentativo',errori:s.stat.errori,codiciErrore:s.stat.codici.slice(),esplorazioni:s.stat.esplorazioni,aiuti:s.stat.aiuti,annulla:s.stat.annulla})}
+const V=CONFIG.voto;
+const punteggio=e=>e.esito==='non_completato'?0:Math.max(V.minimoCompletato,1-V.pesoErrore*e.errori-V.pesoAiuto*e.aiuti);
+function calcolaVoto(es){if(!es.length)return V.min;const m=es.reduce((t,e)=>t+punteggio(e),0)/es.length;return Math.min(V.max,Math.max(V.min,Math.round(m*20)/2))}
+const giudizio=v=>v<5?'g4':v<6?'g5':v<6.5?'g6':v<7.5?'g7':v<8.5?'g8':v<10?'g9':'g10';
+const fmtVoto=v=>String(v).replace('.',',');
+function daRipassare(es){const c={};es.forEach(e=>e.codiciErrore.forEach(k=>{const f=PLUGIN.faseErrore[k];if(f)c[f]=(c[f]||0)+1}));
+ return PLUGIN.fasiRipasso.map(f=>({fase:f,n:c[f]||0})).filter(x=>x.n).sort((a,b)=>b.n-a.n)}
+function costruisciRicevuta(reg){const e=reg.esercizi,c=k=>e.filter(x=>x.esito===k).length,sum=k=>e.reduce((t,x)=>t+x[k],0);
+ return{schema:'token-v2',seduta:{codice:reg.codice,sigla:reg.sigla,app:reg.app,app_id:reg.app_id,versione:reg.versione,lingua:reg.lingua,inizio:reg.inizio,fine:reg.fine},
+  riepilogo:{esercizi:e.length,primo_tentativo:c('primo_tentativo'),con_errori:c('con_errori'),non_completato:c('non_completato'),errori:sum('errori'),esplorazioni:sum('esplorazioni'),aiuti:sum('aiuti'),annulla:sum('annulla')},
+  voto:{valore:calcolaVoto(e),scala:V.min+'-'+V.max,regola:'media-punteggi-v1'},
+  esercizi:e.map(x=>({argomento:x.argomento,tipologia:x.tipologia,operazione:x.operazione,strada:x.operazione,livello:x.livello,abilita:x.abilita.slice(),esito:x.esito,errori:x.errori,codiciErrore:x.codiciErrore.slice(),esplorazioni:x.esplorazioni,aiuti:x.aiuti,annulla:x.annulla}))}}
+function validaRicevuta(r){const E=[],str=v=>typeof v==='string'&&v.length>0,int=v=>Number.isInteger(v)&&v>=0,iso=v=>str(v)&&!isNaN(Date.parse(v));
+ if(!r||r.schema!=='token-v2')return['schema'];const s=r.seduta||{},p=r.riepilogo||{},v=r.voto||{};
+ if(!str(s.codice)||s.codice.length<12)E.push('seduta.codice');['sigla','app','versione','lingua'].forEach(k=>str(s[k])||E.push('seduta.'+k));['inizio','fine'].forEach(k=>iso(s[k])||E.push('seduta.'+k));
+ ['esercizi','primo_tentativo','con_errori','non_completato','errori','esplorazioni','aiuti','annulla'].forEach(k=>int(p[k])||E.push('riepilogo.'+k));
+ if(!(typeof v.valore==='number'&&v.valore>=V.min&&v.valore<=V.max&&v.valore*2===Math.round(v.valore*2)))E.push('voto.valore');
+ if(!Array.isArray(r.esercizi))return E.concat('esercizi');if(p.esercizi!==r.esercizi.length)E.push('riepilogo.esercizi≠');
+ r.esercizi.forEach((x,i)=>{const q='esercizi['+i+'].';str(x.argomento)||E.push(q+'argomento');PLUGIN.tipologie.includes(x.tipologia)||E.push(q+'tipologia');OPS.includes(x.operazione)||E.push(q+'operazione');
+  [1,2,3].includes(x.livello)||E.push(q+'livello');ESITI.includes(x.esito)||E.push(q+'esito');['errori','esplorazioni','aiuti','annulla'].forEach(k=>int(x[k])||E.push(q+k));
+  Array.isArray(x.abilita)&&x.abilita.length&&x.abilita.every(a=>PLUGIN.etichetteAbilita.includes(a))||E.push(q+'abilita');
+  Array.isArray(x.codiciErrore)&&x.codiciErrore.length===x.errori&&x.codiciErrore.every(a=>PLUGIN.codiciErrore.includes(a)&&PLUGIN.tipoErrore[a]!=='esplorazione')||E.push(q+'codiciErrore');
+  if(x.esito==='primo_tentativo'&&x.errori)E.push(q+'esito/errori');if(Object.keys(x).some(k=>/tempo|durata|secondi/.test(k)))E.push(q+'tempo')});
+ return E}
+/* codice da copiare: DG2.<dati in base64url>.<controllo>. Il controllo scopre gli errori di copia, NON è una protezione anti-frode. */
+const ESITI=['primo_tentativo','con_errori','non_completato'],OPS=PLUGIN.operazioni;
+const fnv=str=>{let h=0x811c9dc5;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,0x01000193)}return(h>>>0).toString(36)};
+const b64e=s=>(typeof btoa!=='undefined'?btoa(s):Buffer.from(s,'binary').toString('base64')).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const b64d=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return typeof atob!=='undefined'?atob(s):Buffer.from(s,'base64').toString('binary')};
+function codificaToken(r){const s=r.seduta,m=x=>Math.round(Date.parse(x)/60000),P=PLUGIN;
+ const p={v:2,c:s.codice,s:s.sigla,a:s.app,id:s.app_id,ve:s.versione,l:s.lingua,i:m(s.inizio),f:m(s.fine),vo:r.voto.valore,
+  e:r.esercizi.map(x=>[x.livello,P.tipologie.indexOf(x.tipologia),OPS.indexOf(x.operazione),ESITI.indexOf(x.esito),x.errori,x.esplorazioni,x.aiuti,x.annulla,
+   x.abilita.reduce((t,a)=>t|(1<<P.etichetteAbilita.indexOf(a)),0),x.codiciErrore.map(c=>P.codiciErrore.indexOf(c))])};
+ const d=b64e(JSON.stringify(p));return'DG2.'+d+'.'+fnv(d)}
+function decodificaToken(tok){const m=/^DG2\.([A-Za-z0-9_-]+)\.([0-9a-z]+)$/.exec(String(tok).trim());if(!m||fnv(m[1])!==m[2])return null;
+ let p;try{p=JSON.parse(b64d(m[1]))}catch(e){return null}if(!p||p.v!==2||!Array.isArray(p.e))return null;const P=PLUGIN,iso=x=>new Date(x*60000).toISOString();
+ const es=p.e.map(x=>({argomento:P.id,tipologia:P.tipologie[x[1]],operazione:OPS[x[2]],livello:x[0],abilita:P.etichetteAbilita.filter((a,i)=>x[8]&(1<<i)),esito:ESITI[x[3]],errori:x[4],codiciErrore:x[9].map(i=>P.codiciErrore[i]),esplorazioni:x[5],aiuti:x[6],annulla:x[7]}));
+ const reg={codice:p.c,sigla:p.s,app:p.a,app_id:p.id,versione:p.ve,lingua:p.l,inizio:iso(p.i),fine:iso(p.f),esercizi:es},r=costruisciRicevuta(reg);r.voto.valore=p.vo;return r}
+function salvaLocale(tok){try{const k=CONFIG.chiaveRisultati,l=JSON.parse(localStorage.getItem(k)||'[]');if(!l.includes(tok)){l.push(tok);localStorage.setItem(k,JSON.stringify(l))}return true}catch(e){return false}}
+/* Consegna: oggi restituisce il codice da copiare e lo salva sul dispositivo. In futuro si sostituisce solo questo oggetto. */
+const Consegna={deposita(r){const codice=codificaToken(r);return Promise.resolve({ok:true,codice,salvato:salvaLocale(codice)})}};
+
+G.BANCO={APP_ID,VERSIONE,CONFIG,PLUGIN,T,STRADE,stradaNonAdatta,gcd,lcm,primo,fattorizza,basi,mazzetto,mcmConMazzetti,espressione,fasiDi,leggi,rngSeme,nuovoStato,riduci,testoFeedback,nuovoRegistro,registraEsercizio,punteggio,calcolaVoto,giudizio,daRipassare,costruisciRicevuta,validaRicevuta,codificaToken,decodificaToken,Consegna};
+if(typeof document==='undefined')return;
+
+/* ================= 3. VIEW ================= */
+const P=PLUGIN,C={div:'#2E5AA8',divt:'#E8EEF8',mul:'#B0502B',mult:'#F7EAE3',ink:'#1F2429',ok:'#2F7A4D',okbg:'#E6F2EA',ko:'#B03A36',mut:'#61676D',line:'#E2DED5',soft:'#EEEBE4',bg:'#F5F3EE',A:'#3F86B0',At:'#E1F0F8',B:'#7A5A9E',Bt:'#EEE6F5',gr:'#8C8F93',sp:'#A3A8AD'};
+const NUM={mazzetti:'①',lista:'②',fattori:'③'};
+const IC={
+ tav:'<svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="2" width="16" height="16" rx="3"/><path d="M2 7.5h16M2 12.5h16M7.5 2v16M12.5 2v16"/></svg>',
+ calc:'<svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="1.5" width="14" height="17" rx="3"/><path d="M6.5 5.5h7M6.5 10h.01M10 10h.01M13.5 10h.01M6.5 14h.01M10 14h.01M13.5 14h.01"/></svg>',
+ libro:'<svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M10 4.5C8 3 5 3 2.5 3.5v12C5 15 8 15 10 16.5c2-1.5 5-1.5 7.5-1v-12C15 3 12 3 10 4.5zM10 4.5v12"/></svg>',
+ ok:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2F7A4D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg>',
+ ko:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#B03A36" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+ help:'<svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="9"/><path d="M8.5 8.5a2.5 2.5 0 114 2c-1 .7-1.5 1.2-1.5 2.3M11 16h.01"/></svg>',
+ info:'<svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="9"/><path d="M11 10v6M11 6.5h.01"/></svg>',
+ undo:'<svg width="18" height="18" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4L3 9l5 5M3 9h10a5 5 0 010 10h-3"/></svg>',
+ av:'<svg width="18" height="18" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11h16M13 5l6 6-6 6"/></svg>',
+ gira:'<svg width="18" height="18" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a7 7 0 0112-5l2 2M18 3v5h-5M18 11a7 7 0 01-12 5l-2-2M4 19v-5h5"/></svg>',
+ pen:'<svg width="18" height="18" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 3.5l4 4L8 18l-5 1 1-5z"/></svg>',
+ chk:'<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg>'};
+const ICONA={
+ mazzetti:'<svg width="150" height="110" viewBox="0 0 150 120" aria-hidden="true"><rect x="22" y="6" width="46" height="108" rx="8" fill="#EEE6F5" stroke="#7A5A9E" stroke-width="2"/><rect x="82" y="6" width="46" height="108" rx="8" fill="#E1F0F8" stroke="#3F86B0" stroke-width="2"/><text x="45" y="24" font-size="17">6</text><text x="105" y="24" font-size="17">9</text><text x="45" y="50" font-size="12" style="font-weight:400">12</text><text x="45" y="72" font-size="12">18</text><text x="105" y="50" font-size="12">18</text><text x="45" y="94" font-size="12" style="font-weight:400">24</text><text x="105" y="72" font-size="12" style="font-weight:400">27</text><text x="105" y="94" font-size="12" style="font-weight:400">36</text><path d="M58 72L94 50" stroke="#1F2429" stroke-width="2" stroke-dasharray="3 3"/></svg>',
+ lista:'<svg width="150" height="110" viewBox="0 0 150 120" aria-hidden="true"><g fill="none" stroke="#E2DED5"><path d="M10 10h130v100H10z M10 30h130M10 50h130M10 70h130M10 90h130M36 10v100M62 10v100M88 10v100M114 10v100"/></g><rect x="10" y="70" width="130" height="20" fill="#F7EAE3" stroke="#B0502B" stroke-width="2"/><text x="23" y="80" font-size="11">8</text><text x="49" y="80" font-size="11">16</text><text x="75" y="80" font-size="11">24</text><text x="101" y="80" font-size="11">32</text><text x="127" y="80" font-size="11">40</text></svg>',
+ fattori:'<svg width="150" height="110" viewBox="0 0 150 120" aria-hidden="true"><path d="M75 8v104" stroke="#1F2429" stroke-width="2.5"/><g font-size="15"><text x="52" y="20">12</text><text x="98" y="20" style="fill:#2E5AA8">2</text><text x="52" y="46">6</text><text x="98" y="46" style="fill:#2E5AA8">2</text><text x="52" y="72">3</text><text x="98" y="72" style="fill:#2E5AA8">3</text><text x="52" y="98">1</text></g></svg>'};
+const A={lang:'it',livello:1,strada:'mazzetti',sigla:null,reg:null,s:null,epoca:0,serie:0,fresh:false,avvisoFine:false,chiusa:false,ricevuta:null,token:null,copia:'',confronto:null,
+ ui:{ov:'sigla',dr:null,tav:null,calc:{acc:null,op:null,cur:'',disp:'0'}}};
+try{const m=JSON.parse(localStorage.getItem('mcm-tre-strade-v1'));if(m){if(T[m.lang])A.lang=m.lang;if([1,2,3].includes(m.livello))A.livello=m.livello;if(STRADE.includes(m.strada))A.strada=m.strada}}catch(e){}
+const ricorda=()=>{try{localStorage.setItem('mcm-tre-strade-v1',JSON.stringify({lang:A.lang,livello:A.livello,strada:A.strada}))}catch(e){}};
+let prova=CONFIG.modoProva;try{if(/[?&]prova=1/.test(location.search))prova=true}catch(e){}
+const rng=Math.random,root=document.getElementById('app'),adesso=()=>new Date().toISOString();
+const completati=()=>A.reg?A.reg.esercizi.filter(e=>e.esito!=='non_completato').length:0;
+function dopo(ms,fn){const ep=A.epoca;return setTimeout(()=>{if(ep===A.epoca)fn()},ms)}
+G.BANCO.A=A;G.BANCO.dopo=dopo;G.BANCO.render=()=>render();G.BANCO.nuovoEsercizio=e=>nuovoEsercizio(e);
+
+const tx=(x,y,v,fs,st,cls)=>`<text x="${x}" y="${y}" font-size="${fs}"${st?` style="${st}"`:''}${cls?` class="${cls}"`:''}>${v}</text>`;
+const btn=(id,lab,inner)=>`<g class="tc" data-a="tocca" data-id="${id}" tabindex="0" role="button" aria-label="${lab}">${inner}</g>`;
+const svgW=(o,w,h,lab)=>`<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid meet" role="group" aria-label="${lab}">${o}</svg>`;
+/* potenza dentro un <text>: base + esponente in alto, poi il testo torna sulla riga */
+function potTxt(fx,fs,nascondi1,dopoTxt){const B=basi(fx),dy=Math.round(fs*.42),sf=Math.round(fs*.62);let o='',su=false;
+ B.forEach((p,i)=>{const t=(i?' × ':'')+p;o+=su?`<tspan dy="${dy}">${t}</tspan>`:t;su=false;const e=fx[p];if(e>1||!nascondi1){o+=`<tspan dy="-${dy}" font-size="${sf}">${e}</tspan>`;su=true}});
+ if(dopoTxt)o+=su?`<tspan dy="${dy}">${dopoTxt}</tspan>`:dopoTxt;return o}
+
+function scenaMazzetti(s,L){const e=s.expr,f=fasiDi(P,s)[s.fase];
+ if(!s.finito&&f.id==='mz'){const sc=s.x.mz||[],ev=s.aiutoLiv>=3;
+  let o=`<rect x="10" y="8" width="580" height="112" rx="16" fill="${C.bg}"/>`+tx(150,64,L.cerca,18,`fill:${C.mut};font-weight:400`);
+  [e.a,e.b].forEach((n,j)=>{const a=n%2,x=280+j*120,col=a?C.A:C.B,pr=sc.includes('M'+n);
+   o+=`<rect x="${x-42}" y="18" width="84" height="92" rx="12" fill="${a?C.At:C.Bt}" stroke="${pr?C.ok:col}" stroke-width="${pr?4:3}"${pr?'':' stroke-dasharray="7 5"'}/>`+tx(x,56,n,n>9?34:40)+tx(x-28,30,a?'A':'B',12,`fill:${col}`)+(pr?tx(x,92,L.presoM,13,`fill:${C.ok}`):tx(x,92,L.daTrovare,11,`fill:${C.mut};font-weight:400`))});
+  o+=tx(12,138,`A · ${L.dispari}`,12,`text-anchor:start;fill:${C.A}`)+tx(12,303,`B · ${L.pari}`,12,`text-anchor:start;fill:${C.B}`);
+  for(let n=1;n<=20;n++){const a=n%2,i=a?(n-1)/2:n/2-1,x=12+i*58,y=a?150:315,ch=sc.includes('M'+n),tg=!ch&&(n===e.a||n===e.b),col=a?C.A:C.B;
+   o+=btn('M'+n,L.mazzetto(n),`<rect x="${x}" y="${y}" width="50" height="140" rx="10" fill="${a?C.At:C.Bt}" stroke="${ch?C.ok:tg?C.ink:col}" stroke-width="${ch?4:tg?(ev?4.5:3):2}"${tg?' stroke-dasharray="6 5"':''}/>`+tx(x+25,y+28,n,n>9?20:24)+
+    [0,1,2].map(j=>`<line x1="${x+12}" y1="${y+58+j*18}" x2="${x+38}" y2="${y+58+j*18}" stroke="${col}" stroke-width="1.5" stroke-dasharray="2 3"/>`).join('')+(ch?tx(x+25,y+118,'✓',22,`fill:${C.ok}`):''))}
+  return svgW(o,600,465,L.fasi.mz)}
+ const vista=s.x.vista==='divisori'?'divisori':'multipli',nums=[e.a,e.b],m=e.sol.m,att=!s.finito&&f.id==='mu',ev=att&&s.aiutoLiv>=2,X0=[140,330],pos={};let o='',eq='';
+ nums.forEach((n,j)=>{const a=n%2,x=X0[j],col=a?C.A:C.B;
+  o+=`<rect x="${x}" y="8" width="130" height="474" rx="14" fill="${a?C.At:C.Bt}" stroke="${col}" stroke-width="2.5"/>`+tx(x+16,26,a?'A':'B',12,`fill:${col}`)+`<line x1="${x+20}" y1="72" x2="${x+110}" y2="72" stroke="${col}" stroke-width="1.5"/>`;
+  if(vista==='multipli'){for(let k=1;k<=10;k++){const v=n*k,y=k===1?42:72+(k-1)*42,com=v%nums[1-j]===0,hl=(ev&&com)||(s.finito&&v===m),okc=s.finito&&v===m,h=k===1?46:34;
+    if(k>1)o+=`<line x1="${x+20}" y1="${y+21}" x2="${x+110}" y2="${y+21}" stroke="${col}" stroke-dasharray="2 4"/>`+tx(x+15,y,'×'+k,11,`font-weight:400;fill:${C.gr}`);
+    const inner=`<rect x="${x+10}" y="${y-19}" width="110" height="38" fill="transparent"/>`+(hl?`<rect x="${x+32}" y="${y-h/2}" width="66" height="${h}" rx="9" fill="${okc?C.okbg:'#fff'}" stroke="${okc?C.ok:C.ink}" stroke-width="3"/>`:'')+tx(x+65,y,v,k===1?36:23,hl||k===1?'':'font-weight:400');
+    o+=att?btn(cellaM(j,k),String(v),inner):inner;if(hl)(pos[v]=pos[v]||[])[j]=y}}
+  else{o+=tx(x+65,42,n,36)+tx(x+114,26,'÷',13,`fill:${col}`);mazzetto(n).divisori.forEach((d,i)=>{const y=114+(i)*42;
+    const inner=`<rect x="${x+10}" y="${y-19}" width="110" height="38" fill="transparent"/>`+tx(x+65,y,d,23,'font-weight:400')+`<line x1="${x+20}" y1="${y+21}" x2="${x+110}" y2="${y+21}" stroke="${col}" stroke-dasharray="2 4"/>`;
+    o+=att?btn(cellaD(j,i),String(d),inner):inner})}});
+ Object.keys(pos).forEach(v=>{const p=pos[v];if(p[0]==null||p[1]==null)return;const mx=300,my=(p[0]+p[1])/2,ok=s.finito;
+  eq+=`<path d="M238 ${p[0]}L362 ${p[1]}" stroke="${ok?C.ok:C.ink}" stroke-width="2" stroke-dasharray="4 4"/><circle cx="${mx}" cy="${my}" r="13" fill="#fff" stroke="${ok?C.ok:C.ink}" stroke-width="2"/>`+tx(mx,my,'=',18,ok?`fill:${C.ok}`:'')});
+ return svgW(o+eq,600,490,L.fasi.mu)}
+
+function scenaLista(s,L){const e=s.expr,f=fasiDi(P,s)[s.fase],{m}=e.sol,fid=s.finito?'fine':f.id;
+ const righe=righeTavola(e),lin=s.x.ac||[],COL=[[C.divt,C.div],[C.mult,C.mul]],colL=id=>{const i=lin.indexOf(id);return i<0?null:COL[i]};
+ const c=33,x0=16,y0=16,yR=i=>y0+(i+1)*c+(i>=10?8:0),fondo=yR(righe.length),prove=s.x.ce||[],selV=fid==='ce'&&s.sel[0]?valT(s.sel[0]):null,ev2=fid==='ce'&&s.aiutoLiv>=2,ev3=fid==='ac'&&s.aiutoLiv>=3,com=v=>v%e.a===0&&v%e.b===0,attivo=fid==='ce';
+ let o='',top='';
+ const testa=(id,x,y,lab,n)=>{const cl=colL(id),tg=ev3&&!cl&&(n===e.a||n===e.b);const inn=`<rect x="${x}" y="${y}" width="${c}" height="${c}" fill="${cl?cl[1]:C.soft}" stroke="${C.line}"/>`+tx(x+c/2,y+c/2,lab,12,`fill:${cl?'#fff':C.mut}`);
+  if(tg)top+=`<rect x="${x+1.5}" y="${y+1.5}" width="${c-3}" height="${c-3}" fill="none" stroke="${C.ink}" stroke-width="3" stroke-dasharray="4 3"/>`;return fid==='ac'?btn(id,L.tabDi(n),inn):inn};
+ o+=`<rect x="${x0}" y="${y0}" width="${c}" height="${c}" fill="${C.soft}" stroke="${C.line}"/>`+tx(x0+c/2,y0+c/2,'×',12,`fill:${C.mut}`);
+ for(let k=1;k<=10;k++)o+=testa('V'+k,x0+k*c,y0,k,k);
+ righe.forEach((r,i)=>{const y=yR(i),cR=colL('H'+r);o+=testa('H'+r,x0,y,r,r);
+  for(let k=1;k<=10;k++){const x=x0+k*c,v=r*k,cC=colL('V'+k),cl=cR||cC,pv=cl&&prove.some(q=>q.v===v),sl=cl&&selV===v,fin=s.finito&&cl&&v===m,cm=cl&&com(v);
+   const base=fin?`<rect x="${x}" y="${y}" width="${c}" height="${c}" fill="${C.okbg}" stroke="${C.line}"/>`:cR&&cC?`<rect x="${x}" y="${y}" width="${c}" height="${c}" fill="${cR[0]}" stroke="${C.line}"/><path d="M${x+c} ${y}L${x+c} ${y+c}L${x} ${y+c}Z" fill="${cC[0]}"/><rect x="${x}" y="${y}" width="${c}" height="${c}" fill="none" stroke="${C.ink}" stroke-width="1.5"/>`:`<rect x="${x}" y="${y}" width="${c}" height="${c}" fill="${cl?cl[0]:'#fff'}" stroke="${C.line}"/>`;
+   const inner=base+tx(x+c/2,y+c/2,v,v>99?10:12,cl?'':'font-weight:400');
+   o+=attivo&&cl?btn(`T${r}_${k}`,`${r} × ${k} = ${v}`,inner):inner;
+   const st=fin?[C.ok,3.5]:sl?[C.ink,3.5]:pv?[cm?C.ink:C.mut,2.5]:ev2&&cm?[C.ink,2.5,'3 2']:null;
+   if(st)top+=`<rect x="${x+1.5}" y="${y+1.5}" width="${c-3}" height="${c-3}" fill="none" stroke="${st[0]}" stroke-width="${st[1]}"${st[2]?` stroke-dasharray="${st[2]}"`:''}/>`}
+  if(cR)o+=tx(x0+11*c+6,y+c/2,'◀ '+r,13,`fill:${cR[1]};text-anchor:start`)});
+ for(let k=1;k<=10;k++){const cC=colL('V'+k);if(cC)o+=tx(x0+k*c+c/2,fondo+12,'▲ '+k,12,`fill:${cC[1]}`)}
+ if(lin.length===2&&fid!=='ac'){const cen=id=>{const[r,k]=id.slice(1).split('_').map(Number);return[x0+k*c+c/2,yR(righe.indexOf(r))+c/2]};
+  [...new Set(prove.map(q=>q.v).concat(selV?[selV]:[]).concat(s.finito?[m]:[]))].filter(com).forEach(v=>{const a1=cellaDi(e,lin[0],v),a2=cellaDi(e,lin[1],v);if(!a1||!a2||a1===a2)return;
+   const[p1,q1]=cen(a1),[p2,q2]=cen(a2),mx=(p1+p2)/2,my=(q1+q2)/2,okc=s.finito&&v===m?C.ok:C.ink;
+   top+=`<path d="M${p1} ${q1}L${p2} ${q2}" stroke="${okc}" stroke-width="2" stroke-dasharray="3 3"/><circle cx="${mx}" cy="${my}" r="7" fill="#fff" stroke="${okc}" stroke-width="1.5"/>`+tx(mx,my,'=',11,`fill:${okc}`)})}
+ const lx=432,lw=196,A=lin.map(numLinea);o+=tx(lx+lw/2,30,fid==='ac'?L.daAccendere:L.toccati,14);
+ if(fid==='ac')[e.a,e.b].forEach((n,i)=>{const y=70+i*44,on=A.includes(n);o+=`<rect x="${lx}" y="${y-19}" width="${lw}" height="38" rx="10" fill="${C.bg}" stroke="${on?C.ok:C.line}" stroke-width="${on?3:1.5}"${on?'':' stroke-dasharray="5 4"'}/>`+tx(lx+lw/2,y,(on?'✓ ':'')+L.tabDi(n),14,on?`fill:${C.ok}`:`fill:${C.mut};font-weight:400`)});
+ prove.slice(-8).forEach((q,i)=>{const y=70+i*44,cm=com(q.v),sl=selV===q.v,fin=s.finito&&q.v===m;
+  o+=`<rect x="${lx}" y="${y-19}" width="${lw}" height="38" rx="10" fill="${fin?C.okbg:C.bg}" stroke="${fin?C.ok:sl?C.ink:C.line}" stroke-width="${fin||sl?3:1.5}"/>`+tx(lx+32,y,q.v,18)+tx(lx+64,y,cm?L.etC(e.a,e.b):L.etS(q.v%e.a===0?e.a:e.b),12,`text-anchor:start;fill:${cm?C.ink:C.mut}${cm?'':';font-weight:400'}`)});
+ if(s.finito){const y=70+Math.min(prove.length,8)*44;o+=`<rect x="${lx}" y="${y-14}" width="${lw}" height="40" rx="12" fill="${C.okbg}"/>`+tx(lx+lw/2,y+6,`mcm = ${m}`,20,`fill:${C.ok}`)}
+ return svgW(o+top,640,Math.max(440,fondo+30),L.fasi[fid==='fine'?'ce':fid])}
+function colonnaSvg(s,id,n,cx,att){const Cc=s.x[id],H=48;let o='';
+ if(!Cc)return tx(cx-45,50,n,32,`fill:${C.sp}`)+`<line x1="${cx}" y1="26" x2="${cx}" y2="74" stroke="#C9C4BA" stroke-width="3"/>`;
+ Cc.forEach((r,i)=>{const y=50+i*H;o+=tx(cx-45,y,r.n,32);
+  if(r.p!=null)o+=tx(cx+40,y,r.p,28,`fill:${C.div}`);else if(att)o+=`<rect x="${cx+12}" y="${y-22}" width="56" height="44" rx="12" fill="${C.divt}" stroke="${C.div}" stroke-width="3"/>`+tx(cx+40,y,'?',22,`fill:${C.div}`)});
+ const last=Cc[Cc.length-1],yn=50+Cc.length*H;let fondo=yn-H;
+ if(last.q===1){o+=tx(cx-45,yn,1,32);fondo=yn}
+ else if(last.p!=null&&att){o+=`<rect x="${cx-82}" y="${yn-22}" width="74" height="44" rx="12" fill="#fff" stroke="${C.ink}" stroke-width="3"/>`+tx(cx-45,yn,s.input||'?',26,s.input?'':`fill:${C.sp}`);fondo=yn}
+ return o+`<line x1="${cx}" y1="26" x2="${cx}" y2="${fondo+24}" stroke="${C.ink}" stroke-width="3"/>`}
+function potSlotSvg(s,cx,y,n,fx,pref,att){const B=basi(fx),fs=26,cw=17.5;const segs=[{t:n+' =',w:(String(n).length+2)*cw}];
+ B.forEach((p,i)=>{if(i)segs.push({t:'×',w:cw*1.8});segs.push({t:String(p),w:String(p).length*cw,p})});
+ const tot=segs.reduce((t,g)=>t+g.w+(g.p?24:0),0);let x=cx-tot/2,o='';
+ segs.forEach(g=>{o+=tx(x+g.w/2,y,g.t,fs);x+=g.w;if(g.p){const id='E'+pref+g.p,v=s.ris[id],sel=att&&s.sel[0]===id;
+   if(v!=null)o+=tx(x+11,y-15,v,16,`fill:${C.mul}`);
+   else{const inner=`<rect x="${x+1}" y="${y-30}" width="22" height="24" rx="6" fill="${sel?C.mult:'#fff'}" stroke="${att?C.mul:C.line}" stroke-width="${sel?3:2}"${att&&!sel?' stroke-dasharray="4 3"':''}/>`;o+=att?btn(id,`esponente di ${g.p} in ${n}`,inner):inner}
+   x+=24}});
+ return o}
+function scenaFattori(s,L){const e=s.expr,f=fasiDi(P,s)[s.fase],fid=s.finito?'fine':f.id,{fa,fb,fm,m}=e.sol;
+ if(fid==='sa'||fid==='sb'||fid==='pot'){let o=`<line x1="320" y1="16" x2="320" y2="410" stroke="${C.soft}" stroke-width="2"/>`;
+  o+=colonnaSvg(s,'sa',e.a,170,fid==='sa')+colonnaSvg(s,'sb',e.b,470,fid==='sb');
+  if(fid==='pot'){const ya=50+s.x.sa.length*48+70,yb=50+s.x.sb.length*48+70,y=Math.max(ya,yb);
+   o+=`<rect x="20" y="${y-34}" width="290" height="58" rx="14" fill="${C.bg}"/><rect x="330" y="${y-34}" width="290" height="58" rx="14" fill="${C.bg}"/>`+potSlotSvg(s,165,y,e.a,fa,'a',true)+potSlotSvg(s,475,y,e.b,fb,'b',true);
+   return svgW(o,640,Math.max(430,y+40),L.fasi.pot)}
+  return svgW(o,640,430,L.fasi[fid])}
+ if(fid==='sc'){const R=L.regolaSvg;let o=`<rect x="20" y="10" width="600" height="64" rx="14" fill="${C.mult}" stroke="${C.mul}" stroke-width="2"/>`+tx(320,30,R[0],16,'fill:#5E2A15')+tx(320,54,R[1],16,'fill:#5E2A15');
+  o+=tx(165,108,`${e.a} = `+potTxt(fa,24,true),24)+tx(475,108,`${e.b} = `+potTxt(fb,24,true),24);
+  const B=basi(fm),cw=100,lw=90,tot=lw+B.length*cw,xs=320-tot/2,fat=s.x.sc||[],ev=s.aiutoLiv>=3,next=B.find(p=>!fat.some(c=>+c.slice(2)===p));
+  const ys={h:160,a:228,b:288,m:356};
+  o+=tx(xs+lw/2,ys.a,e.a,22)+tx(xs+lw/2,ys.b,e.b,22)+tx(xs+lw/2,ys.m,'mcm',18,`fill:${C.mul}`)+`<line x1="${xs}" y1="${ys.m-34}" x2="${xs+tot}" y2="${ys.m-34}" stroke="${C.ink}" stroke-width="2"/>`;
+  B.forEach((p,i)=>{const cx=xs+lw+i*cw+cw/2,com=fa[p]&&fb[p],preso=fat.find(c=>+c.slice(2)===p);
+   o+=`<rect x="${cx-44}" y="${ys.h-26}" width="88" height="52" rx="10" fill="${C.soft}"/>`+tx(cx,ys.h-8,p,22)+tx(cx,ys.h+14,com?L.comune:L.nonComune,11,`font-weight:400;fill:${C.mut}`);
+   [['a',fa],['b',fb]].forEach(([r,fx])=>{const y=ys[r];if(!fx[p]){o+=tx(cx,y,'—',20,`fill:${C.sp}`);return}const id='S'+r+p,ch=preso===id,tg=ev&&p===next&&fx[p]===fm[p]&&!preso&&(r==='a'||!(fa[p]===fm[p]));
+    const inner=`<rect x="${cx-40}" y="${y-25}" width="80" height="50" rx="12" fill="${ch?C.mult:'#fff'}" stroke="${ch?C.mul:tg?C.ink:C.line}" stroke-width="${ch?3.5:tg?3:2}"${tg?' stroke-dasharray="6 4"':''}/>`+tx(cx,y,potTxt({[p]:fx[p]},24,true),24)+(ch?tx(cx+30,y-16,'✓',14,`fill:${C.mul}`):'');
+    o+=!s.finito&&!preso?btn(id,`${p} ${fx[p]}`,inner):inner});
+   const pr=preso?(preso[1]==='a'?fa:fb)[p]:0;o+=preso?tx(cx,ys.m,potTxt({[p]:pr},26,true),26,`fill:${C.mul}`):`<rect x="${cx-34}" y="${ys.m-20}" width="68" height="40" rx="10" fill="none" stroke="${C.line}" stroke-width="2" stroke-dasharray="5 5"/>`});
+  return svgW(o,640,400,L.fasi.sc)}
+ const ps=passiMcm(e),lst=listaFattori(fm);let o=tx(320,40,'mcm = '+potTxt(fm,26,true,' = '+lst.join(' × ')),26);
+ const cur=s.finito?null:ps.find(p=>s.ris[p.id]==null);
+ ps.forEach((p,i)=>{const y=110+i*52,a=leggi(s,p.a),b=p.b,r=s.ris[p.id],isCur=cur===p;
+  o+=tx(330,y,`${a==null?'…':a} × ${b} =`,26,`text-anchor:end${a==null?';fill:'+C.sp:''}`);
+  o+=`<rect x="345" y="${y-22}" width="92" height="44" rx="12" fill="${isCur?C.mult:r!=null?'#fff':'none'}" stroke="${isCur?C.mul:r!=null?C.line:C.line}" stroke-width="${isCur?3.5:2}"${r==null&&!isCur?' stroke-dasharray="5 5"':''}/>`+tx(391,y,r!=null?r:isCur&&s.input?s.input:'',24,isCur?`fill:${C.mul}`:'')});
+ const yf=110+ps.length*52+20;
+ if(s.finito)o+=`<rect x="150" y="${yf-26}" width="340" height="56" rx="14" fill="${C.okbg}" stroke="${C.ok}" stroke-width="2"/>`+tx(320,yf+2,`mcm (${e.a}, ${e.b}) = ${m}`,24,`fill:${C.ok}`);
+ return svgW(o,640,Math.max(420,yf+50),L.fasi.cal)}
+function scena(s,L){return s.expr.strada==='mazzetti'?scenaMazzetti(s,L):s.expr.strada==='lista'?scenaLista(s,L):scenaFattori(s,L)}
+
+function nomeStp(L,f,e){return f.id==='sa'?L.scomp(e.a):f.id==='sb'?L.scomp(e.b):L.fasi[f.id]}
+function istruzione(s,L){if(s.finito)return L.ins.fine;const e=s.expr,f=fasiDi(P,s)[s.fase];
+ if(f.id==='mz')return L.ins.mz(e.a,e.b);if(f.id==='mu')return s.x.vista==='divisori'?L.ins.muD:L.ins.mu;if(f.id==='ac')return L.ins.ac(e.a,e.b);if(f.id==='ce')return s.sel.length?L.ins.ceSel(valT(s.sel[0])):L.ins.ce;
+ if(f.id==='li'){const Ls=s.x.li||[],u=Ls[Ls.length-1];if(u&&u.r==null)return L.ins.liQ(u.v,e.sol.S);return e.sol.G>10?L.ins.liS(e.sol.G):L.ins.liT(e.sol.G,Ls.length+1)}
+ if(f.tipo==='colonna'){const r=s.x[f.id][s.x[f.id].length-1];return r.p==null?L.ins.col(r.n):L.ins.colQ(r.n,r.p)}
+ return L.ins[f.id]}
+const tastierino=(L,t='tasto',o='ok')=>`<div class="g3">${[1,2,3,4,5,6,7,8,9].map(k=>`<button class="k" data-a="${t}" data-v="${k}">${k}</button>`).join('')}<button class="k sm" data-a="${t}" data-v="canc">${L.canc}</button><button class="k" data-a="${t}" data-v="0">0</button><button class="k pri" data-a="${o}">${L.okk}</button></div>`;
+const miniGriglia=sc=>`<div class="mg" aria-hidden="true">${Array.from({length:20},(_,i)=>{const n=i+1,x=sc.includes(n);return`<b class="${n%2?'a':'b'}${x?' x':''}">${n}${x?' ✓':''}</b>`}).join('')}</div>`;
+function pannello(s,L){const e=s.expr,f=fasiDi(P,s)[s.fase];
+ if(s.finito)return pannelloFine(s,L);
+ if(f.id==='mz')return`<h2>${L.mzT(e.a,e.b)}</h2><p>${L.mzP}</p><p>${L.mzP2}</p>`;
+ if(f.id==='ac')return`<h2>${L.acT(e.a,e.b)}</h2><p>${L.acP}</p><button class="lnk" data-a="ripasso">${L.tre}</button>`;
+ if(f.id==='ce'){if(!s.sel.length)return`<h2>${L.ceP}</h2><div class="box">${L.ceBox}</div><button class="lnk" data-a="ripasso">${L.tre}</button>`;
+  const d=P.esplora(s,f,s.sel[0]);return`<h2>${d.comune?L.ceTutte(d.v):L.ceSolo(d.v,d.n)}</h2>${d.comune?`<p>${L.cePiccolo}</p>`:''}<button class="k big" data-a="risposta" style="font-size:17px">✓ ${L.ceBtn(d.v)}</button><button class="wide" data-a="deseleziona" style="text-align:center">${L.ceCont}</button><div class="box">${L.ceBox}</div>`}
+ if(f.id==='mu'){const d=s.x.vista==='divisori';return`<h2>${L.aperti}</h2>${miniGriglia([e.a,e.b])}<p class="nt">${L.mzP}</p><button class="wide" data-a="vista" data-v="${d?'multipli':'divisori'}">${IC.gira} ${d?L.giraM:L.gira}</button><p class="nt">${d?L.latoD:L.latoM}</p><button class="lnk" data-a="ripasso">${L.tre}</button>`}
+ if(f.id==='gr')return`<h2>${L.qualeGrande}</h2><p>${L.stradeD.lista}</p><button class="lnk" data-a="ripasso">${L.tre}</button>`;
+ if(f.id==='li'){const Ls=s.x.li||[],u=Ls[Ls.length-1],{G:Gr,S}=e.sol;
+  if(u&&u.r==null)return`<h2>${L.ins.liQ(u.v,S)}</h2><div class="g2"><button class="k big" data-a="si" style="color:${C.ok}">✓ ${L.si}</button><button class="k big" data-a="no" style="color:${C.ko}">✗ ${L.no}</button></div><p>${L.siP(u.v)}</p><button class="lnk" data-a="dr" data-v="tav">${L.tavola}</button>`;
+  if(Gr>10)return`<div class="disp"><span>${Gr} × ${Ls.length+1} =</span><b style="color:${C.mul}">${s.input||'?'}</b></div>${tastierino(L)}<p class="nt">${L.liSP}</p>`;
+  return`<h2>${L.multDi(Gr)}</h2><p>${L.liTP}</p><button class="lnk" data-a="ripasso">${L.tre}</button>`}
+ if(f.tipo==='colonna'){const r=s.x[f.id][s.x[f.id].length-1];
+  if(r.p==null&&A.ui.altro)return`<h2>${L.divido(r.n)}</h2><div class="disp"><span>${r.n} <span style="color:${C.div}">÷</span></span><b style="color:${C.div}">${A.ui.altroIn||'?'}</b></div>${tastierino(L,'altroTasto','altroOk')}<button class="lnk" data-a="altroNo">${L.altroNo}</button>`;
+  if(r.p==null)return`<h2>${L.divido(r.n)}</h2><div class="g5">${CONFIG.fattori.map(p=>`<button class="k dv" data-a="scegli" data-v="${p}">${p}</button>`).join('')}</div><button class="lnk" data-a="altro">${L.altroP}</button><div class="box"><b>${L.criteri}</b><br>${[2,3,5].map((p,i)=>`<b style="color:${C.div}">÷ ${p}</b> ${L.crit[i]}`).join('<br>')}</div>`;
+  return`<div class="disp"><span>${r.n} <span style="color:${C.div}">÷</span> ${r.p} =</span><b style="color:${C.div}">${s.input||'?'}</b></div>${tastierino(L)}`}
+ if(f.id==='pot'){const id=s.sel[0];if(!id)return`<p>${L.potP}</p>`;const n=id[1]==='a'?e.a:e.b,p=+id.slice(2);
+  return`<h2>${L.quante(p,n)}</h2><div class="g3">${CONFIG.esponenti.map(v=>`<button class="k" data-a="scegli" data-v="${v}">${v}</button>`).join('')}</div><div class="rule">${L.regola}</div>`}
+ if(f.id==='sc')return`<div class="rule">${L.regola}</div><p>${L.scP}</p>`;
+ const c=dyn(f.caselle,s)[0],p=passoCorrente(s,c);
+ return`<div class="disp"><span>${leggi(s,p.a)} <span style="color:${C.mul}">×</span> ${p.b} =</span><b style="color:${C.mul}">${s.input||'?'}</b></div>${tastierino(L)}`}
+function pannelloFine(s,L){const e=s.expr,m=e.sol.m,cf=A.confronto,su=A.serie>=CONFIG.serieSuggerimento&&A.livello<3;
+ let h=`<h2>${L.finePan}</h2><div class="disp" style="font-size:26px">mcm = ${m}</div>`;
+ const fatte=STRADE.filter(k=>cf&&cf.ris[k]!=null);
+ if(fatte.length>1)h+=`<div class="box">${L.confrTit(e.a,e.b)}<br>${fatte.map(k=>`${NUM[k]} ${L.strade[k]}: <b>${cf.ris[k]}</b>`).join('<br>')}<br><b style="color:${C.ok}">✓ ${L.stesso}</b></div>`;
+ const altre=STRADE.filter(k=>!fatte.includes(k));
+ if(altre.length){h+=`<p class="nt">${L.controlla}</p>`;altre.forEach(k=>{const no=stradaNonAdatta(e.a,e.b,k);h+=`<button class="wide" data-a="confronta" data-v="${k}"${no?' disabled':''}>${NUM[k]} ${L.strade[k]}</button>`+(no?`<p class="nt">${L.noAdatta(no)}</p>`:'')})}
+ h+=`<button class="wide" data-a="miei">${IC.pen} ${L.altri}</button>`;
+ h+=`<button class="lnk" data-a="ripasso">${L.tre}</button>`;
+ if(su)h+=`<button class="wide" data-a="livello" data-v="${A.livello+1}">${L.suLiv(A.livello+1)}</button>`;
+ if(completati()>=CONFIG.minEsercizi&&!A.chiusa)h+=`<button class="wide" data-a="fine">${L.chiudi}</button>`;
+ return h}
+function chipPasso(p,L,e){
+ if(p.tipo==='tocco'){if(p.fase==='mz')return`<span class="chip">${L.chMz(p.dati.n)}</span>`;if(p.fase==='gr')return`<span class="chip">${L.chGr(p.dati.v)}</span>`;if(p.fase==='sc')return`<span class="chip"><span>${L.chSc(p.dati.p,p.dati.e)}</span></span>`;return''}
+ if(p.tipo==='fase'&&p.fase==='ac')return`<span class="chip">${L.chTab(e.a,e.b)}</span>`;
+ if(p.tipo==='prova'){const d=p.dati;return`<span class="chip">${L.chProva(d.v,d.comune?L.etC(e.a,e.b):L.etS(d.n))}</span>`}
+ if(p.tipo==='risposta')return`<span class="chip" style="--c:${C.ok}"><b>mcm = ${p.v}</b></span>`;
+ if(p.tipo==='valore')return`<span class="chip">${L.chV(p.v,p.c,e.sol.G)}</span>`;
+ if(p.tipo==='verdetto')return`<span class="chip">${p.si?L.chSi(p.v):L.chNo(p.v)}</span>`;
+ if(p.tipo==='scelta'){const n=p.id[1]==='a'?e.a:e.b;return`<span class="chip"><span>${L.chPot(n,+p.id.slice(2),p.v)}</span></span>`}
+ if(p.tipo==='calc'){const col=p.op==='÷'?C.div:C.mul;return`<span class="chip" style="--c:${col}">${p.a} <i>${p.op}</i> ${p.b} = <b>${p.r}</b></span>`}
+ return''}
+const lingua=()=>`<span class="seg" role="group" aria-label="Lingua / Langue">${['it','fr'].map(l=>`<button class="${A.lang===l?'on':''}" data-a="lang" data-v="${l}" aria-pressed="${A.lang===l}">${l.toUpperCase()}</button>`).join('')}</span>`;
+const strumenti=L=>`<button class="ic${A.ui.dr==='tav'?' on':''}" data-a="dr" data-v="tav" aria-label="${L.tavola}">${IC.tav}<span class="lb">${L.tavola}</span></button><button class="ic${A.ui.dr==='calc'?' on':''}" data-a="dr" data-v="calc" aria-label="${L.calc}">${IC.calc}<span class="lb">${L.calc}</span></button><button class="ic" data-a="miei" aria-label="${L.mieiNum}">${IC.pen}<span class="lb">${L.mieiNum}</span></button><button class="ic" data-a="ripasso" aria-label="${L.ripasso}">${IC.libro}<span class="lb">${L.ripasso}</span></button>${lingua()}`;
+function overlay(L){const u=A.ui;
+ if(u.ov==='sigla')return`<div class="ov"><div class="card" role="dialog" aria-label="${L.scegliSigla}"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h2>${L.scegliSigla}</h2>${lingua()}</div><p style="color:var(--mut)">${L.inizia}</p><div class="sig">${CONFIG.sigle.map(x=>`<button class="wide" style="text-align:center" data-a="sigla" data-v="${x}"><b>${x}</b></button>`).join('')}</div></div></div>`;
+ if(u.ov==='numeri')return`<div class="ov"><div class="card" role="dialog" aria-label="${L.mieiT}"><h2>${L.mieiT}</h2><p style="color:var(--mut)">${L.mieiP}</p>
+  <div class="nums"><label>${L.n1}<input id="n1" class="numin" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" value="${u.n1||''}"></label><label>${L.n2}<input id="n2" class="numin" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" value="${u.n2||''}"></label></div>
+  <div id="numStr">${stradeLibere(L)}</div><button class="bt" style="align-self:flex-start" data-a="chiudiOv">${L.chiudiX}</button></div></div>`;
+ if(u.ov==='ripasso')return`<div class="ov"><div class="card" role="dialog" aria-label="${L.tre}"><h2>${L.tre}</h2><ol>${STRADE.map((k,i)=>`<li><b>${L.strade[k]}.</b> ${L.rip[i]}</li>`).join('')}</ol>
+  <div class="box"><b>${L.criteri}</b><br>${[2,3,5].map((p,i)=>`<b style="color:${C.div}">÷ ${p}</b> ${L.crit[i]}`).join('<br>')}</div>
+  <div class="box"><b>${L.ripEs}</b><br>${L.ripEsL.join('<br>')}<br><b>${L.ripSempre}</b></div><button class="bt pri" style="align-self:flex-start" data-a="chiudiOv">${L.chiudiX}</button></div></div>`;
+ if(u.ov==='fine'){const es=A.reg.esercizi,n=completati(),p=es.filter(e=>e.esito==='primo_tentativo').length;
+  if(!A.chiusa)return`<div class="ov"><div class="card" role="dialog" aria-label="${L.fineTit}">${IC.ok}<h2>${L.fineTit}</h2><p>${L.fineTxt(n,p)}</p><div class="cmd"><button class="bt pri" style="margin:0" data-a="chiudiSeduta">${L.vedoVoto}</button><button class="bt" data-a="chiudiOv">${L.continuo}</button></div></div></div>`;
+  const v=A.ricevuta.voto.valore,pos=v>=6,rip=daRipassare(es),err=es.reduce((t,e)=>t+e.errori,0);
+  return`<div class="ov"><div class="card" role="dialog" aria-label="${L.votoTit}">${CONFIG.voto.mostra?`<div style="font-size:14px;color:var(--mut)">${L.votoTit}</div><div class="voto ${pos?'vok':'vko'}">${pos?IC.ok:IC.info}<b>${fmtVoto(v)}</b><small>/10</small></div><p><b>${L.giud[giudizio(v)]}</b></p>`:''}
+   <p style="color:var(--mut);font-size:14px">${L.statT(es.length,p,err)}</p>${rip.length?`<div class="box"><b>${L.daRip}</b><br>${rip.map(r=>`${L.gruppi[r.fase]}${A.lang==='fr'?' :':':'} ${L.errN(r.n)}`).join('<br>')}</div>`:''}
+   <div><b>${L.tokTit}</b><p style="font-size:14px;color:var(--mut);margin:4px 0 8px">${L.tokIstr}</p><textarea class="tok" readonly aria-label="${L.tokTit}">${A.token}</textarea></div>
+   <div class="cmd"><button class="bt pri" style="margin:0" data-a="copia">${L.copia}</button>${CONFIG.urlRisultati?`<a class="bt" href="${CONFIG.urlRisultati}" target="_blank" rel="noopener">${L.apriRis}</a>`:''}<button class="bt" data-a="nuovaSeduta">${L.nuovaSeduta}</button></div>
+   ${A.copia?`<p style="font-size:14px;color:${A.copia==='ok'?C.ok:'var(--mut)'}">${A.copia==='ok'?L.copiato:L.copiaMan}</p>`:''}${prova?`<p style="font-size:13px">${L.ricevuta}</p><pre style="max-height:200px;overflow:auto;font-size:11px">${JSON.stringify(A.ricevuta,null,1)}</pre>`:''}</div></div>`}
+ return''}
+function stradeLibere(L){const a=+A.ui.n1,b=+A.ui.n2,ok=n=>Number.isInteger(n)&&n>=2&&n<=CONFIG.liberoMax;
+ if(!ok(a)||!ok(b))return`<p class="nt" style="color:var(--mut)">${L.numErr}</p>`;if(a===b)return`<p>${L.numUguali(a)}</p>`;
+ return`<p><b>${L.mcmDi(a,b)}</b> · ${L.conQuale}</p>`+STRADE.map(k=>{const r=stradaNonAdatta(a,b,k);return`<button class="wide" data-a="liberoStrada" data-v="${k}"${r?' disabled':''}>${NUM[k]} ${L.strade[k]}</button>`+(r?`<p class="nt" style="color:var(--mut);font-size:13px">${L.noAdatta(r)}</p>`:'')}).join('')}
+function cassetto(L){const u=A.ui;if(!u.dr)return'';const top=t=>`<div class="top"><span>${t}</span><button class="ic" data-a="dr" data-v="${u.dr}" aria-label="${L.chiudiX}">✕</button></div>`;
+ if(u.dr==='tav'){let h='<tr><th>×</th>';for(let c=1;c<=10;c++)h+=`<th>${c}</th>`;h+='</tr>';
+  for(let r=1;r<=10;r++){h+=`<tr><th>${r}</th>`;for(let c=1;c<=10;c++){const t=u.tav,k=t&&t[0]===r&&t[1]===c?'x':t&&(t[0]===r&&c<t[1]||t[1]===c&&r<t[0])?'h':'';h+=`<td class="${k}" data-a="tav" data-v="${r},${c}">${r*c}</td>`}h+='</tr>'}
+  return`<div class="dr">${top(L.tavola)}<table class="tav">${h}</table></div>`}
+ return`<div class="dr" style="width:300px">${top(L.calc)}<div class="disp" style="justify-content:flex-end;padding:0 12px">${u.calc.disp}</div><div class="ck">${['7','8','9','÷','4','5','6','×','1','2','3','−','C','0','=','+'].map(k=>`<button class="k" data-a="ck" data-v="${k}">${k}</button>`).join('')}</div></div>`}
+function schermataScelta(L){
+ return`<div class="hd"><div><h1>${L.titolo}</h1><div class="meta">${L.sigla} ${A.sigla} · ${L.es} ${completati()+1}${completati()<CONFIG.minEsercizi?` ${L.di} ${CONFIG.minEsercizi}`:''}</div></div><div class="tools">${strumenti(L)}</div></div>
+ <div class="ins"><b>${L.sceltaT}</b></div>
+ <div class="sc0">${STRADE.map((k,i)=>`<button class="mcard${A.strada===k?' on':''}" data-a="sceltaStrada" data-v="${k}" aria-pressed="${A.strada===k}"><span class="num">${i+1}</span><h2>${L.strade[k]}</h2>${ICONA[k]}<p>${L.stradeD[k]}</p>${k==='mazzetti'?`<p style="font-size:13px">${L.soloVenti}</p>`:k==='lista'?`<p style="font-size:13px">${L.libro}</p>`:''}</button>`).join('')}</div>
+ <div class="cmd"><div class="lv" role="group" aria-label="${L.liv}"><span class="t">${L.liv}</span>${[1,2,3].map(v=>`<button class="${A.livello===v?'on':''}" data-a="livelloS" data-v="${v}" aria-pressed="${A.livello===v}">${v} · ${L.livD[v-1]}</button>`).join('')}</div><button class="bt" data-a="miei">${IC.pen}${L.mieiT}</button><button class="bt pri" data-a="inizia">${L.inizia2}${IC.av}</button></div>`}
+
+let tastiera=false;
+function fuocoNumeri(){if(A.ui.ov==='numeri'&&A.ui.focusNum){A.ui.focusNum=false;const i=root.querySelector('#n1');if(i)try{i.focus()}catch(e){}}}
+function render(){const L=T[A.lang],s=A.s;document.documentElement.lang=A.lang;document.title=L.titolo;
+ const ae=document.activeElement,foc=tastiera&&ae&&ae.getAttribute&&ae.getAttribute('data-a')?[ae.getAttribute('data-a'),ae.getAttribute('data-id')||ae.getAttribute('data-v')||'']:null;
+ if(!s){root.innerHTML=A.sigla&&A.ui.ov!=='sigla'?schermataScelta(L)+cassetto(L)+overlay(L):`<div class="hd"><h1>${L.titolo}</h1></div>`+overlay(L);fuocoNumeri();return}
+ const e=s.expr,F=fasiDi(P,s),fase=F[s.fase],n=completati(),k=n+(s.finito?0:1);
+ const stp=F.map((f,i)=>{const st=s.finito||i<s.fase?'ok':i===s.fase?'on':'';return`${i?'<span class="ln"></span>':''}<span class="s ${st}"><span class="n">${st==='ok'?IC.chk:i+1}</span><span class="lb">${nomeStp(L,f,e)}</span></span>`}).join('');
+ const fb=s.fb,ft=fb?fb.tipo:'',fr=A.fresh&&fb?' fresh':'',sf=A.fresh&&fb?(ft==='ok'?' f-ok':ft==='err'?' f-err':''):'';
+ const chips=s.passi.map(p=>chipPasso(p,L,e)).join('');
+ root.innerHTML=`<div class="hd"><div><h1>${L.titolo}</h1><div class="meta">${L.sigla} ${A.sigla} · ${L.es} ${k}${n<CONFIG.minEsercizi?` ${L.di} ${CONFIG.minEsercizi}`:''} · ${L.mcmDi(e.a,e.b)}</div></div>
+ <div class="tools"><span class="seg" role="group" aria-label="${L.strada}"><span class="t">${L.strada}</span>${STRADE.map(k=>`<button class="${e.strada===k?'on':''}" data-a="strada" data-v="${k}" aria-pressed="${e.strada===k}" aria-label="${L.strade[k]}">${NUM[k]}${e.strada===k?`<span class="nm"> ${L.stradeBreve[k]}</span>`:''}</button>`).join('')}</span>
+ <span class="seg" role="group" aria-label="${L.liv}"><span class="t">${L.liv}</span>${[1,2,3].map(v=>`<button class="${A.livello===v?'on':''}" data-a="livello" data-v="${v}" aria-pressed="${A.livello===v}">${v}</button>`).join('')}</span>${strumenti(L)}</div></div>
+ <div class="stp">${stp}</div><div class="ins"><b>${istruzione(s,L)}</b></div>
+ <div class="mid"><div class="scn${sf}">${scena(s,L)}</div><div class="pan">${pannello(s,L)}</div></div>
+ <div class="fb ${ft}${fr}" role="status" aria-live="polite">${fb?`${ft==='ok'?IC.ok:ft==='err'?IC.ko:ft==='aiuto'?IC.help:IC.info}<span>${ft==='err'?`<b>${L.sbagliato}.</b> `:ft==='aiuto'?`<b>${L.aiutoL}${A.lang==='fr'?'\u00a0:':':'}</b> `:''}${testoFeedback(fb,A.lang)}</span>`:L.fbVuoto}</div>
+ <div class="qd"><span class="t">${L.passi}</span><div class="chips">${chips||`<span style="color:var(--mut);font-size:14px">${L.passiVuoto}</span>`}</div></div>
+ <div class="cmd"><button class="bt" data-a="annulla">${IC.undo}${L.indietro}</button><button class="bt" data-a="aiuto">${IC.help}${L.aiuto}</button>${s.finito?`<button class="bt pri" data-a="nuovo">${L.nuovo}${IC.av}</button>`:`<button class="bt" data-a="nuovo">${L.nuovo}</button>${fase.id==='sc'?`<button class="bt pri" data-a="fineFase">${L.preso}${IC.av}</button>`:''}`}</div>`+cassetto(L)+overlay(L);
+ A.fresh=false;const ch=root.querySelector('.chips');if(ch)ch.scrollLeft=ch.scrollWidth;
+ fuocoNumeri();
+ if(foc){const el=[...root.querySelectorAll(`[data-a="${foc[0]}"]`)].find(x=>(x.getAttribute('data-id')||x.getAttribute('data-v')||'')===foc[1]);if(el)try{el.focus({preventScroll:true})}catch(e){}}}
+
+function chiudiEsercizio(completato){const s=A.s;if(!s||s.registrato)return;if(!completato&&!(s.stat.mosse||s.stat.errori||s.stat.aiuti))return;
+ s.registrato=true;registraEsercizio(A.reg,s,completato);A.serie=completato&&!s.stat.errori?A.serie+1:0}
+function nuovoEsercizio(expr){chiudiEsercizio(false);A.ui.altro=false;A.ui.altroIn='';A.epoca++;A.s=nuovoStato(P,A.livello,rng,A.epoca,expr||P.genera(A.livello,rng,A.strada));
+ const e=A.s.expr;if(!A.confronto||A.confronto.a!==e.a||A.confronto.b!==e.b)A.confronto={a:e.a,b:e.b,ris:{}}}
+function azione(az){A.s=riduci(P,A.s,az);A.fresh=true;
+ if(A.s.finito&&!A.s.registrato){chiudiEsercizio(true);const r=P.risultato(A.s);if(A.confronto)A.confronto.ris[r.strada]=r.m;
+  if(completati()>=CONFIG.minEsercizi&&!A.avvisoFine){A.avvisoFine=true;A.ui.ov='fine'}}}
+function calcolatrice(k){const c=A.ui.calc,f=(a,o,b)=>o==='+'?a+b:o==='−'?a-b:o==='×'?a*b:b===0?NaN:a/b,mostra=v=>isFinite(v)?String(Math.round(v*1e6)/1e6):'—';
+ if(k==='C'){A.ui.calc={acc:null,op:null,cur:'',disp:'0'};return}
+ if(/\d/.test(k)){if(c.cur.length<9)c.cur=(c.cur==='0'?'':c.cur)+k;c.disp=c.cur;return}
+ const v=c.cur===''?null:+c.cur;if(c.op&&v!=null&&c.acc!=null)c.acc=f(c.acc,c.op,v);else if(v!=null)c.acc=v;
+ c.cur='';c.op=k==='='?null:k;c.disp=c.acc==null?'0':mostra(c.acc)}
+function copiaManuale(){let ok=false;const t=root.querySelector('.tok');try{t.focus();t.select();t.setSelectionRange(0,99999);ok=document.execCommand('copy')}catch(e){}A.copia=ok?'ok':'man';render()}
+function gestisci(el){if(el.disabled)return;const a=el.getAttribute('data-a'),v=el.getAttribute('data-v'),u=A.ui;
+ switch(a){
+  case'sigla':A.sigla=v;A.reg=nuovoRegistro(v,A.lang,adesso());A.serie=0;A.avvisoFine=false;A.chiusa=false;A.ricevuta=null;A.token=null;A.copia='';A.s=null;A.confronto=null;u.ov=null;break;
+  case'sceltaStrada':A.strada=v;ricorda();break;
+  case'livelloS':A.livello=+v;ricorda();break;
+  case'inizia':nuovoEsercizio();break;
+  case'strada':A.strada=v;A.serie=0;ricorda();nuovoEsercizio();break;
+  case'confronta':{const e=A.s.expr;if(stradaNonAdatta(e.a,e.b,v))break;nuovoEsercizio(espressione(e.a,e.b,v,e.tipologia==='libero'));break}
+  case'altro':u.altro=true;u.altroIn='';break;
+  case'altroNo':u.altro=false;break;
+  case'altroTasto':if(v==='canc')u.altroIn=(u.altroIn||'').slice(0,-1);else if((u.altroIn||'').length<2)u.altroIn=(u.altroIn||'')+v;break;
+  case'altroOk':{const n=+(u.altroIn||0);if(n<2)break;u.altro=false;u.altroIn='';azione({t:'scegli',v:n});break}
+  case'miei':u.ov='numeri';u.dr=null;u.focusNum=true;break;
+  case'liberoStrada':{const a=+u.n1,b=+u.n2;if(!(a>=2&&b>=2&&a<=CONFIG.liberoMax&&b<=CONFIG.liberoMax&&a!==b)||stradaNonAdatta(a,b,v))break;u.ov=null;nuovoEsercizio(espressione(a,b,v,true));break} /* il controllo non cambia la strada scelta: il Nuovo esercizio torna lì */
+  case'lang':A.lang=v;if(A.reg)A.reg.lingua=v;ricorda();break;
+  case'livello':A.livello=+v;A.serie=0;ricorda();nuovoEsercizio();break;
+  case'dr':u.dr=u.dr===v?null:v;break;
+  case'tav':u.tav=v.split(',').map(Number);break;
+  case'ck':calcolatrice(v);break;
+  case'ripasso':u.ov='ripasso';break;
+  case'chiudiOv':u.ov=null;break;
+  case'fine':u.ov='fine';break;
+  case'chiudiSeduta':chiudiEsercizio(false);A.reg.fine=adesso();A.ricevuta=costruisciRicevuta(A.reg);A.chiusa=true;A.copia='';
+   Consegna.deposita(A.ricevuta).then(r=>{A.token=r.codice;render()});return;
+  case'copia':try{if(navigator.clipboard&&G.isSecureContext){navigator.clipboard.writeText(A.token).then(()=>{A.copia='ok';render()},copiaManuale);return}}catch(e){}copiaManuale();return;
+  case'nuovaSeduta':A.s=null;A.sigla=null;A.reg=null;A.confronto=null;u.ov='sigla';u.dr=null;break;
+  case'nuovo':nuovoEsercizio();break;
+  case'tocca':azione({t:'tocca',id:el.getAttribute('data-id')});break;
+  case'scegli':azione({t:'scegli',v:+v});break;
+  case'vista':azione({t:'vista',v});break;
+  case'tasto':azione({t:'tasto',k:v});break;
+  default:azione({t:a})}
+ render()}
+root.addEventListener('pointerdown',()=>{tastiera=false});
+root.addEventListener('input',e=>{const t=e.target;if(!t.matches||!t.matches('.numin'))return;const v=t.value.replace(/\D/g,'').slice(0,2);if(t.value!==v)t.value=v;A.ui[t.id]=v;const d=root.querySelector('#numStr');if(d)d.innerHTML=stradeLibere(T[A.lang])});
+root.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(el&&root.contains(el)&&el.tagName!=='A')gestisci(el)});
+document.addEventListener('keydown',e=>{tastiera=true;const t=e.target;
+ if((e.key==='Enter'||e.key===' ')&&t.matches&&t.matches('svg [data-a]')){e.preventDefault();gestisci(t);return}
+ const s=A.s;if(!s||A.ui.ov||s.finito||t.tagName==='TEXTAREA')return;const f=fasiDi(P,s)[s.fase];let ok=false;
+ if(f.tipo==='catena')ok=s.sel.length>0;else if(f.tipo==='colonna'){const Cc=s.x[f.id];ok=Cc[Cc.length-1].p!=null}else if(f.tipo==='lista'){const Ls=s.x.li||[],u=Ls[Ls.length-1];ok=f.scrivi(s)&&!(u&&u.r==null)}
+ if(!ok)return;
+ if(/^\d$/.test(e.key)){azione({t:'tasto',k:e.key});render()}else if(e.key==='Backspace'){azione({t:'tasto',k:'canc'});render()}else if(e.key==='Enter'&&!t.matches('button')){azione({t:'ok'});render()}});
+render();
+})(typeof window!=='undefined'?window:globalThis);
+</script></body></html>

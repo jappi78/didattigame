@@ -3,22 +3,31 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Allenamento di matematica</title>
 <style>
-:root{--bg:#FBF7EE;--box:#F3E1DE;--ink:#26332E;--tit:#3F6B53;--main:#F0C75E}
+:root{--bg:#F5F3EE;--surf:#FFFFFF;--ink:#1F2429;--mut:#61676D;--line:#E2DED5;--tit:#2E5AA8;--ok:#2F7A4D;--okbg:#E6F2EA}
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:20px/1.4 Verdana,Arial,sans-serif;display:flex;justify-content:center;padding:24px 16px}
 main{width:100%;max-width:720px}
 h1{margin:0 0 6px;font-size:30px;color:var(--tit)}
+h2{margin:32px 0 12px;font-size:22px;color:var(--mut)}
 p{margin:0 0 24px}
 ul{list-style:none;margin:0;padding:0;display:grid;gap:14px}
-a.app{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:72px;padding:12px 20px;border-radius:16px;border:3px solid var(--tit);background:var(--box);color:var(--ink);text-decoration:none;font-weight:700;font-size:22px}
-a.app span.go{background:var(--main);border-radius:12px;padding:10px 16px;font-size:18px;white-space:nowrap}
+a.app{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:72px;padding:12px 20px;border-radius:16px;border:3px solid var(--tit);background:var(--surf);color:var(--ink);text-decoration:none;font-weight:700;font-size:22px}
+a.app span.go{background:var(--tit);color:#fff;border-radius:12px;padding:10px 16px;font-size:18px;white-space:nowrap}
+a.app.ris{border-color:var(--ok);background:var(--okbg)}
+a.app.ris span.go{background:var(--ok)}
 a.app:hover,a.app:focus-visible{outline:4px solid #1D4ED8;outline-offset:2px}
 </style></head><body>
 <main>
 <h1>Allenamento di matematica</h1>
 <p>Scegli l'allenamento e tocca il pulsante.</p>
 <ul>
-<li><a class="app" href="frazioni-moltiplicazione.html"><span>Moltiplicazione di frazioni</span><span class="go">Apri →</span></a></li>
+<li><a class="app" href="Matematica_mcm_TreMetodi.html"><span>Minimo comune multiplo (mcm)</span><span class="go">Apri →</span></a></li>
+<li><a class="app" href="Matematica_Frazioni_SommaSottrazione.html"><span>Somma e sottrazione di frazioni</span><span class="go">Apri →</span></a></li>
+<li><a class="app" href="Matematica_Frazioni_Moltiplicazione.html"><span>Moltiplicazione di frazioni</span><span class="go">Apri →</span></a></li>
+</ul>
+<h2>I miei risultati</h2>
+<ul>
+<li><a class="app ris" href="Matematica_Risultati.html"><span>Risultati</span><span class="go">Apri →</span></a></li>
 </ul>
 </main>
 </body></html>

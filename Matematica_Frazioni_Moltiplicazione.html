@@ -89,9 +89,11 @@ pre{margin:0;max-height:220px;overflow:auto;background:#fff;border:1px solid var
 </style></head><body><div id="app"></div>
 <script>
 (function(G){'use strict';
+/* ============ DATI DELL'APP ============ */
+const APP_ID='frazioni-moltiplicazione',VERSIONE='1.0.1';
 /* ============ CONFIGURAZIONE (l'educatore può cambiare questi valori) ============ */
 const CONFIG={
- app:'frazioni-moltiplicazione',versione:'1.0.0',
+ app:'frazioni-moltiplicazione',appId:APP_ID,versione:VERSIONE,
  minEsercizi:10,          /* esercizi minimi per chiudere la seduta */
  modoProva:false,         /* true: alla fine mostra la ricevuta (solo per l'educatore) */
  serieSuggerimento:3,     /* esercizi giusti di fila prima di proporre il livello dopo */
@@ -276,16 +278,16 @@ function testoFeedback(fb,lang){const L=T[lang]||T.it;if(!fb)return'';
 function codiceCasuale(n,rng){const abc='ABCDEFGHJKMNPQRSTUVWXYZ23456789';let o='';
  if(!rng&&G.crypto&&G.crypto.getRandomValues){const b=new Uint8Array(n);G.crypto.getRandomValues(b);for(const x of b)o+=abc[x%abc.length];return o}
  rng=rng||Math.random;for(let i=0;i<n;i++)o+=abc[Math.floor(rng()*abc.length)];return o}
-function nuovoRegistro(sigla,lingua,ora,rng){return{codice:codiceCasuale(16,rng),sigla,lingua,app:CONFIG.app,versione:CONFIG.versione,inizio:ora,fine:null,esercizi:[]}}
+function nuovoRegistro(sigla,lingua,ora,rng){return{codice:codiceCasuale(16,rng),sigla,lingua,app:CONFIG.app,appId:APP_ID,versione:CONFIG.versione,inizio:ora,fine:null,esercizi:[]}}
 function registraEsercizio(reg,s,completato){reg.esercizi.push({argomento:s.argomento,tipologia:s.expr.tipologia,livello:s.livello,abilita:s.expr.abilita.slice(),
  esito:!completato?'non_completato':s.stat.errori?'con_errori':'primo_tentativo',errori:s.stat.errori,codiciErrore:s.stat.codici.slice(),aiuti:s.stat.aiuti,annulla:s.stat.annulla})}
 function costruisciRicevuta(reg){const e=reg.esercizi,c=k=>e.filter(x=>x.esito===k).length,sum=k=>e.reduce((t,x)=>t+x[k],0);
- return{schema:'token-v1',seduta:{codice:reg.codice,sigla:reg.sigla,app:reg.app,versione:reg.versione,lingua:reg.lingua,inizio:reg.inizio,fine:reg.fine},
+ return{schema:'token-v1',seduta:{codice:reg.codice,sigla:reg.sigla,app:reg.app,appId:reg.appId,versione:reg.versione,lingua:reg.lingua,inizio:reg.inizio,fine:reg.fine},
   riepilogo:{esercizi:e.length,primo_tentativo:c('primo_tentativo'),con_errori:c('con_errori'),non_completato:c('non_completato'),errori:sum('errori'),aiuti:sum('aiuti'),annulla:sum('annulla')},
   esercizi:e.map(x=>({argomento:x.argomento,tipologia:x.tipologia,livello:x.livello,abilita:x.abilita.slice(),esito:x.esito,errori:x.errori,codiciErrore:x.codiciErrore.slice(),aiuti:x.aiuti,annulla:x.annulla}))}}
 function validaRicevuta(r){const E=[],str=v=>typeof v==='string'&&v.length>0,int=v=>Number.isInteger(v)&&v>=0,iso=v=>str(v)&&!isNaN(Date.parse(v));
  if(!r||r.schema!=='token-v1')return['schema'];const s=r.seduta||{},p=r.riepilogo||{};
- if(!str(s.codice)||s.codice.length<12)E.push('seduta.codice');['sigla','app','versione','lingua'].forEach(k=>str(s[k])||E.push('seduta.'+k));['inizio','fine'].forEach(k=>iso(s[k])||E.push('seduta.'+k));
+ if(!str(s.codice)||s.codice.length<12)E.push('seduta.codice');['sigla','app','appId','versione','lingua'].forEach(k=>str(s[k])||E.push('seduta.'+k));['inizio','fine'].forEach(k=>iso(s[k])||E.push('seduta.'+k));
  ['esercizi','primo_tentativo','con_errori','non_completato','errori','aiuti','annulla'].forEach(k=>int(p[k])||E.push('riepilogo.'+k));
  if(!Array.isArray(r.esercizi))return E.concat('esercizi');if(p.esercizi!==r.esercizi.length)E.push('riepilogo.esercizi≠');
  r.esercizi.forEach((x,i)=>{const q='esercizi['+i+'].';['argomento','tipologia'].forEach(k=>str(x[k])||E.push(q+k));[1,2,3].includes(x.livello)||E.push(q+'livello');
@@ -297,7 +299,7 @@ function validaRicevuta(r){const E=[],str=v=>typeof v==='string'&&v.length>0,int
 /* Fase 1: consegna provvisoria, nessun invio. In Fase 2 si sostituisce solo questo oggetto. */
 const Consegna={deposita(ricevuta){return Promise.resolve({ok:true,codice:null,provvisoria:true})}};
 
-G.BANCO={CONFIG,PLUGIN,T,gcd,val,trova,celle,rngSeme,nuovoStato,riduci,analizza,testoFeedback,nuovoRegistro,registraEsercizio,costruisciRicevuta,validaRicevuta,Consegna};
+G.BANCO={APP_ID,VERSIONE,CONFIG,PLUGIN,T,gcd,val,trova,celle,rngSeme,nuovoStato,riduci,analizza,testoFeedback,nuovoRegistro,registraEsercizio,costruisciRicevuta,validaRicevuta,Consegna};
 if(typeof document==='undefined')return;
 
 /* ============ 3. VIEW: render(stato) ridisegna tutto in un solo contenitore ============ */
