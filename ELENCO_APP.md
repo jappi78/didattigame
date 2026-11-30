@@ -5,9 +5,9 @@ Indirizzo base del sito: https://jappi78.github.io/didattigame/
 
 | File | Argomento | Motore / risultati | Versione | Data | Pubblicata |
 |---|---|---|---|---|---|
-| Matematica_mcm_TreMetodi.html | mcm con tre strade (mazzetti, tavola pitagorica, fattori primi) | Banco di lavoro (versione più recente) · codice DG2 | 1.0.0 | 29/11/2026 | sì · https://jappi78.github.io/didattigame/Matematica_mcm_TreMetodi.html |
-| Matematica_Frazioni_SommaSottrazione.html | Somma e sottrazione di frazioni | Banco di lavoro v1.1 · codice DG2 | 1.0.1 | 29/11/2026 | sì · https://jappi78.github.io/didattigame/Matematica_Frazioni_SommaSottrazione.html |
-| Matematica_Frazioni_Moltiplicazione.html | Moltiplicazione di frazioni | Banco di lavoro v1.0 · ricevuta token-v1 (DG2 da aggiungere) | 1.0.1 | 29/11/2026 | sì · https://jappi78.github.io/didattigame/Matematica_Frazioni_Moltiplicazione.html |
+| Matematica_mcm_TreMetodi.html | mcm con tre strade (mazzetti, tavola pitagorica, fattori primi) | Banco di lavoro (versione più recente) · codice DG2 | 1.0.1 | 30/11/2026 | sì · https://jappi78.github.io/didattigame/Matematica_mcm_TreMetodi.html |
+| Matematica_Frazioni_SommaSottrazione.html | Somma e sottrazione di frazioni | Banco di lavoro v1.1 · codice DG2 | 1.0.2 | 30/11/2026 | sì · https://jappi78.github.io/didattigame/Matematica_Frazioni_SommaSottrazione.html |
+| Matematica_Frazioni_Moltiplicazione.html | Moltiplicazione di frazioni | Banco di lavoro v1.0 · ricevuta token-v1 (DG2 da aggiungere) | 1.0.2 | 30/11/2026 | sì · https://jappi78.github.io/didattigame/Matematica_Frazioni_Moltiplicazione.html |
 | Matematica_Risultati.html | Legge i codici DG2 e mostra i grafici (voce mcm da inserire) | – | 1.0.1 | 29/11/2026 | sì · https://jappi78.github.io/didattigame/Matematica_Risultati.html |
 | Matematica_Divisibilita_Divisori.html | Divisibilità e divisori comuni | Apps Script + foglio | 1.0.0 | 29/11/2026 | no |
 | Matematica_Triangoli_Problemi.html | Problemi sui triangoli | Modulo Google + foglio | 1.0.0 | 29/11/2026 | no |

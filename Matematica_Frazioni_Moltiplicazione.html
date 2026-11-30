@@ -14,7 +14,7 @@ button:focus-visible,[tabindex]:focus-visible{outline:3px solid #1D4ED8;outline-
 .hd{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .hd h1{margin:0;font-size:20px;color:var(--tit)}
 .sub{display:flex;align-items:center;gap:8px;font-size:14px;flex-wrap:wrap}
-.dots{display:flex;gap:3px}.dots i{width:11px;height:11px;border-radius:50%;border:2px solid var(--sec)}.dots i.f{background:var(--tit);border-color:var(--tit)}.dots i.c{border:3px solid var(--tit)}
+.tit{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.cnt{display:inline-flex;align-items:center;gap:8px;min-height:28px;padding:2px 11px;border:1.5px solid var(--line);border-radius:15px;background:#fff;font-size:15px;color:var(--ink);white-space:nowrap;font-weight:400}.cnt b{font-size:17px}.cnt.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok)}.cnt .dots{display:flex;gap:3px}.cnt .dots i{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--mut);box-sizing:border-box}.cnt .dots i.f{background:var(--tit);border-color:var(--tit)}.cnt .dots i.c{border:3px solid var(--ink)}
 .tools{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .tb{height:46px;min-width:46px;padding:0 12px;font-size:15px;border-radius:10px;border:2px solid var(--tit);background:var(--bg);display:inline-flex;align-items:center;justify-content:center;gap:7px}
 .tb.on{background:var(--tit);color:#fff;font-weight:700}
@@ -83,14 +83,14 @@ pre{margin:0;max-height:220px;overflow:auto;background:#fff;border:1px solid var
 .scn.fresh-err{animation:kof .9s ease-out 1,shk .45s ease-out 1}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media(max-width:940px){.tb .lb{display:none}.hd h1{font-size:18px}.ph{font-size:14px;padding:0 8px}.pan{width:250px}}
-@media(max-width:940px){.dots{display:none}}
+
 @media(max-height:680px) and (min-width:721px){.qd{height:46px}.fb{min-height:46px;font-size:15px}.ph{min-height:36px}.ph small{display:none}.ins{font-size:16px;min-height:24px}.pan{padding:8px;gap:6px}.pan h2{font-size:16px}.k{min-height:36px;font-size:20px}.wide{min-height:38px;font-size:15px}.lnk{min-height:30px}.disp{min-height:38px;font-size:22px}.bt{min-height:44px}.tb,.seg{height:42px}}
 @media(max-width:720px){#app{height:auto;min-height:0;overflow:visible}.mid{flex-direction:column}.scn{height:66vw;min-height:230px;flex:none}.pan{width:auto}.ph:not(.on) .lb{display:none}.ph:not(.on){flex:none}.ph{min-width:0;padding:4px 8px;line-height:1.15}.ph small{display:none}.qd{height:auto;min-height:60px}.dr{top:8px;right:8px;max-width:calc(100% - 16px)}.bt.main{margin-left:0}}
 </style></head><body><div id="app"></div>
 <script>
 (function(G){'use strict';
 /* ============ DATI DELL'APP ============ */
-const APP_ID='frazioni-moltiplicazione',VERSIONE='1.0.1';
+const APP_ID='frazioni-moltiplicazione',VERSIONE='1.0.2';
 /* ============ CONFIGURAZIONE (l'educatore può cambiare questi valori) ============ */
 const CONFIG={
  app:'frazioni-moltiplicazione',appId:APP_ID,versione:VERSIONE,
@@ -211,7 +211,7 @@ const PLUGIN={
 
 /* ============ TESTI IT / FR ============ */
 const T={
-it:{titolo:'Moltiplicazione di frazioni',liv:'Livello',es:'Esercizio',di:'di',tavola:'Tavola',calc:'Calcolatrice',ripasso:'Ripasso',sigla:'Sigla',
+it:{titolo:'Moltiplicazione di frazioni',liv:'Livello',es:'Esercizio',di:'di',fatti:'fatti',pronto:'puoi chiudere',tavola:'Tavola',calc:'Calcolatrice',ripasso:'Ripasso',sigla:'Sigla',
  fasi:{diag:'Semplifico in diagonale',vert:'Semplifico in verticale',oriz:'Moltiplico in orizzontale'},adesso:'ADESSO',fatto:'FATTO',
  ins:{diag:['Tocca due numeri in diagonale.','Tocca il secondo numero, in diagonale.','Scegli per quale numero dividerli.'],vert:['Tocca due numeri in verticale: sopra e sotto, nella stessa frazione.','Tocca il secondo numero, sopra o sotto.','Scegli per quale numero dividerli.'],oriz:['Tocca una casella vuota del risultato.','','Scrivi il risultato e premi OK.'],fine:'Esercizio finito!'},
  panVuoto:{diag:'Scegli due numeri in diagonale: uno sopra e uno sotto, in due frazioni diverse.',vert:'Scegli due numeri uno sopra l’altro, nella stessa frazione.',oriz:'Sopra: numeratore × numeratore. Sotto: denominatore × denominatore.'},
@@ -239,7 +239,7 @@ it:{titolo:'Moltiplicazione di frazioni',liv:'Livello',es:'Esercizio',di:'di',ta
  info:{NIENTE_DA_ANNULLARE:'Non c’è niente da annullare.',ANNULLATO:'Ho annullato l’ultima mossa.',TOCCA_CASELLA:'Adesso tocca una casella vuota del risultato.',SCRIVI_NUMERO:'Scrivi prima un numero.',GIA_FINITO:'Questo esercizio è finito. Premi “Nuovo esercizio”.'},
  aiutoT:{CERCA:d=>d.dir==='diag'?'Cerca due numeri in diagonale che stanno nella stessa tabellina.':'Cerca due numeri, sopra e sotto nella stessa frazione, che stanno nella stessa tabellina.',COPPIA:d=>`Guarda ${d.a} e ${d.b}.`,DIVISORE:d=>`${d.a} e ${d.b} si dividono tutti e due per ${d.d}.`,FASE_COMPLETA:()=>'Qui non c’è più niente da semplificare. Premi il tasto giallo.',ORIZ1:()=>'Tocca una casella vuota. Sopra: numeratore × numeratore. Sotto: denominatore × denominatore.',ORIZ2:d=>`Calcola ${d.a} × ${d.b}. Puoi usare la tavola pitagorica.`},
  giusto:'Giusto',sbagliato:'Riprova',aiutoL:'Aiuto'},
-fr:{titolo:'Multiplication de fractions',liv:'Niveau',es:'Exercice',di:'sur',tavola:'Table',calc:'Calculatrice',ripasso:'Rappel',sigla:'Code',
+fr:{titolo:'Multiplication de fractions',liv:'Niveau',es:'Exercice',di:'sur',fatti:'faits',pronto:'tu peux finir',tavola:'Table',calc:'Calculatrice',ripasso:'Rappel',sigla:'Code',
  fasi:{diag:'Je simplifie en diagonale',vert:'Je simplifie à la verticale',oriz:'Je multiplie à l’horizontale'},adesso:'ICI',fatto:'FAIT',
  ins:{diag:['Touche deux nombres en diagonale.','Touche le deuxième nombre, en diagonale.','Choisis par quel nombre les diviser.'],vert:['Touche deux nombres à la verticale : en haut et en bas, dans la même fraction.','Touche le deuxième nombre, en haut ou en bas.','Choisis par quel nombre les diviser.'],oriz:['Touche une case vide du résultat.','','Écris le résultat et appuie sur OK.'],fine:'Exercice terminé !'},
  panVuoto:{diag:'Choisis deux nombres en diagonale : un en haut et un en bas, dans deux fractions différentes.',vert:'Choisis deux nombres l’un au-dessus de l’autre, dans la même fraction.',oriz:'En haut : numérateur × numérateur. En bas : dénominateur × dénominateur.'},
@@ -378,15 +378,20 @@ function cassetto(L){const u=A.ui;if(!u.dr)return'';
 const lingua=()=>`<span class="seg" role="group" aria-label="Lingua / Langue">${['it','fr'].map(l=>`<button class="${A.lang===l?'on':''}" data-a="lang" data-v="${l}" aria-pressed="${A.lang===l}">${l.toUpperCase()}</button>`).join('')}</span>`;
 
 let tastiera=false;
+/* ================= CONTATORE DEGLI ESERCIZI ================= */
+/* Sempre visibile: "3 / 10" + pallini; dopo il minimo "✓ 10 fatti · ...". */
+function contatore(L,n,k){const m=CONFIG.minEsercizi;
+ if(n>=m)return`<span class="cnt ok" aria-label="${n} ${L.fatti}"><span aria-hidden="true">✓</span> <b>${n}</b> ${L.fatti} · ${L.pronto}</span>`;
+ let d='';for(let i=1;i<=m;i++)d+=`<i class="${i<=n?'f':i===k?'c':''}"></i>`;
+ return`<span class="cnt" aria-label="${L.es} ${k} ${L.di} ${m}"><span class="cn"><b>${k}</b> / ${m}</span><span class="dots" aria-hidden="true">${d}</span></span>`}
 function render(){const L=T[A.lang],s=A.s;document.documentElement.lang=A.lang;
  const foc=document.activeElement&&document.activeElement.getAttribute&&document.activeElement.getAttribute('data-a')?[document.activeElement.getAttribute('data-a'),document.activeElement.getAttribute('data-id')||document.activeElement.getAttribute('data-v')||'']:null;
  if(!s){root.innerHTML=`<div class="hd"><h1>${L.titolo}</h1></div>`+overlay(L);return}
- const fase=P.fasi[s.fase],dir=fase.dir,n=completati(),k=n+(s.finito?0:1),tot=Math.max(CONFIG.minEsercizi,k);
- let dots='';for(let i=1;i<=Math.min(tot,20);i++)dots+=`<i class="${i<=n?'f':i===k?'c':''}"></i>`;
+ const fase=P.fasi[s.fase],dir=fase.dir,n=completati(),k=n+(s.finito?0:1);
  const fb=s.fb,fbt=fb?fb.tipo:'',fresh=A.fresh&&fb?' fresh':'',scF=A.fresh&&fb?(fbt==='ok'?' fresh-ok':fbt==='err'?' fresh-err':''):'';
  const insK=s.finito?L.ins.fine:L.ins[dir][Math.min(2,fase.tipo==='calcola'?(s.sel.length?2:0):s.sel.length)];
  const chips=s.passi.filter(p=>p.tipo!=='fase').map((p,i)=>`<span class="chip" style="--c:${DIR[p.dir]}">${IC[p.dir]().replace(/width="24" height="24"/,'width="16" height="16"')}<b>${i+1}</b> ${p.tipo==='div'?`${p.a}, ${p.b} ÷ ${p.d} → <b>${p.ra}</b>, <b>${p.rb}</b>`:p.tipo==='no'?L.noSemp(p.a,p.b):`${p.a} ${p.op} ${p.b} = <b>${p.r}</b>`}</span>`).join('');
- root.innerHTML=`<div class="hd"><div><h1>${L.titolo}</h1><div class="sub"><span>${L.sigla}: <b>${A.sigla}</b> · ${L.es} ${k}${n<CONFIG.minEsercizi?` ${L.di} ${CONFIG.minEsercizi}`:''}</span><span class="dots" aria-hidden="true">${dots}</span></div></div>
+ root.innerHTML=`<div class="hd"><div><div class="tit"><h1>${L.titolo}</h1>${contatore(L,n,k)}</div><div class="sub"><span>${L.sigla}: <b>${A.sigla}</b></span></div></div>
  <div class="tools"><span class="seg" role="group" aria-label="${L.liv}"><span>${L.liv}</span>${[1,2,3].map(v=>`<button class="${A.livello===v?'on':''}" data-a="livello" data-v="${v}" aria-pressed="${A.livello===v}">${v}</button>`).join('')}</span>
  <button class="tb${A.ui.dr==='tav'?' on':''}" data-a="dr" data-v="tav" aria-label="${L.tavola}">${IC.tav}<span class="lb">${L.tavola}</span></button><button class="tb${A.ui.dr==='calc'?' on':''}" data-a="dr" data-v="calc" aria-label="${L.calc}">${IC.calc}<span class="lb">${L.calc}</span></button><button class="tb" data-a="ripasso" aria-label="${L.ripasso}">${IC.libro}<span class="lb">${L.ripasso}</span></button>${lingua()}</div></div>
  <div class="phs">${P.fasi.map((f,i)=>`<div class="ph${!s.finito&&i===s.fase?' on':''}${i<s.fase||s.finito?' done':''}" style="--c:${DIR[f.dir]};--t:${TINT[f.dir]}">${IC[f.dir]()}<span>${i+1}</span><span class="lb">· ${L.fasi[f.dir]}</span>${!s.finito&&i===s.fase?`<small>${L.adesso}</small>`:i<s.fase||s.finito?`<small>✓ ${L.fatto}</small>`:''}</div>`).join('')}</div>

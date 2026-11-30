@@ -14,6 +14,7 @@ svg [tabindex]:focus{outline:none}
 .hd{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .hd h1{margin:0;font-size:18px;letter-spacing:-.01em}
 .meta{font-size:13px;color:var(--mut);margin-top:3px}
+.tit{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.cnt{display:inline-flex;align-items:center;gap:8px;min-height:28px;padding:2px 11px;border:1.5px solid var(--line);border-radius:15px;background:#fff;font-size:15px;color:var(--ink);white-space:nowrap;font-weight:400}.cnt b{font-size:17px}.cnt.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok)}.cnt .dots{display:flex;gap:3px}.cnt .dots i{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--mut);box-sizing:border-box}.cnt .dots i.f{background:var(--ok);border-color:var(--ok)}.cnt .dots i.c{border:3px solid var(--ink)}
 .tools{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .ic{height:40px;min-width:40px;padding:0 12px;border-radius:20px;border:1px solid var(--line);background:var(--surf);display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:14px}
 .ic.on{background:var(--ink);border-color:var(--ink);color:#fff}
@@ -107,7 +108,7 @@ pre{margin:0;max-height:200px;overflow:auto;background:var(--bg);border-radius:8
 <script>
 (function(G){'use strict';
 /* ================= DATI DELL'APP ================= */
-const APP_ID='frazioni-somma-sottrazione',VERSIONE='1.0.1';
+const APP_ID='frazioni-somma-sottrazione',VERSIONE='1.0.2';
 /* ================= CONFIGURAZIONE (valori modificabili dall'educatore) ================= */
 const CONFIG={
  app:'frazioni-somma',appId:APP_ID,versione:VERSIONE,   /* app = nome per l'app Risultati: non cambiarlo */
@@ -259,7 +260,7 @@ const PLUGIN={
 /* ================= TESTI IT / FR ================= */
 const frH=(n,d)=>`<span class="frc"><span>${n}</span><span>${d}</span></span>`;
 const T={
-it:{titolo:'Somma e sottrazione di frazioni',liv:'Livello',es:'Esercizio',di:'di',tavola:'Tavola',calc:'Calcolatrice',ripasso:'Ripasso',sigla:'Sigla',
+it:{titolo:'Somma e sottrazione di frazioni',liv:'Livello',es:'Esercizio',di:'di',fatti:'fatti',pronto:'codice pronto',tavola:'Tavola',calc:'Calcolatrice',ripasso:'Ripasso',sigla:'Sigla',
  fasi:{mcm:'Denominatore comune',num:'Nuovi numeratori',calc:'Calcolo',semp:'Semplifico'},
  ins:{mcm:'Tocca il segno o il riquadro sotto la linea lunga.',Ls:'Ricopia il segno dell’operazione.',Ld:'Scegli il denominatore comune (mcm).',
   num:'Tocca una frazione per trovare il suo nuovo numeratore.','÷':'Dividi il denominatore comune per il denominatore della frazione.','×':'Moltiplica il risultato per il numeratore.',
@@ -300,7 +301,7 @@ it:{titolo:'Somma e sottrazione di frazioni',liv:'Livello',es:'Esercizio',di:'di
   NUM1:()=>'Tocca una frazione. Dividi il denominatore comune per il suo denominatore, poi moltiplica per il numeratore.',CALC1:d=>`Il denominatore non cambia. Sopra calcola ${d.a} ${d.op} ${d.b}.`,OP2:d=>`Calcola ${d.a} ${d.op} ${d.b}. Puoi usare la tavola pitagorica.`,OP3:d=>`${d.a} ${d.op} ${d.b} = ${d.r}.`,
   CERCA:()=>'Cerca un numero che divide sia il numeratore sia il denominatore.',COPPIA:d=>`Guarda ${d.a} e ${d.b}: in quale tabellina stanno tutti e due?`,DIVISORE:d=>`${d.a} e ${d.b} si dividono tutti e due per ${d.d}.`,FASE_COMPLETA:()=>'Non c’è più niente da semplificare. Premi «Ho finito di semplificare».'},
  giusto:'Giusto',sbagliato:'Riprova',aiutoL:'Aiuto'},
-fr:{titolo:'Addition et soustraction de fractions',liv:'Niveau',es:'Exercice',di:'sur',tavola:'Table',calc:'Calculatrice',ripasso:'Rappel',sigla:'Code',
+fr:{titolo:'Addition et soustraction de fractions',liv:'Niveau',es:'Exercice',di:'sur',fatti:'faits',pronto:'code prêt',tavola:'Table',calc:'Calculatrice',ripasso:'Rappel',sigla:'Code',
  fasi:{mcm:'Dénominateur commun',num:'Nouveaux numérateurs',calc:'Calcul',semp:'Je simplifie'},
  ins:{mcm:'Touche le signe ou la case sous la grande barre.',Ls:'Recopie le signe de l’opération.',Ld:'Choisis le dénominateur commun (PPCM).',
   num:'Touche une fraction pour trouver son nouveau numérateur.','÷':'Divise le dénominateur commun par le dénominateur de la fraction.','×':'Multiplie le résultat par le numérateur.',
@@ -506,6 +507,12 @@ function cassetto(L){const u=A.ui;if(!u.dr)return'';const top=t=>`<div class="to
  return`<div class="dr" style="width:300px">${top(L.calc)}<div class="disp" style="justify-content:flex-end;padding:0 12px">${u.calc.disp}</div><div class="ck">${['7','8','9','÷','4','5','6','×','1','2','3','−','C','0','=','+'].map(k=>`<button class="k" data-a="ck" data-v="${k}">${k}</button>`).join('')}</div></div>`}
 
 let tastiera=false;
+/* ================= CONTATORE DEGLI ESERCIZI ================= */
+/* Sempre visibile: "3 / 10" + pallini; dopo il minimo "✓ 10 fatti · ...". */
+function contatore(L,n,k){const m=CONFIG.minEsercizi;
+ if(n>=m)return`<span class="cnt ok" aria-label="${n} ${L.fatti}"><span aria-hidden="true">✓</span> <b>${n}</b> ${L.fatti} · ${L.pronto}</span>`;
+ let d='';for(let i=1;i<=m;i++)d+=`<i class="${i<=n?'f':i===k?'c':''}"></i>`;
+ return`<span class="cnt" aria-label="${L.es} ${k} ${L.di} ${m}"><span class="cn"><b>${k}</b> / ${m}</span><span class="dots" aria-hidden="true">${d}</span></span>`}
 function render(){const L=T[A.lang],s=A.s;document.documentElement.lang=A.lang;
  const ae=document.activeElement,foc=tastiera&&ae&&ae.getAttribute&&ae.getAttribute('data-a')?[ae.getAttribute('data-a'),ae.getAttribute('data-id')||ae.getAttribute('data-v')||'']:null;
  if(!s){root.innerHTML=`<div class="hd"><h1>${L.titolo}</h1></div>`+overlay(L);return}
@@ -513,7 +520,7 @@ function render(){const L=T[A.lang],s=A.s;document.documentElement.lang=A.lang;
  const stp=P.fasi.map((f,i)=>{const st=s.finito||i<s.fase?'ok':i===s.fase?'on':'';return`${i?'<span class="ln"></span>':''}<span class="s ${st}"><span class="n">${st==='ok'?IC.chk:i+1}</span><span class="lb">${L.fasi[f.id]}</span></span>`}).join('');
  const fb=s.fb,ft=fb?fb.tipo:'',fr=A.fresh&&fb?' fresh':'',sf=A.fresh&&fb?(ft==='ok'?' f-ok':ft==='err'?' f-err':''):'';
  const chips=s.passi.map(p=>chipPasso(p,L)).join('');
- root.innerHTML=`<div class="hd"><div><h1>${L.titolo}</h1><div class="meta">${L.sigla} ${A.sigla} · ${L.es} ${k}${n<CONFIG.minEsercizi?` ${L.di} ${CONFIG.minEsercizi}`:''}</div></div>
+ root.innerHTML=`<div class="hd"><div><div class="tit"><h1>${L.titolo}</h1>${contatore(L,n,k)}</div><div class="meta">${L.sigla} ${A.sigla}</div></div>
  <div class="tools"><span class="seg" role="group" aria-label="${L.liv}"><span>${L.liv}</span>${[1,2,3].map(v=>`<button class="${A.livello===v?'on':''}" data-a="livello" data-v="${v}" aria-pressed="${A.livello===v}">${v}</button>`).join('')}</span>
  <button class="ic${A.ui.dr==='tav'?' on':''}" data-a="dr" data-v="tav" aria-label="${L.tavola}">${IC.tav}<span class="lb">${L.tavola}</span></button><button class="ic${A.ui.dr==='calc'?' on':''}" data-a="dr" data-v="calc" aria-label="${L.calc}">${IC.calc}<span class="lb">${L.calc}</span></button><button class="ic" data-a="ripasso" aria-label="${L.ripasso}">${IC.libro}<span class="lb">${L.ripasso}</span></button>${lingua()}</div></div>
  <div class="stp">${stp}</div><div class="ins"><b>${istruzione(s,L)}</b></div>

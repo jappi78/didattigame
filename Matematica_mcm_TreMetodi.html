@@ -16,6 +16,7 @@ svg .tc:focus-visible rect:first-child{stroke:var(--div)!important;stroke-width:
 .hd{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .hd h1{margin:0;font-size:18px;letter-spacing:-.01em}
 .meta{font-size:13px;color:var(--mut);margin-top:3px}
+.tit{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.cnt{display:inline-flex;align-items:center;gap:8px;min-height:28px;padding:2px 11px;border:1.5px solid var(--line);border-radius:15px;background:#fff;font-size:15px;color:var(--ink);white-space:nowrap;font-weight:400}.cnt b{font-size:17px}.cnt.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok)}.cnt .dots{display:flex;gap:3px}.cnt .dots i{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--mut);box-sizing:border-box}.cnt .dots i.f{background:var(--ok);border-color:var(--ok)}.cnt .dots i.c{border:3px solid var(--ink)}
 .tools{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .ic{height:40px;min-width:40px;padding:0 12px;border-radius:20px;border:1px solid var(--line);background:var(--surf);display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:14px}
 .ic.on{background:var(--ink);border-color:var(--ink);color:#fff}
@@ -123,7 +124,7 @@ svg text{pointer-events:none;font-family:Verdana,Geneva,sans-serif;font-weight:7
 (function(G){'use strict';
 /* ================= DATI DELL'APP ================= */
 const APP_ID='mcm-tre-metodi',   /* slug dell'app (registro della cartella Matematica Palestra) */
-      VERSIONE='1.0.0';         /* prima uscita nella cartella; +1 a ogni modifica */
+      VERSIONE='1.0.1';         /* 1.0.1: contatore sempre visibile, ripasso «La tavola pitagorica»; +1 a ogni modifica */
 /* ================= CONFIGURAZIONE (valori modificabili dall'educatore) ================= */
 const CONFIG={
  app:'mcm',appId:APP_ID,versione:VERSIONE,   /* app = nome usato dall'app Risultati (voce APPS); NON cambiarlo */
@@ -408,14 +409,14 @@ const PLUGIN={
 /* ================= TESTI IT / FR ================= */
 const pw=(p,e)=>e>1?`${p}<sup>${e}</sup>`:String(p);
 const T={
-it:{titolo:'Il minimo comune multiplo (mcm)',liv:'Livello',es:'Esercizio',di:'di',tavola:'Tavola',calc:'Calcolatrice',ripasso:'Ripasso',sigla:'Sigla',strada:'Strada',
+it:{titolo:'Il minimo comune multiplo (mcm)',liv:'Livello',es:'Esercizio',di:'di',fatti:'fatti',pronto:'codice pronto',tavola:'Tavola',calc:'Calcolatrice',ripasso:'Ripasso',sigla:'Sigla',strada:'Strada',
  strade:{mazzetti:'I mazzetti',lista:'Tavola e lista',fattori:'I fattori primi'},stradeBreve:{mazzetti:'Mazzetti',lista:'Lista',fattori:'Fattori'},
  stradeD:{mazzetti:'Apro i due mazzetti e cerco il primo numero uguale.',lista:'Accendo nella tavola le due tabelline e cerco il primo numero che c’è in tutte e due.',fattori:'Divido per i numeri primi fino a 1, poi prendo i fattori con l’esponente più grande.'},
  soloVenti:'Solo numeri fino a 20.',libro:'È il metodo del libro.',sceltaT:'Come vuoi cercare l’mcm? Scegli una strada.',livD:['uno sta nella tabellina dell’altro','numeri piccoli','numeri più grandi'],inizia2:'Inizia',
  mcmDi:(a,b)=>`mcm di ${a} e ${b}`,
  fasi:{ac:'Accendo le due tabelline',ce:'Cerco il primo comune',mz:'Scelgo i mazzetti',mu:'Cerco il primo uguale',gr:'Il numero più grande',li:'Multipli e tabellina',sa:'Scompongo il primo numero',sb:'Scompongo il secondo numero',pot:'Potenze',sc:'Scelgo i fattori',cal:'Calcolo'},
  scomp:n=>`Scompongo ${n}`,multDi:n=>`Multipli di ${n}`,
- gruppi:{mazzetti:'I mazzetti',lista:'La lista dei multipli',scomposizione:'La scomposizione',potenze:'Le potenze',regola:'La regola dei fattori',calcolo:'Il calcolo finale'},
+ gruppi:{mazzetti:'I mazzetti',lista:'La tavola pitagorica',scomposizione:'La scomposizione',potenze:'Le potenze',regola:'La regola dei fattori',calcolo:'Il calcolo finale'},
  ins:{mz:()=>'Trova questi due mazzetti e toccali.',ac:(a,b)=>`Accendi le due tabelline: tocca il ${a} e il ${b} nella prima riga o nella prima colonna.`,ce:'Tocca i multipli che vuoi: cerca il più piccolo che c’è in tutte e due le tabelline accese.',ceSel:v=>`${v} è l’mcm?`,mu:'Tocca il primo numero che sta in tutti e due i mazzetti.',muD:'Questo è il lato dei divisori. Per l’mcm premi «Gira» e torna ai multipli.',
   gr:'Tocca il numero più grande.',liT:(G,c)=>c===1?`Tocca il primo multiplo del ${G}: ${G} × 1.`:`Tocca nella tavola il multiplo dopo del ${G}.`,liS:G=>`Scrivi il multiplo dopo del ${G}.`,liQ:(v,S)=>`${v} sta anche nella tabellina del ${S}?`,
   col:n=>`Per quale numero primo si divide ${n}?`,colQ:(n,p)=>`Scrivi il risultato: ${n} ÷ ${p}.`,pot:'Scrivi gli esponenti: quante volte c’è ogni fattore?',sc:'Per ogni fattore tocca la potenza da prendere.',cal:'Moltiplica i fattori, uno alla volta.',fine:'Esercizio finito!'},
@@ -493,14 +494,14 @@ it:{titolo:'Il minimo comune multiplo (mcm)',liv:'Livello',es:'Esercizio',di:'di
   SC2:d=>d.ea&&d.eb?`Il ${d.p} è comune: in ${d.a} c’è ${pw(d.p,d.ea)}, in ${d.b} c’è ${pw(d.p,d.eb)}. Prendi l’esponente più grande.`:`Il ${d.p} c’è solo in ${d.ea?d.a:d.b}: è non comune, ma si prende lo stesso.`,
   SC3:d=>`Prendi ${pw(d.p,d.e)}.`,CAL1:()=>'Moltiplica i primi due fattori, poi il risultato per il fattore dopo.'},
  giusto:'Giusto',sbagliato:'Riprova',aiutoL:'Aiuto'},
-fr:{titolo:'Le plus petit commun multiple (PPCM)',liv:'Niveau',es:'Exercice',di:'sur',tavola:'Table',calc:'Calculatrice',ripasso:'Rappel',sigla:'Code',strada:'Méthode',
+fr:{titolo:'Le plus petit commun multiple (PPCM)',liv:'Niveau',es:'Exercice',di:'sur',fatti:'faits',pronto:'code prêt',tavola:'Table',calc:'Calculatrice',ripasso:'Rappel',sigla:'Code',strada:'Méthode',
  strade:{mazzetti:'Les paquets',lista:'Table et liste',fattori:'Les facteurs premiers'},stradeBreve:{mazzetti:'Paquets',lista:'Liste',fattori:'Facteurs'},
  stradeD:{mazzetti:'J’ouvre les deux paquets et je cherche le premier nombre égal.',lista:'J’allume dans la table les deux tables de multiplication et je cherche le premier nombre qui est dans les deux.',fattori:'Je divise par les nombres premiers jusqu’à 1, puis je prends les facteurs avec le plus grand exposant.'},
  soloVenti:'Seulement les nombres jusqu’à 20.',libro:'C’est la méthode du livre.',sceltaT:'Comment veux-tu chercher le PPCM ? Choisis une méthode.',livD:['l’un est dans la table de l’autre','petits nombres','nombres plus grands'],inizia2:'Commencer',
  mcmDi:(a,b)=>`PPCM de ${a} et ${b}`,
  fasi:{ac:'J’allume les deux tables',ce:'Je cherche le premier commun',mz:'Je choisis les paquets',mu:'Je cherche le premier égal',gr:'Le plus grand nombre',li:'Multiples et table',sa:'Je décompose le premier nombre',sb:'Je décompose le deuxième nombre',pot:'Puissances',sc:'Je choisis les facteurs',cal:'Calcul'},
  scomp:n=>`Je décompose ${n}`,multDi:n=>`Multiples de ${n}`,
- gruppi:{mazzetti:'Les paquets',lista:'La liste des multiples',scomposizione:'La décomposition',potenze:'Les puissances',regola:'La règle des facteurs',calcolo:'Le calcul final'},
+ gruppi:{mazzetti:'Les paquets',lista:'La table de Pythagore',scomposizione:'La décomposition',potenze:'Les puissances',regola:'La règle des facteurs',calcolo:'Le calcul final'},
  ins:{mz:()=>'Trouve ces deux paquets et touche-les.',ac:(a,b)=>`Allume les deux tables : touche ${a} et ${b} dans la première ligne ou dans la première colonne.`,ce:'Touche les multiples que tu veux : cherche le plus petit qui est dans les deux tables allumées.',ceSel:v=>`${v} est le PPCM ?`,mu:'Touche le premier nombre qui est dans les deux paquets.',muD:'C’est le côté des diviseurs. Pour le PPCM, appuie sur « Retourne » et reviens aux multiples.',
   gr:'Touche le plus grand nombre.',liT:(G,c)=>c===1?`Touche le premier multiple de ${G} : ${G} × 1.`:`Touche dans la table le multiple suivant de ${G}.`,liS:G=>`Écris le multiple suivant de ${G}.`,liQ:(v,S)=>`${v} est aussi dans la table de ${S} ?`,
   col:n=>`Par quel nombre premier se divise ${n} ?`,colQ:(n,p)=>`Écris le résultat : ${n} ÷ ${p}.`,pot:'Écris les exposants : combien de fois il y a chaque facteur ?',sc:'Pour chaque facteur, touche la puissance à prendre.',cal:'Multiplie les facteurs, un à la fois.',fine:'Exercice terminé !'},
@@ -852,13 +853,19 @@ function cassetto(L){const u=A.ui;if(!u.dr)return'';const top=t=>`<div class="to
   return`<div class="dr">${top(L.tavola)}<table class="tav">${h}</table></div>`}
  return`<div class="dr" style="width:300px">${top(L.calc)}<div class="disp" style="justify-content:flex-end;padding:0 12px">${u.calc.disp}</div><div class="ck">${['7','8','9','÷','4','5','6','×','1','2','3','−','C','0','=','+'].map(k=>`<button class="k" data-a="ck" data-v="${k}">${k}</button>`).join('')}</div></div>`}
 function schermataScelta(L){
- return`<div class="hd"><div><h1>${L.titolo}</h1><div class="meta">${L.sigla} ${A.sigla} · ${L.es} ${completati()+1}${completati()<CONFIG.minEsercizi?` ${L.di} ${CONFIG.minEsercizi}`:''}</div></div><div class="tools">${strumenti(L)}</div></div>
+ return`<div class="hd"><div><div class="tit"><h1>${L.titolo}</h1>${contatore(L,completati(),completati()+1)}</div><div class="meta">${L.sigla} ${A.sigla}</div></div><div class="tools">${strumenti(L)}</div></div>
  <div class="ins"><b>${L.sceltaT}</b></div>
  <div class="sc0">${STRADE.map((k,i)=>`<button class="mcard${A.strada===k?' on':''}" data-a="sceltaStrada" data-v="${k}" aria-pressed="${A.strada===k}"><span class="num">${i+1}</span><h2>${L.strade[k]}</h2>${ICONA[k]}<p>${L.stradeD[k]}</p>${k==='mazzetti'?`<p style="font-size:13px">${L.soloVenti}</p>`:k==='lista'?`<p style="font-size:13px">${L.libro}</p>`:''}</button>`).join('')}</div>
  <div class="cmd"><div class="lv" role="group" aria-label="${L.liv}"><span class="t">${L.liv}</span>${[1,2,3].map(v=>`<button class="${A.livello===v?'on':''}" data-a="livelloS" data-v="${v}" aria-pressed="${A.livello===v}">${v} · ${L.livD[v-1]}</button>`).join('')}</div><button class="bt" data-a="miei">${IC.pen}${L.mieiT}</button><button class="bt pri" data-a="inizia">${L.inizia2}${IC.av}</button></div>`}
 
 let tastiera=false;
 function fuocoNumeri(){if(A.ui.ov==='numeri'&&A.ui.focusNum){A.ui.focusNum=false;const i=root.querySelector('#n1');if(i)try{i.focus()}catch(e){}}}
+/* ================= CONTATORE DEGLI ESERCIZI ================= */
+/* Sempre visibile: "3 / 10" + pallini; dopo il minimo "✓ 10 fatti · ...". */
+function contatore(L,n,k){const m=CONFIG.minEsercizi;
+ if(n>=m)return`<span class="cnt ok" aria-label="${n} ${L.fatti}"><span aria-hidden="true">✓</span> <b>${n}</b> ${L.fatti} · ${L.pronto}</span>`;
+ let d='';for(let i=1;i<=m;i++)d+=`<i class="${i<=n?'f':i===k?'c':''}"></i>`;
+ return`<span class="cnt" aria-label="${L.es} ${k} ${L.di} ${m}"><span class="cn"><b>${k}</b> / ${m}</span><span class="dots" aria-hidden="true">${d}</span></span>`}
 function render(){const L=T[A.lang],s=A.s;document.documentElement.lang=A.lang;document.title=L.titolo;
  const ae=document.activeElement,foc=tastiera&&ae&&ae.getAttribute&&ae.getAttribute('data-a')?[ae.getAttribute('data-a'),ae.getAttribute('data-id')||ae.getAttribute('data-v')||'']:null;
  if(!s){root.innerHTML=A.sigla&&A.ui.ov!=='sigla'?schermataScelta(L)+cassetto(L)+overlay(L):`<div class="hd"><h1>${L.titolo}</h1></div>`+overlay(L);fuocoNumeri();return}
@@ -866,7 +873,7 @@ function render(){const L=T[A.lang],s=A.s;document.documentElement.lang=A.lang;d
  const stp=F.map((f,i)=>{const st=s.finito||i<s.fase?'ok':i===s.fase?'on':'';return`${i?'<span class="ln"></span>':''}<span class="s ${st}"><span class="n">${st==='ok'?IC.chk:i+1}</span><span class="lb">${nomeStp(L,f,e)}</span></span>`}).join('');
  const fb=s.fb,ft=fb?fb.tipo:'',fr=A.fresh&&fb?' fresh':'',sf=A.fresh&&fb?(ft==='ok'?' f-ok':ft==='err'?' f-err':''):'';
  const chips=s.passi.map(p=>chipPasso(p,L,e)).join('');
- root.innerHTML=`<div class="hd"><div><h1>${L.titolo}</h1><div class="meta">${L.sigla} ${A.sigla} · ${L.es} ${k}${n<CONFIG.minEsercizi?` ${L.di} ${CONFIG.minEsercizi}`:''} · ${L.mcmDi(e.a,e.b)}</div></div>
+ root.innerHTML=`<div class="hd"><div><div class="tit"><h1>${L.titolo}</h1>${contatore(L,n,k)}</div><div class="meta">${L.sigla} ${A.sigla} · ${L.mcmDi(e.a,e.b)}</div></div>
  <div class="tools"><span class="seg" role="group" aria-label="${L.strada}"><span class="t">${L.strada}</span>${STRADE.map(k=>`<button class="${e.strada===k?'on':''}" data-a="strada" data-v="${k}" aria-pressed="${e.strada===k}" aria-label="${L.strade[k]}">${NUM[k]}${e.strada===k?`<span class="nm"> ${L.stradeBreve[k]}</span>`:''}</button>`).join('')}</span>
  <span class="seg" role="group" aria-label="${L.liv}"><span class="t">${L.liv}</span>${[1,2,3].map(v=>`<button class="${A.livello===v?'on':''}" data-a="livello" data-v="${v}" aria-pressed="${A.livello===v}">${v}</button>`).join('')}</span>${strumenti(L)}</div></div>
  <div class="stp">${stp}</div><div class="ins"><b>${istruzione(s,L)}</b></div>
