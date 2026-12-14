@@ -1,115 +1,305 @@
 <!DOCTYPE html>
 <html lang="it"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Missione Inferno</title>
-<!-- Letteratura_Inferno_Missione · versione 1.0.0 · 14/12/2026 -->
+<title>Missione Inferno · Il viaggio di Dante</title>
+<!-- Letteratura_Inferno_Missione · versione 1.1.0 · 14/12/2026 -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Lexend:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#15171C;--ink:#1F2429;--mut:#5C636A;--paper:#FFFDF7;--line:#E2DED5;--fire:#B8461B;--gold:#E8B030;--ok:#2F7A4D;--okbg:#E6F2EA;--no:#B3261E;--nobg:#FBE9E7}
+:root{--night:#0B0A10;--ink:#2A1C12;--inkm:#6B5440;--gold:#E9B949;--gold2:#FFE7A3;--ember:#E0592A;--blood:#8E1F14;--ok:#2E7D4F;--okbg:#E3F1E7;--no:#A8261C;--nobg:#F8E2DD;--parch:#F7EDD6}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:#F3EFE6;font:20px/1.45 Verdana,Arial,sans-serif}
-header{position:sticky;top:0;z-index:5;background:#0E1014ee;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:10px 16px;border-bottom:2px solid #2A2E36}
-h1{margin:0;font-size:24px;color:var(--gold)}
-.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.pill{background:#2A2E36;border-radius:999px;padding:6px 14px;font-size:17px}
-button{font:inherit;cursor:pointer;border-radius:12px;border:none}
-.btn{background:var(--gold);color:#1A1A1A;font-weight:700;padding:10px 18px;font-size:18px}
-.btn.sec{background:#E9E4D8;color:var(--ink)}
-.btn.ghost{background:#2A2E36;color:#F3EFE6}
-.btn:focus-visible,button:focus-visible{outline:4px solid #5B8DEF;outline-offset:2px}
-main{max-width:1180px;margin:0 auto;padding:16px;display:grid;grid-template-columns:minmax(0,760px) 1fr;gap:20px}
-@media(max-width:980px){main{grid-template-columns:1fr}}
-.mappa{position:relative;width:100%;border-radius:14px;overflow:hidden;box-shadow:0 6px 30px #000a}
+html{background:var(--night)}
+body{margin:0;min-height:100vh;color:#F2E8D5;font:19px/1.5 Lexend,Verdana,sans-serif;
+ background:radial-gradient(1200px 700px at 50% 110%,#5A1A0C 0%,#2A0E0A 35%,transparent 70%),radial-gradient(900px 500px at 50% -10%,#1E2440 0%,transparent 60%),var(--night)}
+#braci{position:fixed;inset:0;pointer-events:none;z-index:0}
+.cinzel{font-family:Cinzel,Georgia,serif}
+header{position:sticky;top:0;z-index:6;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:10px 20px;
+ background:linear-gradient(#0B0A10f2,#0B0A10d0);border-bottom:1px solid #E9B94955;box-shadow:0 6px 24px #000a}
+.logo{display:flex;flex-direction:column;line-height:1.05}
+.logo b{font:800 28px Cinzel,serif;letter-spacing:2px;background:linear-gradient(180deg,var(--gold2),var(--gold) 50%,#B9812A);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 18px #E9B94933}
+.logo small{font:600 13px Cinzel,serif;letter-spacing:4px;color:#C9A86A}
+.sigilli{display:flex;gap:6px;align-items:center}
+.sig{width:26px;height:26px;transform:rotate(45deg);border:2px solid #E9B94988;background:#1A1620;display:grid;place-items:center}
+.sig span{transform:rotate(-45deg);font:700 12px Cinzel;color:#8B7A5A}
+.sig.on{background:radial-gradient(circle,#FFD36B,#C2551F);border-color:var(--gold2);box-shadow:0 0 12px #E9B949aa}
+.sig.on span{color:#2A1206}
+.azioni{display:flex;gap:10px}
+button{font:inherit;cursor:pointer;border:none}
+.btn{font:700 17px Cinzel,serif;letter-spacing:1px;color:#2A1206;padding:11px 20px;border-radius:10px;
+ background:linear-gradient(180deg,#FFE7A3,#E9B949 45%,#B9812A);box-shadow:0 0 0 1px #6B4A12,0 4px 14px #E9B94944,inset 0 1px 0 #fff8}
+.btn:hover{filter:brightness(1.08);box-shadow:0 0 0 1px #6B4A12,0 0 20px #E9B94988}
+.btn.sec{background:linear-gradient(180deg,#F3E6C8,#DCC79C);box-shadow:0 0 0 1px #8C6E44}
+.btn.scuro{color:var(--gold2);background:linear-gradient(180deg,#2A2230,#17131C);box-shadow:0 0 0 1px #E9B94966}
+button:focus-visible,[tabindex]:focus-visible{outline:3px solid #7FB2FF;outline-offset:3px}
+main{position:relative;z-index:1;max-width:1220px;margin:0 auto;padding:22px 16px 40px;display:grid;grid-template-columns:minmax(0,760px) 1fr;gap:26px}
+@media(max-width:1000px){main{grid-template-columns:1fr}}
+.cornice{position:relative;padding:10px;border-radius:18px;background:linear-gradient(145deg,#6B4A12,#E9B949 30%,#7A5418 55%,#E9B949 80%,#6B4A12);box-shadow:0 20px 60px #000c,0 0 40px #C2551F33}
+.mappa{position:relative;border-radius:10px;overflow:hidden;background:#000}
 .mappa img{display:block;width:100%;height:auto}
-.mappa svg{position:absolute;inset:0;width:100%;height:100%}
-.z{cursor:pointer}
-.z rect.f{fill:transparent;stroke-width:5;rx:14}
-.z.aperto rect.f{stroke:var(--gold);stroke-dasharray:14 8;animation:p 1.6s linear infinite;fill:#E8B03022}
-.z.fatto rect.f{stroke:#55C27F;fill:#55C27F14}
-.z.chiuso rect.f{fill:#000a;stroke:#0000}
-.z.chiuso{cursor:not-allowed}
-@keyframes p{to{stroke-dashoffset:-44}}
+.mappa::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 60px 10px #000c}
+.mappa svg{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+.angolo{position:absolute;width:34px;height:34px;color:var(--gold2);font:24px Cinzel;display:grid;place-items:center;z-index:2;text-shadow:0 0 8px #000}
+.z{cursor:pointer;outline:none}
+.z rect.f{fill:transparent;stroke-width:4}
+.z.aperto rect.f{stroke:#FFC14A;fill:#FF8A2A1F;filter:url(#bagliore);animation:respira 2.2s ease-in-out infinite}
+.z.aperto:hover rect.f,.z.aperto:focus rect.f{fill:#FF8A2A40}
+.z.fatto rect.f{stroke:#F3D27A;stroke-opacity:.55;fill:#00000000}
+.z.fatto:hover rect.f{fill:#F3D27A22}
+.z.chiuso{cursor:not-allowed} .z.chiuso rect.f{fill:#05040A99}
+@keyframes respira{50%{stroke-opacity:.35}}
 @media(prefers-reduced-motion:reduce){.z.aperto rect.f{animation:none}}
-.badge circle{stroke:#1A1A1A;stroke-width:3}
-.badge text{font:700 26px Verdana;fill:#1A1A1A;text-anchor:middle;dominant-baseline:central}
-.grigio{fill:#0008;pointer-events:none}
-aside h2{font-size:22px;color:var(--gold);margin:4px 0 10px}
+.grigio{fill:#05040Aa8;pointer-events:none}
+.runa text{font:800 24px Cinzel;text-anchor:middle;dominant-baseline:central}
+aside{display:flex;flex-direction:column;gap:18px}
+.codice{position:relative;border-radius:16px;padding:20px 20px 16px;background:linear-gradient(160deg,#241A22,#140F16);border:1px solid #E9B94966;box-shadow:0 10px 40px #000a,inset 0 0 40px #0008}
+.codice h2{margin:0 0 6px;font:800 22px Cinzel,serif;letter-spacing:1.5px;color:var(--gold)}
+.codice p{margin:0 0 14px;color:#D8CBB2;font-size:16px}
 .liv{display:flex;flex-direction:column;gap:10px}
-.liv button{display:flex;gap:12px;align-items:center;text-align:left;background:#22262E;color:#F3EFE6;padding:10px 14px;font-size:18px;border:2px solid #333944}
-.liv button .n{flex:0 0 40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:#3A3F49}
-.liv button.aperto{border-color:var(--gold)} .liv button.aperto .n{background:var(--gold);color:#1A1A1A}
-.liv button.fatto .n{background:#55C27F;color:#10301C}
-.liv button.chiuso{opacity:.55;cursor:not-allowed}
-.liv small{display:block;color:#B9B3A6;font-size:15px}
-.nota{color:#B9B3A6;font-size:16px;margin-top:14px}
+.liv button{display:flex;gap:14px;align-items:center;text-align:left;color:#F2E8D5;padding:10px 14px;border-radius:12px;background:#1B1520;border:1px solid #3A2E3A;transition:.15s}
+.liv button:hover:not(:disabled){border-color:var(--gold);box-shadow:0 0 14px #E9B94933}
+.liv .n{flex:0 0 42px;height:42px;display:grid;place-items:center;font:800 18px Cinzel;border-radius:50%;background:#2C2430;color:#9C8C70;border:2px solid #4A3C48}
+.liv button.aperto{border-color:#E9B949aa;background:linear-gradient(90deg,#3A1E12,#1B1520)}
+.liv button.aperto .n{background:radial-gradient(circle,#FFD36B,#C2551F);color:#2A1206;border-color:var(--gold2);box-shadow:0 0 14px #E0592A88}
+.liv button.fatto .n{background:#2A2418;color:var(--gold);border-color:var(--gold)}
+.liv button.chiuso{opacity:.5;cursor:not-allowed}
+.liv b{font-weight:600} .liv small{display:block;color:#B4A68C;font-size:14px}
+.nota{font-size:14px;color:#9E9282;margin:12px 0 0}
 /* finestra */
-.velo{position:fixed;inset:0;background:#000c;z-index:20;display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:20px 10px}
+.velo{position:fixed;inset:0;z-index:20;display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:24px 10px;background:radial-gradient(circle at 50% 40%,#2A0E0Acc,#000000ee)}
 .velo.on{display:flex}
-.fin{background:var(--paper);color:var(--ink);width:100%;max-width:900px;border-radius:18px;padding:20px 24px 26px;position:relative}
-.fin h2{margin:0 0 2px;font-size:27px;color:var(--fire)}
-.fin .sub{color:var(--mut);margin:0 0 14px;font-size:17px}
-.chiudi{position:absolute;top:12px;right:12px;background:#E9E4D8;color:var(--ink);font-weight:700;padding:8px 14px;font-size:17px}
+.fin{position:relative;width:100%;max-width:920px;color:var(--ink);border-radius:14px;padding:26px 30px 30px;
+ background:radial-gradient(circle at 20% 10%,#FFF8E6,transparent 60%),radial-gradient(circle at 90% 90%,#E9D3A6,transparent 55%),var(--parch);
+ box-shadow:0 0 0 2px #8C6E44,0 0 0 8px #2A1C12,0 0 0 10px #E9B949,0 30px 80px #000;animation:entra .25s ease-out}
+@keyframes entra{from{transform:translateY(14px) scale(.98);opacity:0}}
+.fin::before,.fin::after{content:"✦";position:absolute;top:8px;font-size:18px;color:#B9812A}
+.fin::before{left:12px}.fin::after{right:12px}
+.fin h2{margin:0;font:800 30px Cinzel,serif;color:var(--blood);letter-spacing:1px}
+.fin .sub{margin:2px 0 16px;color:var(--inkm);font-size:16px}
+.orn{height:12px;margin:0 0 16px;background:radial-gradient(circle,#B9812A 2px,transparent 3px) center/18px 12px repeat-x;opacity:.7}
+.chiudi{position:absolute;top:16px;right:18px;font:700 15px Cinzel;color:#F7EDD6;background:#2A1C12;padding:8px 14px;border-radius:8px}
 .passi{display:flex;gap:8px;margin:0 0 18px;flex-wrap:wrap}
-.passi button{flex:1;min-width:150px;padding:10px;background:#EFEBE2;color:var(--mut);font-weight:700;font-size:17px;border:3px solid transparent}
-.passi button.on{background:#fff;color:var(--ink);border-color:var(--fire)}
-.video{position:relative;padding-top:56.25%;background:#000;border-radius:12px;overflow:hidden}
+.passi button{flex:1;min-width:150px;padding:10px;border-radius:10px;font:700 16px Cinzel;letter-spacing:1px;color:var(--inkm);background:#EADBB9;border:2px solid #CDB68A}
+.passi button.on{color:#F7EDD6;background:linear-gradient(180deg,#9C2A18,#6E160C);border-color:#E9B949;box-shadow:0 0 12px #E0592A55}
+.video{position:relative;padding-top:56.25%;border-radius:10px;overflow:hidden;background:#000;box-shadow:0 0 0 3px #2A1C12,0 0 0 5px #B9812A}
 .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.riga{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-top:14px}
-.riga a{color:#1D4ED8;font-size:17px}
-.foto{display:grid;place-items:center;min-height:200px;border:3px dashed #C9C2B3;border-radius:14px;background:#F4F0E6;color:var(--mut);text-align:center;padding:16px;font-size:17px;margin-bottom:14px}
-.foto img{max-width:100%;max-height:420px;border-radius:10px;display:block}
-.ricorda{border:3px solid var(--fire);border-radius:14px;padding:6px 18px 10px;background:#fff}
-.ricorda h3{margin:8px 0;color:var(--fire);font-size:21px}
-.ricorda ol{margin:0;padding-left:26px} .ricorda li{margin:0 0 10px}
-.ricorda b{color:#7A2A0E}
-.dom{font-size:23px;font-weight:700;margin:8px 0 14px}
+.riga{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-top:18px}
+.riga a{color:#7A2A0E;font-size:16px}
+.foto{display:grid;place-items:center;min-height:200px;border-radius:12px;background:#E6D4AC;color:var(--inkm);text-align:center;padding:16px;font-size:16px;margin-bottom:16px;box-shadow:inset 0 0 0 2px #B9812A88,inset 0 0 30px #8C6E4455}
+.foto img{max-width:100%;max-height:440px;border-radius:8px;display:block;box-shadow:0 6px 20px #0005}
+.ricorda{border-radius:12px;padding:8px 20px 12px;background:#FFFBF0;box-shadow:0 0 0 2px #9C2A18,0 0 0 5px #F7EDD6,0 0 0 6px #B9812A}
+.ricorda h3{margin:8px 0 10px;font:800 20px Cinzel;color:var(--blood);letter-spacing:1px}
+.ricorda ol{margin:0;padding-left:28px} .ricorda li{margin:0 0 10px} .ricorda li::marker{font:800 18px Cinzel;color:#B9812A}
+.ricorda b{color:#7A1E10}
+.pips{display:flex;gap:6px;margin:0 0 12px;flex-wrap:wrap}
+.pip{width:22px;height:8px;border-radius:4px;background:#D9C59A}
+.pip.si{background:var(--ok)} .pip.no{background:var(--no)} .pip.ora{background:#B9812A}
+.etich{display:inline-block;font:700 14px Cinzel;letter-spacing:1px;color:#7A5418;background:#EADBB9;border-radius:6px;padding:3px 10px;margin-bottom:8px}
+.dom{font-size:23px;font-weight:600;margin:6px 0 16px}
 .opz{display:grid;gap:10px}
-.opz button{text-align:left;background:#fff;color:var(--ink);border:3px solid var(--line);padding:14px 16px;font-size:20px}
-.opz button:hover:not(:disabled){border-color:#9AA3AC}
-.opz button.si{border-color:var(--ok);background:var(--okbg)}
-.opz button.no{border-color:var(--no);background:var(--nobg)}
-.fb{margin-top:12px;padding:12px 16px;border-radius:12px;font-size:19px}
-.fb.si{background:var(--okbg);border-left:8px solid var(--ok)}
-.fb.no{background:var(--nobg);border-left:8px solid var(--no)}
-.cont{color:var(--mut);font-size:16px;margin:0}
-.etich{display:inline-block;background:#EFEBE2;border-radius:8px;padding:2px 10px;font-size:15px;color:var(--mut);margin-bottom:6px}
-.carta{max-width:380px;margin:10px auto;border-radius:18px;padding:16px 18px;background:linear-gradient(160deg,#2B1A14,#5A2412);color:#FBEFD9;border:4px solid var(--gold);box-shadow:0 8px 20px #0005}
-.carta h4{margin:0 0 8px;font-size:24px;color:var(--gold);text-align:center}
-.carta .fi{height:150px;border-radius:10px;background:#0004;display:grid;place-items:center;margin-bottom:10px;overflow:hidden;font-size:15px;color:#E7D6B8;text-align:center;padding:6px}
-.carta .fi img{width:100%;height:100%;object-fit:cover}
-.carta p{margin:0 0 6px;font-size:16px} .carta b{color:var(--gold)}
-.carta .fr{font-style:italic;margin-top:8px;border-top:1px solid #FBEFD955;padding-top:8px}
-.scala{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0}
-.scala button{width:56px;height:56px;font-size:22px;font-weight:700;background:#EFEBE2;color:var(--ink);border:3px solid transparent}
-.scala button.on{border-color:var(--fire);background:#fff}
-.carte{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
-.carte .carta{margin:0;max-width:none}
-.carte .vuota{border:3px dashed #C9C2B3;border-radius:18px;display:grid;place-items:center;min-height:200px;color:var(--mut);font-size:40px}
-.gl dt{font-weight:700;color:var(--fire);margin-top:10px} .gl dd{margin:2px 0 0 0}
+.opz button{display:flex;gap:14px;align-items:center;text-align:left;font-size:19px;color:var(--ink);padding:12px 16px;border-radius:12px;background:#FFFBF0;border:2px solid #CDB68A;transition:.12s}
+.opz button:hover:not(:disabled){border-color:#9C2A18;transform:translateX(3px)}
+.opz .l{flex:0 0 36px;height:36px;border-radius:50%;display:grid;place-items:center;font:800 16px Cinzel;color:#F7EDD6;background:#6E160C}
+.opz button.si{background:var(--okbg);border-color:var(--ok)} .opz button.si .l{background:var(--ok)}
+.opz button.no{background:var(--nobg);border-color:var(--no)}
+.fb{margin-top:14px;padding:12px 16px;border-radius:10px;font-size:18px}
+.fb.si{background:var(--okbg);border-left:8px solid var(--ok)} .fb.no{background:var(--nobg);border-left:8px solid var(--no)}
+.cont{color:var(--inkm);font-size:15px;margin:0}
 .centro{text-align:center}
+.esito{font:800 28px Cinzel;margin:2px 0 6px}
+/* carte */
+.carta{position:relative;max-width:340px;margin:12px auto;border-radius:16px;padding:14px;color:#FBEFD9;
+ background:radial-gradient(circle at 50% 0%,#7A2A12,#2A120C 70%);box-shadow:0 0 0 2px #2A1206,0 0 0 6px #E9B949,0 0 0 8px #6B4A12,0 14px 30px #000a}
+.carta.gira{animation:gira .7s ease-out}
+@keyframes gira{from{transform:perspective(800px) rotateY(90deg) scale(.9);opacity:.2}}
+@media(prefers-reduced-motion:reduce){.carta.gira,.fin{animation:none}}
+.carta .can{font:700 12px Cinzel;letter-spacing:2px;color:#E9C985;text-align:center}
+.carta h4{margin:2px 0 10px;font:800 23px Cinzel;color:var(--gold2);text-align:center;text-shadow:0 0 10px #E0592A}
+.carta .fi{height:170px;border-radius:10px;overflow:hidden;display:grid;place-items:center;background:#0006;box-shadow:inset 0 0 0 2px #E9B94988;font-size:14px;color:#E7D6B8;text-align:center;padding:6px;margin-bottom:10px}
+.carta .fi img{width:100%;height:100%;object-fit:cover}
+.carta p{margin:0 0 6px;font-size:15px} .carta b{color:var(--gold)}
+.carta .fr{font-style:italic;margin-top:8px;border-top:1px solid #E9B94966;padding-top:8px;font-size:15px}
+.scala{display:flex;gap:8px;justify-content:center;margin:8px 0}
+.scala button{width:54px;height:54px;border-radius:50%;font:800 20px Cinzel;color:var(--ink);background:#EADBB9;border:2px solid #CDB68A}
+.scala button.on{background:linear-gradient(180deg,#9C2A18,#6E160C);color:#F7EDD6;border-color:#E9B949}
+.carte{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px;padding:8px}
+.carte .carta{margin:0;max-width:none}
+.vuota{border-radius:16px;min-height:330px;display:grid;place-items:center;font:800 54px Cinzel;color:#B9812A;background:repeating-linear-gradient(45deg,#E6D4AC,#E6D4AC 10px,#DCC79C 10px,#DCC79C 20px);box-shadow:inset 0 0 0 3px #B9812A88}
+.gl dt{font:800 18px Cinzel;color:var(--blood);margin-top:12px;letter-spacing:.5px} .gl dd{margin:2px 0 0}
 </style></head><body>
+<canvas id="braci" aria-hidden="true"></canvas>
 <header>
- <h1>🔥 Missione Inferno</h1>
- <div class="bar">
-  <span class="pill" id="prog">Livello 1 di 7</span>
-  <button class="btn ghost" id="bCarte">🃏 Le mie carte</button>
-  <button class="btn ghost" id="bGlos">📖 Parole</button>
- </div>
+ <div class="logo"><b>Missione Inferno</b><small>IL VIAGGIO DI DANTE</small></div>
+ <div class="sigilli" id="sigilli" aria-label="Livelli superati"></div>
+ <div class="azioni"><button class="btn scuro" id="bCarte">🃏 Carte</button><button class="btn scuro" id="bGlos">📜 Parole</button></div>
 </header>
 <main>
- <div class="mappa" id="mappa">
-  <img src="img/inferno/mappa.jpg" alt="Mappa dell'Inferno di Dante: un grande imbuto con 9 cerchi, dalla selva oscura fino a Lucifero">
-  <svg viewBox="0 0 827 1248" preserveAspectRatio="none" id="svg" aria-label="Livelli sulla mappa"></svg>
+ <div class="cornice">
+  <div class="mappa">
+   <img src="img/inferno/mappa.jpg" alt="Mappa dell'Inferno di Dante: un grande imbuto con 9 cerchi, dalla selva oscura fino a Lucifero">
+   <svg viewBox="0 0 827 1248" preserveAspectRatio="none" id="svg" aria-label="Livelli sulla mappa"></svg>
+  </div>
+  <span class="angolo" style="top:0;left:0">✦</span><span class="angolo" style="top:0;right:0">✦</span><span class="angolo" style="bottom:0;left:0">✦</span><span class="angolo" style="bottom:0;right:0">✦</span>
  </div>
  <aside>
-  <h2>Il tuo viaggio</h2>
-  <p style="margin:0 0 12px;font-size:17px;color:#D9D2C3">Scendi nell'Inferno con Dante. Per ogni livello: <b>1</b> guarda il video, <b>2</b> leggi «Da ricordare», <b>3</b> supera la sfida. Così si apre il livello dopo.</p>
-  <div class="liv" id="lista"></div>
-  <p class="nota">I cerchi scuri non fanno parte della missione. I tuoi progressi restano solo su questo computer.</p>
+  <div class="codice">
+   <h2>Il tuo viaggio</h2>
+   <p>Scendi nell'Inferno con Dante. In ogni livello: <b>I</b> guarda il video, <b>II</b> leggi «Da ricordare», <b>III</b> supera la sfida: <b>8 risposte giuste su 10</b>. Così si apre il livello dopo.</p>
+   <div class="liv" id="lista"></div>
+   <p class="nota">I cerchi scuri non fanno parte della missione. I tuoi progressi restano solo su questo computer.</p>
+  </div>
  </aside>
 </main>
 <div class="velo" id="velo" role="dialog" aria-modal="true"><div class="fin" id="fin"></div></div>
-
 <script>
+// Formato: [difficoltà 1-3, domanda, giusta, spiegazione, sbagliata1, spiegazione1, sbagliata2, spiegazione2]
+const DOM1=[
+[1,"In che anno avviene il viaggio di Dante?","1300","Giusto: è il 1300, l'anno del primo Giubileo.","1265","No: nel 1265 Dante nasce.","1321","No: nel 1321 Dante muore."],
+[1,"Chi arriva ad aiutare Dante?","Virgilio","Giusto: Virgilio sarà la sua guida.","Beatrice","No: Beatrice lo guiderà più avanti, in Paradiso.","Ulisse","No: Ulisse è un'anima dell'Inferno."],
+[1,"Che cosa vede Dante sopra il colle?","La luce del sole","Giusto: il sole illumina il colle. È la speranza.","La luna piena","No: è l'alba, Dante vede il sole.","Un castello","No: sul colle c'è la luce del sole."],
+[1,"Quante belve chiudono la strada a Dante?","Tre","Giusto: lonza, leone e lupa.","Due","No: sono tre, come il numero della Trinità.","Nove","No: nove sono i cerchi dell'Inferno, le belve sono tre."],
+[1,"Dove si perde Dante all'inizio del poema?","In una selva oscura","Giusto: un bosco buio.","In mezzo al mare","No: in mare si perde Ulisse, non Dante.","In una grande città","No: Dante si perde in un bosco buio."],
+[1,"Quando Dante esce dalla selva e vede il colle, che ora è?","L'alba","Giusto: il sole sta sorgendo.","Mezzogiorno","No: il sole sta appena sorgendo.","Mezzanotte","No: la notte è finita, il sole sorge."],
+[2,"Che cosa rappresenta la selva oscura?","Il peccato, il male","Giusto: la selva è un simbolo del peccato.","Un bosco vicino a Firenze","No: la selva non è un bosco vero, è un simbolo.","Il Paradiso","No: la selva è buia e fa paura. È il contrario del Paradiso."],
+[2,"Quale belva spinge Dante di nuovo nel buio?","La lupa","Giusto: la lupa, magra e sempre affamata.","La lonza","No: la lonza ostacola Dante, ma è la lupa a respingerlo.","Il leone","No: il leone fa paura, ma è la lupa a respingerlo."],
+[2,"Che cos'è il veltro?","Un cane mandato da Dio che caccerà la lupa","Giusto: il veltro sconfiggerà la lupa.","Una delle tre belve","No: le belve sono lonza, leone e lupa.","Il nome del bosco","No: il bosco è la selva oscura."],
+[2,"Quanti anni ha Dante quando comincia il viaggio?","35","Giusto: è a metà della vita, «nel mezzo del cammin».","15","No: Dante ha 35 anni, metà della vita.","60","No: Dante ha 35 anni, metà della vita."],
+[2,"Di dove era Virgilio?","Di Mantova","Giusto: i suoi genitori erano mantovani.","Di Firenze","No: di Firenze è Dante.","Di Troia","No: da Troia viene Enea, l'eroe del poema di Virgilio."],
+[2,"Quale poema ha scritto Virgilio?","L'Eneide","Giusto: racconta il viaggio di Enea.","L'Odissea","No: l'Odissea è di Omero.","La Divina Commedia","No: la Commedia è di Dante."],
+[2,"Che cosa grida Dante quando vede Virgilio?","«Miserere di me», cioè «Abbi pietà di me»","Giusto: Dante chiede aiuto.","«Lasciate ogne speranza»","No: questa è la scritta sulla porta dell'Inferno.","«Amor mi mosse»","No: questa frase la dice Beatrice."],
+[3,"Che cosa simboleggia la lonza?","La lussuria","Giusto: la lonza ha la pelle a macchie, simbolo della lussuria.","La superbia","No: la superbia è il leone.","L'avidità","No: l'avidità è la lupa."],
+[3,"Che cosa simboleggia il leone?","La superbia","Giusto: avanza a testa alta, senza curarsi degli altri.","La lussuria","No: la lussuria è la lonza.","L'ignavia","No: il leone è la superbia."],
+[3,"Che cosa simboleggia la lupa?","L'avidità (cupidigia)","Giusto: è magra e dopo il pasto ha più fame di prima.","La superbia","No: la superbia è il leone.","La golosità","No: la lupa è la voglia di avere sempre di più: beni e potere."],
+[3,"Che cosa consiglia Virgilio a Dante?","Di fare un altro viaggio, attraverso l'aldilà","Giusto: «A te convien tenere altro viaggio».","Di salire subito sul colle","No: la lupa non lascia passare nessuno.","Di tornare a Firenze","No: Dante deve passare per l'aldilà per salvarsi."],
+[3,"Che cosa simboleggia Virgilio?","La ragione umana","Giusto: la ragione che sa vedere il bene.","La grazia di Dio","No: la grazia di Dio è Beatrice.","Il peccato","No: il peccato è la selva."],
+[3,"Perché Dante non sa dire come è entrato nella selva?","Era «pien di sonno»: l'anima era addormentata dal peccato","Giusto: il sonno è un simbolo del peccato.","Era buio pesto","No: Dante dice che era pieno di sonno.","Era ferito","No: Dante dice che era pieno di sonno."],
+[3,"Dopo l'Inferno, dove porterà Dante Virgilio?","Sulla montagna del Purgatorio","Giusto: poi in Paradiso lo guiderà Beatrice.","In Paradiso","No: in Paradiso lo guiderà Beatrice.","A Roma","No: il viaggio è nell'aldilà."]];
+const DOM2=[
+[1,"Perché Dante ha paura di partire?","Pensa di non essere degno del viaggio","Giusto: si chiede se è degno di un viaggio così grande.","Ha fame","No: Dante ha paura perché non si sente degno.","Non sa nuotare","No: Dante ha paura perché non si sente degno."],
+[1,"Come finisce il canto II?","Dante ritrova il coraggio e parte con Virgilio","Giusto: il viaggio comincia.","Dante torna a casa","No: Dante decide di partire.","Dante resta nel bosco da solo","No: Dante parte con la sua guida."],
+[1,"Da dove arriva Beatrice?","Dal Paradiso","Giusto: è scesa dal Paradiso fino al Limbo.","Da Firenze","No: Beatrice è morta e ora è in Paradiso.","Dall'Inferno","No: Beatrice è un'anima del Paradiso."],
+[1,"Chi ha chiesto a Virgilio di aiutare Dante?","Beatrice","Giusto: Beatrice è andata da Virgilio.","Lucifero","No: Lucifero è il demonio, in fondo all'Inferno.","Caronte","No: Caronte è il traghettatore delle anime."],
+[1,"In che momento del giorno siamo nel canto II?","Di sera","Giusto: scende il buio prima di entrare nell'Inferno.","A mezzogiorno","No: è sera, scende il buio.","All'alba","No: l'alba era nel canto I. Ora è sera."],
+[1,"Chi è la guida di Dante in questo canto?","Virgilio","Giusto: Virgilio lo accompagna.","Beatrice","No: Beatrice manda Virgilio, ma qui la guida è lui.","Caronte","No: Caronte porta le anime con la barca."],
+[2,"Chi ha visitato l'aldilà prima di Dante?","Enea e san Paolo","Giusto: Enea e san Paolo.","Ulisse e Diomede","No: Ulisse e Diomede sono anime dell'ottava bolgia.","Paolo e Francesca","No: Paolo e Francesca sono anime del secondo cerchio."],
+[2,"Quali donne del cielo aiutano Dante?","La Madonna, santa Lucia e Beatrice","Giusto: sono tre, il numero della Trinità.","Francesca e Didone","No: Francesca e Didone sono tra i lussuriosi.","Nessuna","No: tre donne del cielo lo aiutano."],
+[2,"Che cosa rimprovera Virgilio a Dante?","Di essere vile, cioè pauroso","Giusto: «l'anima tua è da viltade offesa».","Di essere goloso","No: Virgilio lo rimprovera per la paura.","Di dire bugie","No: Virgilio lo rimprovera per la paura."],
+[2,"Dove Beatrice ha incontrato Virgilio?","Nel Limbo","Giusto: il Limbo è il luogo di Virgilio.","A Firenze","No: Virgilio è morto da secoli, è nel Limbo.","Nel Purgatorio","No: Virgilio sta nel Limbo."],
+[2,"Chi dice «Amor mi mosse, che mi fa parlare»?","Beatrice","Giusto: l'amore la spinge ad aiutare Dante.","Francesca","No: Francesca dice «Amor condusse noi ad una morte».","Ulisse","No: Ulisse parla di virtù e conoscenza."],
+[2,"Che cosa è il canto II nel poema?","Una pausa prima di entrare nell'Inferno","Giusto: Dante riflette e prende coraggio.","La storia di Ulisse","No: Ulisse è nel canto XXVI.","La fine del viaggio","No: il viaggio sta per cominciare."],
+[2,"Chi era Beatrice nella vita di Dante?","La donna che Dante amava da giovane","Giusto: è morta nel 1290.","La madre di Dante","No: era la donna amata e lodata nelle sue poesie.","La moglie di Dante","No: la moglie di Dante era Gemma Donati."],
+[3,"Che cosa simboleggia Beatrice?","La grazia di Dio","Giusto: il dono con cui Dio salva l'anima.","La ragione umana","No: la ragione umana è Virgilio.","Il peccato","No: il peccato è la selva."],
+[3,"Perché Dante non può fare il viaggio da solo?","Serve l'aiuto della grazia di Dio","Giusto: le tre donne del cielo sono questo aiuto.","Non conosce la strada a piedi","No: il motivo è più profondo: serve l'aiuto di Dio.","È troppo vecchio","No: Dante ha 35 anni. Serve l'aiuto di Dio."],
+[3,"Chi è santa Lucia nel canto II?","Una delle tre donne del cielo che aiutano Dante","Giusto: con la Madonna e Beatrice.","La moglie di Dante","No: santa Lucia è una donna del cielo.","Un'anima dell'Inferno","No: santa Lucia è in Paradiso."],
+[3,"In quale opera giovanile Dante aveva lodato Beatrice?","Nella Vita Nuova","Giusto: un racconto in versi e in prosa dedicato a lei.","Nel Convivio","No: il Convivio parla di filosofia e sapere.","Nella Monarchia","No: la Monarchia parla di politica."],
+[3,"In che anno muore Beatrice?","1290","Giusto: dieci anni prima del viaggio.","1300","No: nel 1300 avviene il viaggio.","1265","No: nel 1265 nasce Dante."],
+[3,"A chi serve il viaggio di Dante?","A lui e a tutta l'umanità, per riportarla sulla retta via","Giusto: Dante porta un messaggio a tutti.","Solo a Virgilio","No: il viaggio salva Dante e porta un messaggio agli uomini.","Ai demoni","No: il viaggio serve agli uomini."],
+[3,"Chi è Enea?","L'eroe dell'Eneide di Virgilio","Giusto: anche lui visitò il mondo dei morti.","Un amico fiorentino di Dante","No: Enea è l'eroe troiano dell'Eneide.","Un diavolo","No: Enea è l'eroe troiano dell'Eneide."]];
+const DOM3=[
+[1,"Che cosa c'è scritto sulla porta dell'Inferno?","Lasciate ogne speranza, voi ch'intrate","Giusto: chi entra perde ogni speranza.","Benvenuti, entrate pure","No: la scritta toglie ogni speranza.","Nel mezzo del cammin di nostra vita","No: questo è il primo verso del canto I."],
+[1,"Chi porta le anime con la barca?","Caronte","Giusto: Caronte attraversa il fiume.","Minosse","No: Minosse è il giudice del secondo cerchio.","Cerbero","No: Cerbero è il cane a tre teste dei golosi."],
+[1,"Chi sono gli ignavi?","Chi in vita non ha mai scelto né il bene né il male","Giusto: non hanno mai preso una decisione.","I golosi","No: i golosi sono nel terzo cerchio.","I traditori","No: i traditori sono nel ghiaccio, in fondo."],
+[1,"Dove sono gli ignavi?","Nell'Antinferno","Giusto: subito dopo la porta, prima del fiume.","Nel Limbo","No: nel Limbo ci sono i non battezzati.","Nel IX cerchio","No: nel IX cerchio ci sono i traditori."],
+[1,"Che cosa inseguono gli ignavi?","Una bandiera","Giusto: una bandiera che non si ferma mai.","Un cane","No: corrono dietro una bandiera.","Una barca","No: corrono dietro una bandiera."],
+[1,"Quali insetti pungono gli ignavi?","Mosconi e vespe","Giusto: il sangue e le lacrime finiscono ai vermi.","Farfalle","No: sono mosconi e vespe.","Formiche","No: sono mosconi e vespe."],
+[2,"Qual è la pena degli ignavi?","Corrono dietro una bandiera, punti da insetti","Giusto: mosconi e vespe li pungono.","Sono chiusi nel ghiaccio","No: il ghiaccio è per i traditori.","Sono sbattuti da una bufera","No: la bufera è per i lussuriosi."],
+[2,"Che cos'è il contrappasso?","La pena somiglia al peccato","Giusto: ogni pena ricorda il peccato fatto in vita.","Il nome di un mostro","No: è la regola delle pene.","Un fiume dell'Inferno","No: il fiume è l'Acheronte."],
+[2,"Che cosa dice Virgilio degli ignavi?","Non ragioniam di lor, ma guarda e passa","Giusto: non meritano attenzione.","Parliamo con tutti loro","No: Virgilio non vuole perdere tempo con loro.","Aiutiamoli a uscire","No: nessuno può uscire dall'Inferno."],
+[2,"Come si chiama il fiume dove c'è Caronte?","Acheronte","Giusto: il primo fiume dell'Inferno.","Cocito","No: il Cocito è il lago ghiacciato del IX cerchio.","Po","No: il Po è un fiume d'Italia."],
+[2,"Perché Caronte non vuole Dante sulla barca?","Perché Dante è vivo","Giusto: la barca è solo per le anime dei morti.","Perché non ha pagato","No: il motivo è che Dante è vivo.","Perché è troppo pesante","No: il motivo è che Dante è vivo."],
+[2,"Che cosa sentono Dante e Virgilio appena entrati?","Sospiri, pianti e grida","Giusto: Dante si mette a piangere.","Una musica dolce","No: si sentono grida e pianti.","Silenzio","No: si sentono grida e pianti."],
+[2,"Dante dice il nome degli ignavi?","No: nessuno merita di essere ricordato","Giusto: sono una folla senza volto.","Sì, di tutti","No: Dante non nomina nessuno.","Solo dei re","No: Dante non nomina nessuno."],
+[3,"Chi è forse «colui che fece per viltade il gran rifiuto»?","Papa Celestino V","Giusto: rinunciò a essere papa.","Ulisse","No: Ulisse è nell'ottava bolgia.","Bonifacio VIII","No: Bonifacio VIII fu il papa dopo Celestino V."],
+[3,"Che cosa risponde Virgilio a Caronte?","Che il viaggio è voluto da Dio: «Vuolsi così colà dove si puote»","Giusto: Caronte deve obbedire.","Che pagherà il viaggio","No: Virgilio dice che lo vuole Dio.","Che Dante è suo amico","No: Virgilio dice che lo vuole Dio."],
+[3,"Come finisce il canto III?","Un terremoto, un vento, una luce rossa: Dante sviene","Giusto: «caddi come l'uom cui sonno piglia».","Dante torna indietro","No: Dante sviene per la paura.","Caronte affonda","No: Dante sviene per la paura."],
+[3,"Perché il rifiuto di Caronte è un buon segno?","Dante non è destinato all'Inferno ma alla salvezza","Giusto: un giorno salirà su un'altra barca, verso il Purgatorio.","Vuol dire che Dante è cattivo","No: vuol dire il contrario.","Vuol dire che la barca è rotta","No: vuol dire che Dante si salverà."],
+[3,"Perché gli ignavi sono disprezzati anche dall'Inferno?","Non hanno mai fatto né il bene né il male","Giusto: non hanno mai avuto il coraggio di scegliere.","Sono troppo rumorosi","No: non hanno mai scelto.","Sono stranieri","No: non hanno mai scelto."],
+[3,"Chi parla nei versi «Per me si va ne la città dolente»?","La porta dell'Inferno","Giusto: è la scritta sulla porta.","Virgilio","No: parla la porta stessa.","Caronte","No: parla la porta stessa."],
+[3,"Chi ha voluto la porta dell'Inferno?","Dio, per giustizia","Giusto: «Giustizia mosse il mio alto fattore».","Lucifero","No: l'Inferno è opera della giustizia di Dio.","Virgilio","No: l'Inferno è opera della giustizia di Dio."]];
+const DOM4=[
+[1,"Chi sono Paolo e Francesca?","Due innamorati","Giusto: erano cognati e si amavano.","Due fratelli soldati","No: sono due innamorati.","Due poeti","No: sono due innamorati."],
+[1,"Qual è la pena dei lussuriosi?","Una bufera di vento che non si ferma mai","Giusto: il vento li sbatte sempre.","Una pioggia sporca","No: la pioggia è per i golosi.","Il fuoco","No: il vento è la loro pena."],
+[1,"Che cosa succede a Dante alla fine del canto?","Sviene per la pietà","Giusto: «e caddi come corpo morto cade».","Ride","No: Dante è molto triste.","Scappa via","No: Dante cade a terra svenuto."],
+[1,"Che libro leggevano Paolo e Francesca?","La storia di Lancillotto e Ginevra","Giusto: un romanzo d'amore cavalleresco.","La Divina Commedia","No: la Commedia è il poema di Dante.","L'Eneide","No: l'Eneide è il poema di Virgilio."],
+[1,"In quale cerchio sono Paolo e Francesca?","Nel II cerchio","Giusto: il cerchio dei lussuriosi.","Nel IX cerchio","No: il IX è dei traditori.","Nell'VIII cerchio","No: l'VIII è dei fraudolenti."],
+[1,"Come volano Paolo e Francesca?","Insieme, uniti","Giusto: non si separano mai.","Separati","No: volano sempre insieme.","Non volano: stanno fermi","No: il vento li trascina, ma sempre insieme."],
+[2,"Chi giudica le anime all'ingresso del II cerchio?","Minosse, con la coda","Giusto: con la coda indica il cerchio di ogni anima.","Caronte, con il remo","No: Caronte è sul fiume Acheronte.","Virgilio","No: Virgilio è la guida di Dante."],
+[2,"Perché i lussuriosi sono puniti dal vento?","In vita la passione li ha travolti, ora li travolge il vento","Giusto: è il contrappasso.","Perché fa freddo","No: il vento è scelto per il loro peccato.","Per caso","No: all'Inferno ogni pena ha un motivo."],
+[2,"Chi ha ucciso Paolo e Francesca?","Gianciotto, il marito di Francesca","Giusto: Gianciotto era anche il fratello di Paolo.","Minosse","No: Minosse è il giudice dell'Inferno.","Un brigante","No: li ha uccisi Gianciotto, il marito."],
+[2,"Come si chiamano i peccatori del II cerchio?","Lussuriosi","Giusto: hanno seguito la passione senza controllo.","Golosi","No: i golosi sono nel III cerchio.","Ignavi","No: gli ignavi sono nell'Antinferno."],
+[2,"Di quale città era Francesca?","Ravenna","Giusto: «la terra dove nata fui» è sul mare dove scende il Po.","Pisa","No: di Pisa era Ugolino.","Firenze","No: di Firenze era Dante."],
+[2,"A che cosa Dante paragona Paolo e Francesca che arrivano?","A due colombe","Giusto: volano verso il nido.","A due corvi","No: sono come colombe.","A due aquile","No: sono come colombe."],
+[2,"Chi parla e chi piange?","Francesca parla, Paolo piange","Giusto: Paolo non dice una parola.","Paolo parla, Francesca piange","No: è il contrario.","Parlano tutti e due","No: parla solo Francesca."],
+[3,"Quale famosa regina vede Dante tra i lussuriosi?","Cleopatra","Giusto: insieme a Didone e Semiramide.","Beatrice","No: Beatrice è in Paradiso.","Santa Lucia","No: santa Lucia è in Paradiso."],
+[3,"Che cosa vuol dire «Amor condusse noi ad una morte»?","L'amore li ha portati a morire insieme","Giusto: sono stati uccisi insieme.","Che l'amore è finito","No: il loro amore dura anche all'Inferno.","Che sono morti vecchi","No: sono stati uccisi."],
+[3,"Che parentela c'è tra Paolo e Gianciotto?","Sono fratelli","Giusto: per questo Paolo e Francesca erano cognati.","Padre e figlio","No: sono fratelli.","Nessuna","No: sono fratelli."],
+[3,"Che cosa vuol dire «Galeotto fu 'l libro»?","Il libro li ha fatti innamorare, come un intermediario","Giusto: Galeotto aveva aiutato l'amore di Lancillotto e Ginevra.","Il libro era scritto in prigione","No: Galeotto è il personaggio che fa da intermediario.","Il libro era rubato","No: Galeotto è il personaggio che fa da intermediario."],
+[3,"Dove finirà Gianciotto, secondo Francesca?","Nella Caina, tra i traditori dei parenti","Giusto: ha ucciso il fratello e la moglie.","In Paradiso","No: ha ucciso il fratello e la moglie.","Tra i lussuriosi","No: andrà tra i traditori dei parenti."],
+[3,"Perché Dante prova tanta pietà?","Anche lui da giovane aveva scritto poesie sull'amor cortese","Giusto: si sente un po' responsabile.","Francesca era sua sorella","No: non erano parenti.","Aveva paura di Minosse","No: è pietà per la loro storia."],
+[3,"Qual è il vero errore di Francesca?","Dà la colpa agli altri: all'Amore, al libro","Giusto: avrebbe potuto resistere, ma non l'ha fatto.","Leggere un libro","No: leggere non è peccato.","Essere troppo bella","No: il problema è che non si prende la responsabilità."]];
+const DOM5=[
+[1,"Chi è punito nel III cerchio?","I golosi","Giusto: chi in vita ha pensato solo al cibo.","I lussuriosi","No: i lussuriosi sono nel II cerchio.","Gli ignavi","No: gli ignavi sono nell'Antinferno."],
+[1,"Qual è la pena dei golosi?","Stanno nel fango sotto una pioggia fredda e sporca","Giusto: pioggia, grandine e neve.","Una bufera di vento","No: il vento è per i lussuriosi.","Sono nel ghiaccio","No: il ghiaccio è per i traditori."],
+[1,"Chi è Cerbero?","Un cane mostruoso","Giusto: graffia le anime dei golosi.","Un poeta fiorentino","No: il fiorentino è Ciacco.","Il traghettatore","No: il traghettatore è Caronte."],
+[1,"Di quale città parla Ciacco?","Firenze","Giusto: la città di Dante e di Ciacco.","Roma","No: Ciacco parla di Firenze.","Pisa","No: di Pisa parla Ugolino."],
+[1,"In quale cerchio sono i golosi?","Nel III cerchio","Giusto: dopo i lussuriosi.","Nel II cerchio","No: nel II ci sono i lussuriosi.","Nel IX cerchio","No: nel IX ci sono i traditori."],
+[1,"Quante teste ha Cerbero?","Tre","Giusto: è un cane a tre teste.","Una","No: ne ha tre.","Sette","No: ne ha tre."],
+[2,"Quali parti politiche combattono a Firenze?","Guelfi bianchi e guelfi neri","Giusto: Dante era con i Bianchi.","Romani e Greci","No: Ciacco parla dei guelfi di Firenze.","Pisani e Genovesi","No: Ciacco parla dei guelfi di Firenze."],
+[2,"Che cosa rovina Firenze, secondo Ciacco?","Superbia, invidia e avarizia","Giusto: sono le tre «faville», le scintille.","La pioggia","No: la pioggia è la pena dei golosi.","I mostri dell'Inferno","No: sono tre peccati degli uomini."],
+[2,"Come Virgilio calma Cerbero?","Gli getta della terra in bocca","Giusto: Cerbero è goloso e la ingoia.","Gli dà della carne","No: gli getta della terra.","Lo colpisce con un bastone","No: gli getta della terra."],
+[2,"Chi era Ciacco?","Un fiorentino goloso","Giusto: Dante lo conosceva.","Un re di Francia","No: era un fiorentino.","Un demonio","No: era un'anima, un fiorentino."],
+[2,"Chi vincerà a Firenze, secondo Ciacco?","I guelfi neri","Giusto: e i Bianchi, con Dante, perderanno.","I guelfi bianchi","No: i Bianchi vinceranno solo per poco.","Nessuno","No: vinceranno i Neri."],
+[2,"Il canto VI è il canto…","politico","Giusto: parla delle lotte di Firenze.","d'amore","No: il canto d'amore è il V.","del viaggio per mare","No: il viaggio per mare è di Ulisse."],
+[2,"Che cosa fa Ciacco alla fine del discorso?","Ricade nel fango","Giusto: torna con gli altri golosi.","Vola via","No: ricade nel fango.","Sale in Paradiso","No: dall'Inferno non si esce."],
+[3,"Che cosa annuncia a Dante la profezia di Ciacco?","Il suo esilio da Firenze","Giusto: Dante sarà cacciato dalla città.","La sua elezione a papa","No: annuncia l'esilio.","Il suo matrimonio","No: annuncia l'esilio."],
+[3,"Che cos'è una profezia post eventum?","Dante fa «predire» cose già successe quando scrive","Giusto: il viaggio è nel 1300, ma Dante scrive dopo.","Una profezia sbagliata","No: le cose sono successe davvero.","Una profezia fatta dopo la morte","No: è una profezia su fatti già avvenuti quando Dante scrive."],
+[3,"Quanti giusti ci sono a Firenze, secondo Ciacco?","Due, e nessuno li ascolta","Giusto: «Giusti son due, e non vi sono intesi».","Cento","No: sono due.","Tutti","No: sono solo due."],
+[3,"Chi aiuterà i Neri, secondo Ciacco?","Un potente che ora finge di essere neutrale: il papa Bonifacio VIII","Giusto: «tal che testé piaggia».","L'imperatore","No: è il papa Bonifacio VIII.","Virgilio","No: è il papa Bonifacio VIII."],
+[3,"Che cosa volevano i guelfi bianchi?","Che il Comune di Firenze fosse autonomo","Giusto: i Neri invece volevano l'alleanza con il papa.","L'alleanza stretta con il papa","No: questo lo volevano i Neri.","Un re straniero","No: volevano l'autonomia del Comune."],
+[3,"Che cosa succederà ai dannati alla fine del mondo?","Ritroveranno il corpo e soffriranno di più","Giusto: Dante e Virgilio ne parlano alla fine del canto.","Saranno liberati","No: la pena è eterna.","Diventeranno angeli","No: la pena è eterna e sarà più forte."],
+[3,"Quale demonio aspetta i poeti nel IV cerchio?","Pluto","Giusto: il «gran nemico» del IV cerchio.","Minosse","No: Minosse è all'ingresso del II cerchio.","Caronte","No: Caronte è sull'Acheronte."]];
+const DOM6=[
+[1,"Come sono punite le anime dell'ottava bolgia?","Ognuna è chiusa in una fiamma","Giusto: tante fiammelle, come lucciole.","Sono nel ghiaccio","No: il ghiaccio è nel IX cerchio.","Sono nel fango","No: il fango è dei golosi."],
+[1,"Chi c'è nella fiamma a due punte?","Ulisse e Diomede","Giusto: hanno peccato insieme e sono puniti insieme.","Paolo e Francesca","No: Paolo e Francesca sono nel II cerchio.","Dante e Virgilio","No: Dante e Virgilio sono i viaggiatori."],
+[1,"Quale inganno hanno inventato Ulisse e Diomede?","Il cavallo di Troia","Giusto: così i Greci entrarono a Troia.","La porta dell'Inferno","No: la porta l'ha voluta Dio.","La bandiera degli ignavi","No: la bandiera è la pena degli ignavi."],
+[1,"Come finisce il viaggio di Ulisse?","Una tempesta affonda la nave","Giusto: «infin che 'l mar fu sovra noi richiuso».","Torna a casa a Itaca","No: Ulisse non torna più a Itaca.","Arriva in Paradiso","No: Ulisse muore in mare ed è all'Inferno."],
+[1,"In quale cerchio è Ulisse?","Nell'VIII cerchio","Giusto: nell'ottava bolgia.","Nel II cerchio","No: nel II ci sono i lussuriosi.","Nel III cerchio","No: nel III ci sono i golosi."],
+[1,"Chi era Ulisse?","Un eroe greco, re di Itaca","Giusto: famoso per la sua astuzia.","Un poeta latino","No: il poeta latino è Virgilio.","Un papa","No: era un eroe greco."],
+[2,"Perché la fiamma si muove come una lingua?","Perché hanno ingannato con le parole","Giusto: la lingua è lo strumento dell'inganno.","Perché avevano freddo","No: è il contrappasso per i loro inganni.","Perché erano cuochi","No: è il contrappasso per i loro inganni."],
+[2,"Che cosa sono le Colonne d'Ercole?","Lo stretto di Gibilterra, il limite del mondo conosciuto","Giusto: oltre c'era l'oceano sconosciuto.","Le colonne di una chiesa","No: sono uno stretto di mare.","Due mostri dell'Inferno","No: sono uno stretto di mare."],
+[2,"Che cosa vuole Ulisse?","Conoscere il mondo","Giusto: vuole diventare «del mondo esperto».","Tornare a casa","No: rinuncia a tornare a casa per conoscere.","Diventare re","No: era già re. Vuole conoscere."],
+[2,"Chi lascia Ulisse per partire?","Il figlio, il vecchio padre e la moglie Penelope","Giusto: niente lo trattiene.","I soldati in battaglia","No: lascia la sua famiglia.","Dante","No: lascia la sua famiglia."],
+[2,"Quanto naviga prima di vedere la montagna?","5 mesi","Giusto: la luna si accende e si spegne cinque volte.","5 giorni","No: sono 5 mesi.","5 anni","No: sono 5 mesi."],
+[2,"Che cosa vede Ulisse alla fine del viaggio?","Una montagna altissima: il Purgatorio","Giusto: ma non ci arriverà mai.","Gerusalemme","No: vede una montagna altissima.","L'ingresso dell'Inferno","No: vede la montagna del Purgatorio."],
+[2,"A che cosa Dante paragona le fiamme della bolgia?","A lucciole","Giusto: piccole luci nel buio.","A stelle cadenti","No: sono come lucciole.","A candele","No: sono come lucciole."],
+[3,"Che cosa vuol dire «fatti non foste a viver come bruti»?","Non siete nati per vivere come animali, ma per cercare virtù e conoscenza","Giusto: è il discorso di Ulisse ai compagni.","Siete nati per combattere","No: parla di virtù e conoscenza.","Non siete fatti di carne","No: «bruti» vuol dire animali."],
+[3,"Chi chiama Ulisse e gli chiede di parlare?","Virgilio","Giusto: Virgilio aveva scritto di lui nell'Eneide.","Dante","No: Dante chiede a Virgilio, e Virgilio parla.","Diomede","No: Diomede resta in silenzio."],
+[3,"Perché Ulisse fallisce, secondo Dante?","Ha superato i limiti senza l'aiuto di Dio","Giusto: si è fidato solo della ragione umana.","Ha perso la mappa","No: ha sfidato i limiti senza l'aiuto di Dio.","Non sapeva nuotare","No: ha sfidato i limiti senza l'aiuto di Dio."],
+[3,"Come chiama Ulisse il suo viaggio?","«Folle volo»","Giusto: un'impresa troppo audace.","«Grande vittoria»","No: lo chiama folle volo.","«Viaggio di ritorno»","No: lo chiama folle volo."],
+[3,"Tra quali terre si trovano le Colonne d'Ercole?","Tra Spagna e Marocco","Giusto: Ulisse lascia Siviglia a destra e Ceuta a sinistra.","Tra Italia e Grecia","No: sono tra Spagna e Marocco.","In Egitto","No: sono tra Spagna e Marocco."],
+[3,"Da dove parte Ulisse per l'ultimo viaggio?","Dalla maga Circe, vicino a Gaeta","Giusto: era rimasto con lei più di un anno.","Da Itaca","No: non torna mai a Itaca.","Da Troia","No: parte da Circe, vicino a Gaeta."],
+[3,"Quale punta della fiamma parla?","La punta più grande","Giusto: contiene Ulisse, il più famoso.","La punta più piccola","No: è quella di Diomede, che tace.","Tutta la fiamma insieme","No: parla la punta più grande."]];
+const DOM7=[
+[1,"Com'è il IX cerchio?","Un lago ghiacciato","Giusto: si chiama Cocito.","Un fiume di sangue","No: il IX cerchio è tutto ghiaccio.","Un bosco","No: il bosco è la selva oscura, all'inizio."],
+[1,"Chi è punito nel IX cerchio?","I traditori","Giusto: è il peccato più grave.","I golosi","No: i golosi sono nel III cerchio.","Gli ignavi","No: gli ignavi sono nell'Antinferno."],
+[1,"Di quale città era Ugolino?","Pisa","Giusto: Ugolino era di Pisa.","Firenze","No: di Firenze era Ciacco.","Ravenna","No: di Ravenna era Francesca."],
+[1,"Chi morde Ugolino?","L'arcivescovo Ruggieri","Giusto: Ruggieri lo aveva tradito.","Virgilio","No: Virgilio è la guida di Dante.","Lucifero","No: Lucifero è più in basso, al centro."],
+[1,"Dove fu chiuso Ugolino con i figli?","In una torre","Giusto: la torre fu chiamata «della Fame».","In una nave","No: la nave è di Ulisse.","In un castello del Limbo","No: furono chiusi in una torre a Pisa."],
+[1,"Come morirono Ugolino e i figli?","Di fame","Giusto: la porta della torre fu inchiodata.","In una tempesta","No: la tempesta è nella storia di Ulisse.","Nel vento","No: il vento è la pena dei lussuriosi."],
+[2,"Come si chiama il lago ghiacciato?","Cocito","Giusto: il fondo dell'Inferno.","Acheronte","No: l'Acheronte è il fiume di Caronte.","Stige","No: lo Stige è nel V cerchio."],
+[2,"Chi era Ruggieri?","L'arcivescovo di Pisa","Giusto: prese il potere con l'inganno.","Un re di Francia","No: era l'arcivescovo di Pisa.","Un fiorentino","No: era l'arcivescovo di Pisa."],
+[2,"Con chi fu chiuso nella torre Ugolino?","Con i figli e i nipoti","Giusto: due figli e due nipoti.","Con la moglie","No: con i figli e i nipoti.","Con Dante","No: con i figli e i nipoti."],
+[2,"Che cosa sogna Ugolino nella torre?","Ruggieri che caccia un lupo e i suoi lupacchiotti","Giusto: il lupo è Ugolino, i lupacchiotti sono i figli.","Una nave nella tempesta","No: sogna una caccia al lupo.","Beatrice","No: sogna una caccia al lupo."],
+[2,"Che cosa sente Ugolino una mattina?","Inchiodare la porta della torre","Giusto: non arriverà più cibo.","Suonare le campane","No: sente inchiodare la porta.","Arrivare il pane","No: sente inchiodare la porta."],
+[2,"Perché i traditori sono nel ghiaccio?","Il loro cuore era freddo come il ghiaccio","Giusto: è il contrappasso.","Perché è inverno","No: è il contrappasso per il loro cuore freddo.","Perché Lucifero ama il freddo","No: è il contrappasso per il loro cuore freddo."],
+[2,"Chi c'è al centro del Cocito?","Lucifero","Giusto: al centro della Terra.","Minosse","No: Minosse è all'ingresso del II cerchio.","Cerbero","No: Cerbero è nel III cerchio."],
+[3,"Che nome ebbe la torre dopo la morte di Ugolino?","Torre della Fame","Giusto: prima si chiamava della Muda.","Torre di Pisa","No: fu chiamata Torre della Fame.","Torre di Babele","No: fu chiamata Torre della Fame."],
+[3,"Che cosa offrono i figli a Ugolino?","Le loro carni, da mangiare","Giusto: «tu ne vestisti queste misere carni, e tu le spoglia».","Un pezzo di pane","No: non avevano più cibo.","Una chiave per fuggire","No: offrono il loro corpo."],
+[3,"Che cosa può voler dire «Poscia, più che 'l dolor, poté 'l digiuno»?","Alla fine la fame fu più forte del dolore","Giusto: il verso è volutamente oscuro.","Ugolino smise di piangere","No: parla della fame più forte del dolore.","Ugolino riuscì a fuggire","No: Ugolino morì nella torre."],
+[3,"Come capisce Ugolino che Dante è fiorentino?","Da come parla","Giusto: riconosce l'accento.","Dai vestiti","No: lo capisce sentendolo parlare.","Dalla spada","No: lo capisce sentendolo parlare."],
+[3,"Come si chiama il nipote più giovane di Ugolino?","Anselmuccio","Giusto: chiede «Padre, che hai?».","Gaddo","No: Gaddo è un figlio, muore per primo.","Paolo","No: Paolo è l'amante di Francesca."],
+[3,"Che cosa augura Dante a Pisa?","Di essere sommersa dall'Arno","Giusto: per la morte ingiusta dei ragazzi innocenti.","La pace","No: Dante è pieno di rabbia contro Pisa.","Di vincere le guerre","No: Dante è pieno di rabbia contro Pisa."],
+[3,"Chi mastica Lucifero con le sue tre bocche?","Giuda, Bruto e Cassio","Giusto: i traditori di Cristo e di Cesare.","Paolo, Francesca e Gianciotto","No: sono Giuda, Bruto e Cassio.","Ulisse, Diomede e Ciacco","No: sono Giuda, Bruto e Cassio."]];
+
 const LIVELLI = [
 { id:1, canto:"Canto I", titolo:"La selva oscura", luogo:"Il bosco buio, fuori dall'Inferno",
   video:"B3-nCnubcTc", zona:[0,40,165,165], img:"Dante si perde nel bosco e incontra le tre belve e Virgilio",
@@ -120,14 +310,7 @@ const LIVELLI = [
    "Tre <b>belve</b> gli chiudono la strada: la <b>lonza</b>, il <b>leone</b> e la <b>lupa</b>. La lupa lo spinge di nuovo nel buio.",
    "Arriva <b>Virgilio</b>, il poeta latino che Dante ama di più. Sarà la sua <b>guida</b>. Virgilio annuncia il <b>veltro</b>: un cane mandato da Dio che caccerà la lupa."],
   carta:{nome:"Virgilio", chi:"Poeta latino, nato vicino a Mantova. Ha scritto l'Eneide.", ruolo:"Guida Dante nell'Inferno e nel Purgatorio.", simbolo:"La ragione umana.", frase:"«Non omo, omo già fui»"},
-  domande:[
-   {q:"In che anno avviene il viaggio di Dante?", a:["1300","1265","1321"], s:["Giusto: è il 1300, anno del primo Giubileo.","No: nel 1265 Dante nasce.","No: nel 1321 Dante muore."]},
-   {q:"Che cosa rappresenta la selva oscura?", a:["Il peccato, il male","Un bosco vicino a Firenze","Il Paradiso"], s:["Giusto: la selva è un simbolo del peccato.","No: la selva non è un bosco vero, è un simbolo.","No: la selva è buia e fa paura. È il contrario del Paradiso."]},
-   {q:"Che cosa vede Dante sopra il colle?", a:["La luce del sole","La luna piena","Un castello"], s:["Giusto: il sole illumina il colle. È la speranza.","No: è l'alba, Dante vede il sole.","No: sul colle c'è la luce del sole."]},
-   {q:"Quale belva spinge Dante di nuovo nel buio?", a:["La lupa","La lonza","Il leone"], s:["Giusto: la lupa, magra e sempre affamata.","No: la lonza ostacola Dante, ma è la lupa a respingerlo.","No: il leone fa paura, ma è la lupa a respingerlo."]},
-   {q:"Chi arriva ad aiutare Dante?", a:["Virgilio","Beatrice","Ulisse"], s:["Giusto: Virgilio sarà la sua guida.","No: Beatrice lo guiderà più avanti, in Paradiso.","No: Ulisse è un'anima dell'Inferno, nell'ottava bolgia."]},
-   {q:"Che cos'è il veltro?", a:["Un cane mandato da Dio che caccerà la lupa","Una delle tre belve","Il nome del bosco"], s:["Giusto: il veltro sconfiggerà la lupa.","No: le belve sono lonza, leone e lupa.","No: il bosco è la selva oscura."]}
-  ]},
+  domande:DOM1},
 { id:2, canto:"Canto II", titolo:"Perché proprio io?", luogo:"Davanti all'Inferno, di sera",
   video:"WCc8udvvbbQ", zona:[150,30,300,135], img:"Beatrice scende nel Limbo e parla con Virgilio",
   ricorda:[
@@ -137,14 +320,7 @@ const LIVELLI = [
    "Virgilio spiega che <b>tre donne del cielo</b> vogliono salvare Dante: la <b>Madonna</b>, <b>santa Lucia</b> e <b>Beatrice</b>.",
    "<b>Beatrice</b> è scesa dal Paradiso nel <b>Limbo</b> per chiedere aiuto a Virgilio. Dante ritrova il <b>coraggio</b> e parte."],
   carta:{nome:"Beatrice", chi:"La donna amata da Dante da giovane. Muore nel 1290.", ruolo:"Manda Virgilio a salvare Dante. Poi lo guiderà in Paradiso.", simbolo:"La grazia di Dio.", frase:"«Amor mi mosse, che mi fa parlare»"},
-  domande:[
-   {q:"Perché Dante ha paura di partire?", a:["Pensa di non essere degno del viaggio","Ha fame","Non sa nuotare"], s:["Giusto: si chiede se è degno di un viaggio così grande.","No: Dante ha paura perché non si sente degno.","No: Dante ha paura perché non si sente degno."]},
-   {q:"Chi ha visitato l'aldilà prima di Dante?", a:["Enea e san Paolo","Ulisse e Diomede","Paolo e Francesca"], s:["Giusto: Enea e san Paolo.","No: Ulisse e Diomede sono anime dell'ottava bolgia.","No: Paolo e Francesca sono anime del secondo cerchio."]},
-   {q:"Chi ha chiesto a Virgilio di aiutare Dante?", a:["Beatrice","Lucifero","Caronte"], s:["Giusto: Beatrice è andata da Virgilio.","No: Lucifero è il demonio, in fondo all'Inferno.","No: Caronte è il traghettatore delle anime."]},
-   {q:"Da dove arriva Beatrice?", a:["Dal Paradiso","Da Firenze","Dall'Inferno"], s:["Giusto: è scesa dal Paradiso fino al Limbo.","No: Beatrice è morta e ora è in Paradiso.","No: Beatrice è un'anima del Paradiso."]},
-   {q:"Quali donne del cielo aiutano Dante?", a:["La Madonna, santa Lucia e Beatrice","Francesca e Didone","Nessuna"], s:["Giusto: sono tre, il numero della Trinità.","No: Francesca e Didone sono tra i lussuriosi.","No: tre donne del cielo lo aiutano."]},
-   {q:"Come finisce il canto II?", a:["Dante ritrova il coraggio e parte con Virgilio","Dante torna a casa","Dante resta nel bosco da solo"], s:["Giusto: il viaggio comincia.","No: Dante decide di partire.","No: Dante parte con la sua guida."]}
-  ]},
+  domande:DOM2},
 { id:3, canto:"Canto III", titolo:"La porta e gli ignavi", luogo:"Porta dell'Inferno e Antinferno",
   video:"-asU0JI0cxg", zona:[0,140,827,215], img:"La porta dell'Inferno, gli ignavi che corrono, Caronte sulla barca",
   ricorda:[
@@ -154,14 +330,7 @@ const LIVELLI = [
    "È la legge del <b>contrappasso</b>: la pena somiglia al peccato. Non hanno mai scelto, ora seguono una bandiera inutile.",
    "Virgilio dice: «<b>Non ragioniam di lor, ma guarda e passa</b>». Poi arrivano al fiume <b>Acheronte</b>, dove c'è <b>Caronte</b>."],
   carta:{nome:"Caronte", chi:"Demonio con gli occhi di fuoco. È il primo mostro dell'Inferno.", ruolo:"Porta le anime con la barca oltre il fiume Acheronte. Non vuole Dante, perché è vivo.", simbolo:"Il passaggio verso la pena.", frase:"«Vuolsi così colà dove si puote ciò che si vuole, e più non dimandare» (Virgilio)"},
-  domande:[
-   {q:"Che cosa c'è scritto sulla porta dell'Inferno?", a:["Lasciate ogne speranza, voi ch'intrate","Benvenuti, entrate pure","Nel mezzo del cammin di nostra vita"], s:["Giusto: chi entra perde ogni speranza.","No: la scritta toglie ogni speranza.","No: questo è il primo verso del canto I."]},
-   {q:"Chi sono gli ignavi?", a:["Chi in vita non ha mai scelto né il bene né il male","I golosi","I traditori"], s:["Giusto: non hanno mai preso una decisione.","No: i golosi sono nel terzo cerchio.","No: i traditori sono nel ghiaccio, in fondo."]},
-   {q:"Qual è la pena degli ignavi?", a:["Corrono dietro una bandiera, punti da insetti","Sono chiusi nel ghiaccio","Sono sbattuti da una bufera"], s:["Giusto: mosconi e vespe li pungono.","No: il ghiaccio è per i traditori.","No: la bufera è per i lussuriosi."]},
-   {q:"Che cos'è il contrappasso?", a:["La pena somiglia al peccato","Il nome di un mostro","Un fiume dell'Inferno"], s:["Giusto: ogni pena ricorda il peccato fatto in vita.","No: è la regola delle pene.","No: il fiume è l'Acheronte."]},
-   {q:"Che cosa dice Virgilio degli ignavi?", a:["Non ragioniam di lor, ma guarda e passa","Parliamo con tutti loro","Aiutiamoli a uscire"], s:["Giusto: non meritano attenzione.","No: Virgilio non vuole perdere tempo con loro.","No: nessuno può uscire dall'Inferno."]},
-   {q:"Chi porta le anime con la barca?", a:["Caronte","Minosse","Cerbero"], s:["Giusto: Caronte attraversa l'Acheronte.","No: Minosse è il giudice del secondo cerchio.","No: Cerbero è il cane a tre teste dei golosi."]}
-  ]},
+  domande:DOM3},
 { id:4, canto:"Canto V", titolo:"Paolo e Francesca", luogo:"II cerchio: i lussuriosi",
   video:"XL1KFCCevzM", zona:[40,290,790,370], img:"Paolo e Francesca nella bufera di vento",
   ricorda:[
@@ -171,14 +340,7 @@ const LIVELLI = [
    "<b>Francesca</b> e <b>Paolo</b> erano cognati. Leggevano la storia di <b>Lancillotto e Ginevra</b> e si sono baciati. Il marito di Francesca, <b>Gianciotto</b>, li ha uccisi.",
    "«<b>Amor condusse noi ad una morte</b>». Dante prova tanta <b>pietà</b> che <b>sviene</b>."],
   carta:{nome:"Francesca da Polenta", chi:"Donna di Ravenna. Amava Paolo, il fratello del marito.", ruolo:"Racconta a Dante come è nato il loro amore. Paolo, accanto a lei, piange.", simbolo:"L'amore che diventa peccato.", frase:"«Amor condusse noi ad una morte»"},
-  domande:[
-   {q:"Chi giudica le anime all'ingresso del II cerchio?", a:["Minosse, con la coda","Caronte, con il remo","Virgilio"], s:["Giusto: Minosse avvolge la coda tante volte quanti sono i cerchi da scendere.","No: Caronte è sul fiume Acheronte.","No: Virgilio è la guida di Dante."]},
-   {q:"Qual è la pena dei lussuriosi?", a:["Una bufera di vento che non si ferma mai","Una pioggia sporca","Il fuoco"], s:["Giusto: il vento li sbatte sempre.","No: la pioggia è per i golosi.","No: il fuoco è per altre anime."]},
-   {q:"Perché proprio il vento?", a:["In vita la passione li ha travolti, ora li travolge il vento","Perché fa freddo","Per caso"], s:["Giusto: è il contrappasso.","No: il vento è una pena scelta per il loro peccato.","No: all'Inferno ogni pena ha un motivo."]},
-   {q:"Che libro leggevano Paolo e Francesca?", a:["La storia di Lancillotto e Ginevra","La Divina Commedia","L'Eneide"], s:["Giusto: un romanzo d'amore cavalleresco.","No: la Commedia è il poema di Dante.","No: l'Eneide è il poema di Virgilio."]},
-   {q:"Chi ha ucciso Paolo e Francesca?", a:["Gianciotto, il marito di Francesca","Minosse","Un brigante"], s:["Giusto: Gianciotto era anche il fratello di Paolo.","No: Minosse è il giudice dell'Inferno.","No: li ha uccisi Gianciotto, il marito."]},
-   {q:"Che cosa succede a Dante alla fine del canto?", a:["Sviene per la pietà","Ride","Scappa via"], s:["Giusto: «e caddi come corpo morto cade».","No: Dante è molto triste.","No: Dante cade a terra svenuto."]}
-  ]},
+  domande:DOM4},
 { id:5, canto:"Canto VI", titolo:"Ciacco e Firenze", luogo:"III cerchio: i golosi",
   video:"mgsxN-rqWMU", zona:[50,370,780,445], img:"Cerbero e i golosi nel fango sotto la pioggia",
   ricorda:[
@@ -188,14 +350,7 @@ const LIVELLI = [
    "<b>Ciacco</b>, un goloso di <b>Firenze</b>, parla del futuro della città: i <b>guelfi bianchi</b> e i <b>guelfi neri</b> combatteranno e vinceranno i <b>Neri</b>. È l'annuncio dell'<b>esilio</b> di Dante.",
    "Per Ciacco, Firenze è rovinata da <b>superbia, invidia e avarizia</b>. Il canto VI è il canto <b>politico</b>."],
   carta:{nome:"Ciacco", chi:"Un fiorentino goloso. Di lui sappiamo pochissimo.", ruolo:"Predice a Dante le lotte di Firenze tra Bianchi e Neri.", simbolo:"Firenze divisa.", frase:"«superbia, invidia e avarizia sono le tre faville c'hanno i cuori accesi»"},
-  domande:[
-   {q:"Chi è punito nel III cerchio?", a:["I golosi","I lussuriosi","Gli ignavi"], s:["Giusto: chi in vita ha pensato solo al cibo.","No: i lussuriosi sono nel II cerchio.","No: gli ignavi sono nell'Antinferno."]},
-   {q:"Qual è la pena dei golosi?", a:["Stanno nel fango sotto una pioggia fredda e sporca","Una bufera di vento","Sono nel ghiaccio"], s:["Giusto: pioggia, grandine e neve.","No: il vento è per i lussuriosi.","No: il ghiaccio è per i traditori."]},
-   {q:"Chi è Cerbero?", a:["Un cane mostruoso con tre teste","Un poeta fiorentino","Il traghettatore"], s:["Giusto: graffia le anime dei golosi.","No: il fiorentino è Ciacco.","No: il traghettatore è Caronte."]},
-   {q:"Di quale città parla Ciacco?", a:["Firenze","Roma","Pisa"], s:["Giusto: la città di Dante e di Ciacco.","No: Ciacco parla di Firenze.","No: di Pisa parla Ugolino."]},
-   {q:"Quali parti politiche combattono a Firenze?", a:["Guelfi bianchi e guelfi neri","Romani e Greci","Pisani e Genovesi"], s:["Giusto: Dante era con i Bianchi.","No: Ciacco parla dei guelfi di Firenze.","No: Ciacco parla dei guelfi di Firenze."]},
-   {q:"Che cosa rovina Firenze, secondo Ciacco?", a:["Superbia, invidia e avarizia","La pioggia","I mostri dell'Inferno"], s:["Giusto: sono le tre «faville», le scintille.","No: la pioggia è la pena dei golosi.","No: sono tre peccati degli uomini."]}
-  ]},
+  domande:DOM5},
 { id:6, canto:"Canto XXVI", titolo:"Ulisse", luogo:"VIII cerchio, ottava bolgia: i consiglieri fraudolenti",
   video:"qy_HTEdtGSg", zona:[170,790,575,995], img:"La fiamma a due punte; la nave di Ulisse nell'oceano",
   ricorda:[
@@ -205,14 +360,7 @@ const LIVELLI = [
    "Ulisse lascia la famiglia e passa le <b>Colonne d'Ercole</b> (oggi stretto di <b>Gibilterra</b>), il limite del mondo. Dice ai compagni: «<b>Fatti non foste a viver come bruti, ma per seguir virtute e canoscenza</b>».",
    "Dopo <b>5 mesi</b> vede una montagna altissima (il <b>Purgatorio</b>). Una <b>tempesta</b> affonda la nave: Ulisse non si è affidato a Dio."],
   carta:{nome:"Ulisse", chi:"Eroe greco, re di Itaca. È astuto e vuole conoscere tutto.", ruolo:"Racconta il suo ultimo viaggio oltre le Colonne d'Ercole.", simbolo:"Il desiderio di conoscere, senza limiti.", frase:"«fatti non foste a viver come bruti, ma per seguir virtute e canoscenza»"},
-  domande:[
-   {q:"Come sono punite le anime dell'ottava bolgia?", a:["Ognuna è chiusa in una fiamma","Sono nel ghiaccio","Sono nel fango"], s:["Giusto: tante fiammelle, come lucciole.","No: il ghiaccio è nel IX cerchio.","No: il fango è dei golosi."]},
-   {q:"Perché la fiamma si muove come una lingua?", a:["Perché hanno ingannato con le parole","Perché avevano freddo","Perché erano cuochi"], s:["Giusto: la lingua è lo strumento dell'inganno.","No: è il contrappasso per i loro inganni.","No: è il contrappasso per i loro inganni."]},
-   {q:"Chi c'è nella fiamma a due punte?", a:["Ulisse e Diomede","Paolo e Francesca","Dante e Virgilio"], s:["Giusto: hanno peccato insieme e sono puniti insieme.","No: Paolo e Francesca sono nel II cerchio.","No: Dante e Virgilio sono i viaggiatori."]},
-   {q:"Quale inganno hanno inventato Ulisse e Diomede?", a:["Il cavallo di Troia","La porta dell'Inferno","La bandiera degli ignavi"], s:["Giusto: così i Greci entrarono a Troia.","No: la porta l'ha voluta Dio.","No: la bandiera è la pena degli ignavi."]},
-   {q:"Che cosa sono le Colonne d'Ercole?", a:["Lo stretto di Gibilterra, il limite del mondo conosciuto","Le colonne di una chiesa","Due mostri dell'Inferno"], s:["Giusto: oltre c'era l'oceano sconosciuto.","No: sono uno stretto di mare.","No: sono uno stretto di mare, tra Spagna e Marocco."]},
-   {q:"Come finisce il viaggio di Ulisse?", a:["Una tempesta affonda la nave","Torna a casa a Itaca","Arriva in Paradiso"], s:["Giusto: «infin che 'l mar fu sovra noi richiuso».","No: Ulisse non torna più a Itaca.","No: Ulisse muore in mare ed è all'Inferno."]}
-  ]},
+  domande:DOM6},
 { id:7, canto:"Canto XXXIII", titolo:"Il conte Ugolino", luogo:"IX cerchio, Cocito: i traditori",
   video:"4n0eVKzKDNk", zona:[240,995,600,1240], img:"Ugolino nel ghiaccio; la torre dove fu chiuso con i figli",
   ricorda:[
@@ -222,14 +370,7 @@ const LIVELLI = [
    "Un <b>sogno</b> annuncia la fine. Poi la porta della torre viene <b>inchiodata</b>: niente più cibo. Muoiono tutti di <b>fame</b>.",
    "In fondo al Cocito, al centro della Terra, c'è <b>Lucifero</b>."],
   carta:{nome:"Il conte Ugolino", chi:"Uomo politico di Pisa. Ha tradito la sua città.", ruolo:"Racconta la sua morte nella torre con i figli e i nipoti.", simbolo:"L'odio e la violenza in fondo all'Inferno.", frase:"«Poscia, più che 'l dolor, poté 'l digiuno»"},
-  domande:[
-   {q:"Com'è il IX cerchio?", a:["Un lago ghiacciato","Un fiume di sangue","Un bosco"], s:["Giusto: si chiama Cocito.","No: il IX cerchio è tutto ghiaccio.","No: il bosco è la selva oscura, all'inizio."]},
-   {q:"Chi è punito nel IX cerchio?", a:["I traditori","I golosi","Gli ignavi"], s:["Giusto: è il peccato più grave.","No: i golosi sono nel III cerchio.","No: gli ignavi sono nell'Antinferno."]},
-   {q:"Di quale città era Ugolino?", a:["Pisa","Firenze","Ravenna"], s:["Giusto: Ugolino era di Pisa.","No: di Firenze era Ciacco.","No: di Ravenna era Francesca."]},
-   {q:"Chi morde Ugolino?", a:["L'arcivescovo Ruggieri","Virgilio","Lucifero"], s:["Giusto: Ruggieri lo aveva tradito.","No: Virgilio è la guida di Dante.","No: Lucifero è più in basso, al centro."]},
-   {q:"Dove fu chiuso Ugolino con i figli?", a:["In una torre","In una nave","In un castello del Limbo"], s:["Giusto: la torre fu chiamata «della Fame».","No: la nave è di Ulisse.","No: furono chiusi in una torre a Pisa."]},
-   {q:"Come morirono Ugolino e i figli?", a:["Di fame","In una tempesta","Nel vento"], s:["Giusto: la porta della torre fu inchiodata.","No: la tempesta è nella storia di Ulisse.","No: il vento è la pena dei lussuriosi."]}
-  ]}
+  domande:DOM7}
 ];
 const FINALE = {nome:"Lucifero", chi:"Era l'angelo più bello. Si è ribellato a Dio.", ruolo:"È conficcato nel ghiaccio, al centro della Terra. Con tre bocche mastica tre traditori: Giuda, Bruto e Cassio.", simbolo:"Tutto il male del mondo.", frase:"Il viaggio continua: dopo l'Inferno, il Purgatorio."};
 const GRIGI = [[0,215,827,290,"I cerchio: Limbo"],[70,445,760,520,"IV cerchio: avari e prodighi"],[90,520,740,595,"V cerchio: iracondi e accidiosi"],[120,595,720,670,"VI cerchio: eretici"],[140,670,700,790,"VII cerchio: violenti"]];
@@ -254,10 +395,11 @@ const GLOSSARIO = [
  ["Traditori","Chi ha tradito parenti, patria, amici o benefattori. È il peccato più grave."],
  ["Lucifero","L'angelo ribelle a Dio, al centro della Terra."]
 ];
+
 </script>
 <script>
-const KEY="missioneInferno_v1";
-let S={fatti:[],sic:{}};
+const KEY="missioneInferno_v1", PASSA=8, NUM=10;
+let S={fatti:[],sic:{},tent:{},ult:{}};
 try{const r=localStorage.getItem(KEY); if(r) S=Object.assign(S,JSON.parse(r));}catch(e){}
 const TUTTO=/[?&]tutto=1/.test(location.search);
 function salva(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
@@ -266,38 +408,43 @@ const $=s=>document.querySelector(s);
 const mix=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(p=>p[1]);
 const ns="http://www.w3.org/2000/svg";
 function el(t,a){const e=document.createElementNS(ns,t);for(const k in a)e.setAttribute(k,a[k]);return e;}
+const ROM=["I","II","III","IV","V","VI","VII"];
 
 function disegna(){
- const svg=$("#svg"); svg.innerHTML="";
+ const svg=$("#svg"); svg.innerHTML=`<defs><filter id="bagliore" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <radialGradient id="gFuoco"><stop offset="0" stop-color="#FFE08A"/><stop offset="1" stop-color="#C2551F"/></radialGradient></defs>`;
  GRIGI.forEach(g=>{const r=el("rect",{x:g[0],y:g[1],width:g[2]-g[0],height:g[3]-g[1],class:"grigio"}); const t=el("title",{}); t.textContent=g[4]+" (fuori missione)"; r.appendChild(t); svg.appendChild(r);});
  LIVELLI.forEach(l=>{
   const st=stato(l), [x0,y0,x1,y1]=l.zona;
   const g=el("g",{class:"z "+st,tabindex:st==="chiuso"?-1:0,role:"button","aria-label":`Livello ${l.id}: ${l.titolo} (${st==="fatto"?"superato":st==="aperto"?"aperto":"chiuso"})`});
-  g.appendChild(el("rect",{class:"f",x:x0+3,y:y0+3,width:x1-x0-6,height:y1-y0-6,rx:14}));
-  const cx=Math.min(x1-26,x0+30), cy=y0+30, b=el("g",{class:"badge"});
-  b.appendChild(el("circle",{cx,cy,r:22,fill:st==="fatto"?"#55C27F":st==="aperto"?"#E8B030":"#777"}));
-  const t=el("text",{x:cx,y:cy}); t.textContent=st==="fatto"?"✓":st==="chiuso"?"🔒":l.id; if(st==="chiuso")t.setAttribute("style","font-size:20px"); b.appendChild(t); g.appendChild(b);
+  g.appendChild(el("rect",{class:"f",x:x0+3,y:y0+3,width:x1-x0-6,height:y1-y0-6,rx:16}));
+  const cx=Math.min(x1-30,x0+34), cy=y0+32, b=el("g",{class:"runa"});
+  b.appendChild(el("polygon",{points:[0,1,2,3,4,5].map(k=>{const a=Math.PI/3*k-Math.PI/2;return (cx+25*Math.cos(a))+","+(cy+25*Math.sin(a));}).join(" "),
+   fill:st==="aperto"?"url(#gFuoco)":st==="fatto"?"#2A2418":"#2A2430",stroke:st==="chiuso"?"#6A5E6A":"#FFE7A3","stroke-width":3,filter:st==="aperto"?"url(#bagliore)":""}));
+  const t=el("text",{x:cx,y:cy+1,fill:st==="aperto"?"#2A1206":st==="fatto"?"#E9B949":"#9C8C9C"}); t.textContent=st==="fatto"?"✓":st==="chiuso"?"🔒":ROM[l.id-1]; if(st==="chiuso")t.setAttribute("style","font-size:18px"); if(st==="aperto"&&l.id>3)t.setAttribute("style","font-size:19px");
+  b.appendChild(t); g.appendChild(b);
+  const tt=el("title",{}); tt.textContent=`${ROM[l.id-1]} · ${l.titolo}`; g.appendChild(tt);
   if(st!=="chiuso"){g.addEventListener("click",()=>apri(l)); g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();apri(l);}});}
   svg.appendChild(g);
  });
  const lista=$("#lista"); lista.innerHTML="";
  LIVELLI.forEach(l=>{const st=stato(l); const b=document.createElement("button"); b.className=st; b.disabled=st==="chiuso";
-  b.innerHTML=`<span class="n">${st==="fatto"?"✓":st==="chiuso"?"🔒":l.id}</span><span>${l.titolo}<small>${l.canto} · ${l.luogo}</small></span>`;
+  b.innerHTML=`<span class="n">${st==="fatto"?"✓":st==="chiuso"?"🔒":ROM[l.id-1]}</span><span><b>${l.titolo}</b><small>${l.canto} · ${l.luogo}</small></span>`;
   b.onclick=()=>apri(l); lista.appendChild(b);});
- if(S.fatti.length===7){const b=document.createElement("button"); b.className="aperto"; b.innerHTML=`<span class="n">★</span><span>Il fondo dell'Inferno<small>Missione compiuta</small></span>`; b.onclick=finale; lista.appendChild(b);}
- const prossimo=LIVELLI.find(l=>!S.fatti.includes(l.id));
- $("#prog").textContent=prossimo?`Livello ${prossimo.id} di 7`:"Missione compiuta ★";
+ if(S.fatti.length===7){const b=document.createElement("button"); b.className="aperto"; b.innerHTML=`<span class="n">★</span><span><b>Il fondo dell'Inferno</b><small>Missione compiuta</small></span>`; b.onclick=finale; lista.appendChild(b);}
+ $("#sigilli").innerHTML=LIVELLI.map(l=>`<div class="sig ${S.fatti.includes(l.id)?"on":""}" title="Livello ${ROM[l.id-1]}"><span>${ROM[l.id-1]}</span></div>`).join("");
 }
 
-/* ---------- finestra del livello ---------- */
+/* ---------- finestra ---------- */
 let L=null, passo=1;
-function apri(l){L=l; passo=1; mostra(); $("#velo").classList.add("on"); document.body.style.overflow="hidden";}
-function chiudi(){ $("#velo").classList.remove("on"); $("#fin").innerHTML=""; document.body.style.overflow=""; disegna(); }
+function apriVelo(){ $("#velo").classList.add("on"); document.body.style.overflow="hidden"; braci.pausa=true; }
+function apri(l){L=l; passo=1; mostra(); apriVelo();}
+function chiudi(){ $("#velo").classList.remove("on"); $("#fin").innerHTML=""; document.body.style.overflow=""; braci.pausa=false; disegna(); }
 $("#velo").addEventListener("click",e=>{if(e.target.id==="velo")chiudi();});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#velo").classList.contains("on"))chiudi();});
 function testa(){return `<button class="chiudi" onclick="chiudi()">✕ Mappa</button>
- <h2>Livello ${L.id} · ${L.titolo}</h2><p class="sub">${L.canto} · ${L.luogo}</p>
- <div class="passi">${["1 · Guarda","2 · Scopri","3 · Sfida"].map((t,i)=>`<button class="${passo===i+1?"on":""}" onclick="vai(${i+1})">${t}</button>`).join("")}</div>`;}
+ <h2>${ROM[L.id-1]} · ${L.titolo}</h2><p class="sub">${L.canto} · ${L.luogo}</p><div class="orn"></div>
+ <div class="passi">${["I · Guarda","II · Scopri","III · Sfida"].map((t,i)=>`<button class="${passo===i+1?"on":""}" onclick="vai(${i+1})">${t}</button>`).join("")}</div>`;}
 function vai(n){passo=n; mostra();}
 function foto(nome,descr,cls){return `<div class="${cls}"><img src="img/inferno/${nome}.jpg" alt="${descr}" onerror="this.parentNode.innerHTML='🖼️ Immagine in arrivo:<br>${descr.replace(/'/g,"&#39;")}'"></div>`;}
 function mostra(){
@@ -307,75 +454,92 @@ function mostra(){
   <div class="riga"><a href="https://www.youtube.com/watch?v=${L.video}" target="_blank" rel="noopener">Il video non parte? Aprilo su YouTube ↗</a>
   <button class="btn" onclick="vai(2)">Ho guardato → Scopri</button></div>`;
  } else if(passo===2){
-  f.innerHTML=testa()+foto("livello"+L.id,L.img,"foto")+`<div class="ricorda"><h3>📌 Da ricordare</h3><ol>${L.ricorda.map(r=>`<li>${r}</li>`).join("")}</ol></div>
+  f.innerHTML=testa()+foto("livello"+L.id,L.img,"foto")+`<div class="ricorda"><h3>✦ Da ricordare</h3><ol>${L.ricorda.map(r=>`<li>${r}</li>`).join("")}</ol></div>
   <div class="riga"><button class="btn sec" onclick="vai(1)">← Rivedi il video</button><button class="btn" onclick="sfida()">Sono pronto → Sfida</button></div>`;
  } else sfida();
 }
-/* ---------- sfida ---------- */
-let Q=[],qi=0,punti=0,risp=false;
+/* ---------- sfida: 10 domande da un gruppo di 20 ---------- */
+const MISCELA=[{3:4,2:4,1:2},{3:2,2:5,1:3},{3:1,2:4,1:5}]; // tentativo 1, 2, dal 3 in poi: le facili arrivano più avanti
+function prendi(lista,n,evita){const nuove=mix(lista.filter(q=>!evita.includes(q.i))), vecchie=mix(lista.filter(q=>evita.includes(q.i))); return [...nuove,...vecchie].slice(0,n);}
+let Q=[],qi=0,punti=0,risp=false,esiti=[];
 function sfida(){
  passo=3;
+ const pool=L.domande.map((d,i)=>({i,d:d[0],q:d[1],o:[[d[2],d[3],1],[d[4],d[5],0],[d[6],d[7],0]]}));
+ const t=Math.min(S.tent[L.id]||0,2), m=MISCELA[t], evita=S.ult[L.id]||[];
+ let scelte=[]; [1,2,3].forEach(k=>{scelte=scelte.concat(prendi(pool.filter(q=>q.d===k),m[k],evita));});
  const prima=LIVELLI.filter(l=>l.id<L.id && S.fatti.includes(l.id));
- const rip=mix(prima.flatMap(l=>l.domande.map(d=>Object.assign({rip:l.titolo},d)))).slice(0,2);
- Q=[...rip,...mix(L.domande)].map(d=>{const o=mix(d.a.map((t,i)=>({t,ok:i===0,s:d.s[i]}))); return Object.assign({},d,{o});});
- qi=0; punti=0; domanda();
+ const rip=mix(prima.flatMap(l=>l.domande.filter(d=>d[0]<3).map(d=>({rip:l.titolo,q:d[1],o:[[d[2],d[3],1],[d[4],d[5],0],[d[6],d[7],0]]})))).slice(0,2);
+ S.ult[L.id]=scelte.map(q=>q.i); salva();
+ Q=[...rip,...scelte].map(q=>Object.assign({},q,{o:mix(q.o)}));
+ qi=0; punti=0; esiti=[]; domanda();
 }
+function pips(){const nr=Q.filter(x=>x.rip).length; let h=""; for(let k=0;k<NUM;k++){const c=esiti[k]===true?"si":esiti[k]===false?"no":(qi-nr===k?"ora":""); h+=`<span class="pip ${c}"></span>`;} return `<div class="pips" aria-hidden="true">${h}</div>`;}
 function domanda(){
  const d=Q[qi], nRip=Q.filter(x=>x.rip).length;
- const etich=d.rip?`<span class="etich">🔁 Ripasso: ${d.rip}</span>`:`<span class="etich">Domanda ${qi-nRip+1} di 6</span>`;
+ const etich=d.rip?`<span class="etich">🔁 Ripasso · ${d.rip}</span>`:`<span class="etich">Domanda ${qi-nRip+1} di ${NUM}</span>`;
  risp=false;
- $("#fin").innerHTML=testa()+etich+`<p class="dom">${d.q}</p><div class="opz">${d.o.map((o,i)=>`<button onclick="scegli(${i})">${o.t}</button>`).join("")}</div><div id="fb"></div>`;
+ $("#fin").innerHTML=testa()+pips()+etich+`<p class="dom">${d.q}</p><div class="opz">${d.o.map((o,i)=>`<button onclick="scegli(${i})"><span class="l">${"ABC"[i]}</span><span class="t">${o[0]}</span></button>`).join("")}</div><div id="fb"></div>`;
 }
 function scegli(i){
  if(risp) return; risp=true;
  const d=Q[qi], o=d.o[i], bs=document.querySelectorAll(".opz button");
- bs.forEach((b,k)=>{b.disabled=true; if(d.o[k].ok){b.classList.add("si"); b.textContent="✓ "+d.o[k].t;}});
- if(!o.ok){bs[i].classList.add("no"); bs[i].textContent="✗ "+o.t;}
- if(o.ok && !d.rip) punti++;
+ bs.forEach((b,k)=>{b.disabled=true; if(d.o[k][2]){b.classList.add("si"); b.querySelector(".l").textContent="✓";}});
+ if(!o[2]){bs[i].classList.add("no"); bs[i].querySelector(".l").textContent="✗";}
+ if(!d.rip){esiti.push(!!o[2]); if(o[2]) punti++;}
  const ultima=qi===Q.length-1;
- $("#fb").innerHTML=`<div class="fb ${o.ok?"si":"no"}">${o.ok?"✓ ":"✗ "}${o.s}${o.ok?"":"<br><b>Risposta giusta:</b> "+d.o.find(x=>x.ok).t}</div>
+ $("#fb").innerHTML=`<div class="fb ${o[2]?"si":"no"}">${o[2]?"✓ ":"✗ "}${o[1]}${o[2]?"":"<br><b>Risposta giusta:</b> "+d.o.find(x=>x[2])[0]}</div>
  <div class="riga"><span></span><button class="btn" id="avanti">${ultima?"Vedi il risultato":"Avanti →"}</button></div>`;
  $("#avanti").onclick=()=>{ if(ultima) risultato(); else {qi++; domanda();} };
  $("#avanti").focus();
 }
-function cartaHTML(c,img){return `<div class="carta"><h4>${c.nome}</h4><div class="fi"><img src="img/inferno/${img}.jpg" alt="${c.nome}" onerror="this.parentNode.textContent='🖼️ ${c.nome}'"></div>
+function cartaHTML(c,img,canto,gira){return `<div class="carta ${gira?"gira":""}"><div class="can">${canto||""}</div><h4>${c.nome}</h4><div class="fi"><img src="img/inferno/${img}.jpg" alt="${c.nome}" onerror="this.parentNode.textContent='🖼️ ${c.nome}'"></div>
  <p><b>Chi è:</b> ${c.chi}</p><p><b>Che cosa fa:</b> ${c.ruolo}</p><p><b>Simbolo:</b> ${c.simbolo}</p><p class="fr">${c.frase}</p></div>`;}
 function risultato(){
  const f=$("#fin");
- if(punti>=5){
-  if(!S.fatti.includes(L.id)){S.fatti.push(L.id); salva();}
+ S.tent[L.id]=(S.tent[L.id]||0)+1;
+ if(punti>=PASSA){
+  const nuovo=!S.fatti.includes(L.id); if(nuovo) S.fatti.push(L.id); salva();
   const ult=L.id===7;
-  f.innerHTML=testa()+`<div class="centro"><h3 style="font-size:26px;color:var(--ok);margin:4px 0">✓ Livello superato! ${punti} su 6</h3>
-   <p style="margin:0 0 6px">Hai conquistato una nuova carta:</p></div>${cartaHTML(L.carta,"carta"+L.id)}
-   <div class="centro"><p style="margin:16px 0 4px"><b>Quanto ti senti sicuro su questo canto?</b><br><span class="cont">1 = per niente · 5 = moltissimo</span></p>
+  f.innerHTML=testa()+`<div class="centro"><p class="esito" style="color:var(--ok)">✦ Livello superato! ${punti} su ${NUM} ✦</p>
+   <p style="margin:0">${nuovo?"Hai conquistato una nuova carta:":"La tua carta:"}</p></div>${cartaHTML(L.carta,"carta"+L.id,L.canto,true)}
+   <div class="centro"><p style="margin:18px 0 4px"><b>Quanto ti senti sicuro su questo canto?</b><br><span class="cont">1 = per niente · 5 = moltissimo</span></p>
    <div class="scala">${[1,2,3,4,5].map(n=>`<button class="${S.sic[L.id]===n?"on":""}" onclick="sicuro(${n},this)">${n}</button>`).join("")}</div>
    <p class="cont" id="consiglio"></p>
-   <div class="riga" style="justify-content:center"><button class="btn" onclick="${ult?"finale()":"chiudi()"}">${ult?"Scendi fino in fondo →":"Torna alla mappa: si è aperto il livello "+(L.id+1)}</button></div></div>`;
+   <div class="riga" style="justify-content:center"><button class="btn" onclick="${ult?"finale()":"chiudi()"}">${ult?"Scendi fino in fondo →":"Torna alla mappa: si apre il livello "+ROM[L.id]}</button></div></div>`;
  } else {
-  f.innerHTML=testa()+`<div class="centro"><h3 style="font-size:24px;margin:4px 0">Ci sei quasi: ${punti} su 6</h3>
-   <p>Per passare servono <b>5 risposte giuste su 6</b>. Rileggi «Da ricordare» e riprova: le domande cambiano ordine.</p>
-   <div class="riga" style="justify-content:center"><button class="btn sec" onclick="vai(2)">📌 Rileggi «Da ricordare»</button><button class="btn" onclick="sfida()">🔁 Riprova la sfida</button></div></div>`;
+  salva();
+  f.innerHTML=testa()+`<div class="centro"><p class="esito" style="color:var(--blood)">Ci sei quasi: ${punti} su ${NUM}</p>
+   <p>Per passare servono <b>${PASSA} risposte giuste su ${NUM}</b>. Rileggi «Da ricordare» e riprova: al prossimo tentativo cambiano le domande.</p>
+   <div class="riga" style="justify-content:center"><button class="btn sec" onclick="vai(2)">✦ Rileggi «Da ricordare»</button><button class="btn" onclick="sfida()">🔁 Nuovo tentativo</button></div></div>`;
  }
 }
 function sicuro(n,b){S.sic[L.id]=n; salva(); b.parentNode.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));
  $("#consiglio").textContent=n<=2?"Domani rileggi «Da ricordare» di questo livello e rifai la sfida.":n===3?"Bene! Prima del prossimo livello ripassa le parole in grassetto.":"Ottimo! Puoi andare avanti.";}
 function finale(){
- $("#velo").classList.add("on"); document.body.style.overflow="hidden";
- $("#fin").innerHTML=`<button class="chiudi" onclick="chiudi()">✕ Mappa</button><h2>★ Il fondo dell'Inferno</h2><p class="sub">Hai superato tutti i 7 livelli. Al centro della Terra, nel ghiaccio, c'è…</p>${cartaHTML(FINALE,"finale")}
+ apriVelo();
+ $("#fin").innerHTML=`<button class="chiudi" onclick="chiudi()">✕ Mappa</button><h2>★ Il fondo dell'Inferno</h2><p class="sub">Hai superato tutti i 7 livelli. Al centro della Terra, nel ghiaccio, c'è…</p><div class="orn"></div>${cartaHTML(FINALE,"finale","Carta finale",true)}
  <div class="centro"><p>Da qui Dante e Virgilio risalgono verso il <b>Purgatorio</b>.</p><button class="btn" onclick="carte()">🃏 Guarda tutte le tue carte</button></div>`;
 }
 function carte(){
- $("#velo").classList.add("on"); document.body.style.overflow="hidden";
- const fatte=S.fatti.length;
- $("#fin").innerHTML=`<button class="chiudi" onclick="chiudi()">✕ Mappa</button><h2>🃏 Le mie carte</h2><p class="sub">Hai ${fatte} carte su 7. Prova a dire a voce che cosa c'è scritto prima di guardare!</p>
- <div class="carte">${LIVELLI.map(l=>S.fatti.includes(l.id)?cartaHTML(l.carta,"carta"+l.id):`<div class="vuota" title="Carta del livello ${l.id}">?</div>`).join("")}${fatte===7?cartaHTML(FINALE,"finale"):""}</div>`;
+ apriVelo(); const fatte=S.fatti.length;
+ $("#fin").innerHTML=`<button class="chiudi" onclick="chiudi()">✕ Mappa</button><h2>🃏 Le mie carte</h2><p class="sub">Hai ${fatte} carte su 7. Prova a dire a voce che cosa c'è scritto, poi controlla!</p><div class="orn"></div>
+ <div class="carte">${LIVELLI.map(l=>S.fatti.includes(l.id)?cartaHTML(l.carta,"carta"+l.id,l.canto):`<div class="vuota" title="Carta del livello ${ROM[l.id-1]}">?</div>`).join("")}${fatte===7?cartaHTML(FINALE,"finale","Carta finale"):""}</div>`;
 }
 function glossario(){
- $("#velo").classList.add("on"); document.body.style.overflow="hidden";
- $("#fin").innerHTML=`<button class="chiudi" onclick="chiudi()">✕ Mappa</button><h2>📖 Le parole dell'Inferno</h2><p class="sub">Parole utili per capire i video e le sfide.</p>
+ apriVelo();
+ $("#fin").innerHTML=`<button class="chiudi" onclick="chiudi()">✕ Mappa</button><h2>📜 Le parole dell'Inferno</h2><p class="sub">Parole utili per capire i video e le sfide.</p><div class="orn"></div>
  <dl class="gl">${GLOSSARIO.map(g=>`<dt>${g[0]}</dt><dd>${g[1]}</dd>`).join("")}</dl>`;
 }
 $("#bCarte").onclick=carte; $("#bGlos").onclick=glossario;
+/* ---------- braci che salgono (decorazione leggera) ---------- */
+const braci=(()=>{const c=$("#braci"),x=c.getContext("2d"); let W,H,P=[]; const ferma=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ function dim(){W=c.width=innerWidth;H=c.height=innerHeight;} dim(); addEventListener("resize",dim);
+ for(let k=0;k<45;k++)P.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*1.8+.6,v:Math.random()*.5+.2,o:Math.random()*.6+.2,d:Math.random()*6});
+ const o={pausa:false};
+ function giro(t){ if(!o.pausa&&!document.hidden){x.clearRect(0,0,W,H); P.forEach(p=>{p.y-=p.v; p.x+=Math.sin(t/1200+p.d)*.3; if(p.y<-10){p.y=H+10;p.x=Math.random()*W;}
+   x.beginPath(); x.arc(p.x,p.y,p.r,0,7); x.fillStyle=`rgba(255,${140+Math.floor(p.d*15)},60,${p.o*(p.y/H)})`; x.shadowColor="#FF7A2A"; x.shadowBlur=8; x.fill();});}
+   requestAnimationFrame(giro);}
+ if(!ferma) requestAnimationFrame(giro); return o;})();
 disegna();
 </script>
 </body></html>
