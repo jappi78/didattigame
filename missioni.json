@@ -1,0 +1,34 @@
+{
+  "versione": 1,
+  "nota": "Elenco delle missioni e delle carte premio, letto dall'app Risultati. Regole: un codice DG2 conta per una sola missione; contano solo le sedute finite tra 'dal' e 'al' (compresi). 'sigle': una sigla, un elenco di sigle o '*' (tutta la classe). 'app': nome dell'app nel codice (frazioni-somma, frazioni-moltiplicazione, frazioni-divisione, mcm, o il nome di un'app futura). 'votoMin' è facoltativo. 'premio' è l'id di una carta; se manca, vince la prima carta non ancora vinta. Le carte si aggiungono solo in fondo.",
+  "missioni": [
+    {
+      "id": "M001",
+      "sigle": ["A19"],
+      "titolo": { "it": "Il giro delle frazioni", "fr": "Le tour des fractions" },
+      "descrizione": { "it": "Allenati con tre app diverse.", "fr": "Entraîne-toi avec trois apps différentes." },
+      "dal": "2026-12-15",
+      "al": "2027-01-31",
+      "richieste": [
+        { "app": "frazioni-somma", "n": 3 },
+        { "app": "frazioni-moltiplicazione", "n": 1 },
+        { "app": "frazioni-divisione", "n": 1 }
+      ],
+      "premio": "quarzo"
+    }
+  ],
+  "carte": [
+    { "id": "quarzo", "forma": "esagono", "colore": "#D9D3E8", "nome": { "it": "Quarzo", "fr": "Quartz" }, "info": { "it": "Il quarzo cresce in prismi a sei facce.", "fr": "Le quartz pousse en prismes à six faces." } },
+    { "id": "pirite", "forma": "cubo", "colore": "#C9A93B", "nome": { "it": "Pirite", "fr": "Pyrite" }, "info": { "it": "Sembra oro, ma non lo è. I suoi cristalli sono cubi.", "fr": "Elle ressemble à l'or, mais ce n'est pas de l'or. Ses cristaux sont des cubes." } },
+    { "id": "malachite", "forma": "tondo", "colore": "#2E8B57", "nome": { "it": "Malachite", "fr": "Malachite" }, "info": { "it": "È verde a strisce. Contiene rame.", "fr": "Elle est verte avec des bandes. Elle contient du cuivre." } },
+    { "id": "fluorite", "forma": "ottaedro", "colore": "#4FA39A", "nome": { "it": "Fluorite", "fr": "Fluorite" }, "info": { "it": "Il suo cristallo può avere 8 facce: due piramidi unite.", "fr": "Son cristal peut avoir 8 faces : deux pyramides collées." } },
+    { "id": "ametista", "forma": "esagono", "colore": "#8E5BB5", "nome": { "it": "Ametista", "fr": "Améthyste" }, "info": { "it": "È un quarzo di colore viola.", "fr": "C'est un quartz de couleur violette." } },
+    { "id": "salgemma", "forma": "cubo", "colore": "#DCE8EE", "nome": { "it": "Salgemma", "fr": "Halite" }, "info": { "it": "È il sale da cucina. I suoi cristalli sono cubi.", "fr": "C'est le sel de cuisine. Ses cristaux sont des cubes." } },
+    { "id": "agata", "forma": "tondo", "colore": "#C0703A", "nome": { "it": "Agata", "fr": "Agate" }, "info": { "it": "Dentro ha tanti anelli colorati, come il tronco di un albero.", "fr": "À l'intérieur, elle a beaucoup d'anneaux colorés, comme un tronc d'arbre." } },
+    { "id": "tormalina", "forma": "prisma", "colore": "#3C7A4F", "nome": { "it": "Tormalina", "fr": "Tourmaline" }, "info": { "it": "Ha cristalli lunghi. A volte è rosa dentro e verde fuori.", "fr": "Elle a des cristaux longs. Parfois, elle est rose dedans et verte dehors." } },
+    { "id": "rubino", "forma": "esagono", "colore": "#B0273A", "nome": { "it": "Rubino", "fr": "Rubis" }, "info": { "it": "È rosso. È lo stesso minerale dello zaffiro.", "fr": "Il est rouge. C'est le même minéral que le saphir." } },
+    { "id": "zaffiro", "forma": "esagono", "colore": "#2F4FA8", "nome": { "it": "Zaffiro", "fr": "Saphir" }, "info": { "it": "È blu. È duro quasi come il diamante.", "fr": "Il est bleu. Il est presque aussi dur que le diamant." } },
+    { "id": "smeraldo", "forma": "prisma", "colore": "#1E8F5A", "nome": { "it": "Smeraldo", "fr": "Émeraude" }, "info": { "it": "È verde. I suoi cristalli hanno sei facce.", "fr": "Elle est verte. Ses cristaux ont six faces." } },
+    { "id": "diamante", "forma": "ottaedro", "colore": "#BFE3F2", "nome": { "it": "Diamante", "fr": "Diamant" }, "info": { "it": "È il minerale più duro. È fatto solo di carbonio.", "fr": "C'est le minéral le plus dur. Il est fait seulement de carbone." } }
+  ]
+}

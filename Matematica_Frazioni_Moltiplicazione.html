@@ -72,6 +72,13 @@ svg text{font-family:Verdana,Arial,sans-serif;font-weight:700;text-anchor:middle
 .tav th{background:var(--sec)}.tav td.h{background:#FBE9B4}.tav td.x{background:var(--main);font-weight:700}
 .tav td{cursor:pointer}
 .ck{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+/* voto e codice DG2 */
+.voto{display:flex;align-items:baseline;gap:10px;font-weight:700}
+.voto b{font-size:64px;line-height:1}.voto small{font-size:20px;color:var(--mut)}
+.vok{color:var(--ok)}.vko{color:var(--ko)}
+.box{border-radius:14px;background:#fff;padding:12px 14px;font-size:14px;line-height:1.5}
+.tok{width:100%;min-height:74px;resize:none;border:1px solid var(--line);border-radius:10px;padding:8px;font:12px/1.4 Menlo,Consolas,monospace;color:var(--ink);background:#fff;word-break:break-all}
+a.bt{color:inherit;text-decoration:none}
 pre{margin:0;max-height:220px;overflow:auto;background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px;font-size:12px}
 .rip li{margin-bottom:8px}
 @keyframes pop{0%{transform:scale(.92)}45%{transform:scale(1.04)}100%{transform:scale(1)}}
@@ -90,7 +97,7 @@ pre{margin:0;max-height:220px;overflow:auto;background:#fff;border:1px solid var
 <script>
 (function(G){'use strict';
 /* ============ DATI DELL'APP ============ */
-const APP_ID='frazioni-moltiplicazione',VERSIONE='1.0.2';
+const APP_ID='frazioni-moltiplicazione',VERSIONE='1.1.0';
 /* ============ CONFIGURAZIONE (l'educatore può cambiare questi valori) ============ */
 const CONFIG={
  app:'frazioni-moltiplicazione',appId:APP_ID,versione:VERSIONE,
@@ -98,7 +105,10 @@ const CONFIG={
  modoProva:false,         /* true: alla fine mostra la ricevuta (solo per l'educatore) */
  serieSuggerimento:3,     /* esercizi giusti di fila prima di proporre il livello dopo */
  divisori:[2,3,4,5,6,7,8,9,10],
- sigle:['A01','A02','A03','A04','A05','A06','A07','A08','A09','A10','A11','A12','A13','A14','A15','A16','A17','A18','A19']
+ sigle:['A01','A02','A03','A04','A05','A06','A07','A08','A09','A10','A11','A12','A13','A14','A15','A16','A17','A18','A19'],
+ voto:{mostra:true,pesoErrore:0.15,pesoAiuto:0.05,minimoCompletato:0.4,min:4,max:10},
+ chiaveRisultati:'didattigame-risultati-v1', /* uguale nell'app Risultati */
+ urlRisultati:'Matematica_Risultati.html'    /* stessa cartella; '' per nascondere il pulsante */
 };
 
 /* ============ 1. MODEL: stato puro e serializzabile ============ */
@@ -113,7 +123,7 @@ function espressione(n0,d0,n1,d1,meta){return Object.assign({frazioni:[{id:'f0',
 function relazione(a,b){if(a[1]===b[1])return'vert';return a[2]===b[2]?'oriz':'diag'}
 function nuovoStato(P,livello,rng,epoca,expr){expr=expr||P.genera(livello,rng);
  return{epoca:epoca||0,argomento:P.id,livello,expr,fase:0,sel:[],ris:{},input:'',passi:[],storia:[],fb:null,finito:false,aiutoLiv:0,
-  stat:{errori:0,codici:[],aiuti:0,annulla:0,mosse:0}}}
+  stat:{errori:0,codici:[],esplorazioni:0,aiuti:0,annulla:0,mosse:0}}}
 
 /* ============ MOTORE: una sola funzione pura, uguale per tutti gli argomenti ============ */
 function riduci(P,s0,az){const s=JSON.parse(JSON.stringify(s0));s.fb=null;
@@ -167,6 +177,9 @@ function analizza(n0,d0,n1,d1){const gA=gcd(n0,d1),gB=gcd(n1,d0),vA=gcd(n0/gA,d0
 const A_='frazioni.moltiplicazione.';
 const PLUGIN={
  id:'frazioni.moltiplicazione',
+ tipologie:['nessuna-semplificazione','solo-verticale','una-semplificazione','piu-semplificazioni','a-tappe'], /* solo aggiunte in fondo (codice DG2) */
+ faseErrore:{DIAG_COPPIA_VERTICALE:'diag',DIAG_COPPIA_ORIZZONTALE:'diag',VERT_COPPIA_DIAGONALE:'vert',VERT_COPPIA_ORIZZONTALE:'vert',DIV_NON_ESATTA:'semp',COPPIA_HA_DIVISORE:'semp',DIAG_RESTA_DIVISORE:'diag',VERT_RESTA_DIVISORE:'vert',ORIZ_TROPPO_PRESTO:'oriz',ORIZ_SOMMA_INVECE_DI_PRODOTTO:'oriz',ORIZ_PRODOTTO_SBAGLIATO:'oriz'},
+ fasiRipasso:['diag','vert','semp','oriz'],
  titolo:{it:'Moltiplicazione di frazioni',fr:'Multiplication de fractions'},
  etichetteAbilita:[A_+'semplifica-diagonale',A_+'semplifica-verticale',A_+'moltiplica-orizzontale',A_+'riconosce-non-semplificabile'],
  codiciErrore:['DIAG_COPPIA_VERTICALE','DIAG_COPPIA_ORIZZONTALE','VERT_COPPIA_DIAGONALE','VERT_COPPIA_ORIZZONTALE','DIV_NON_ESATTA','COPPIA_HA_DIVISORE','DIAG_RESTA_DIVISORE','VERT_RESTA_DIVISORE','ORIZ_TROPPO_PRESTO','ORIZ_SOMMA_INVECE_DI_PRODOTTO','ORIZ_PRODOTTO_SBAGLIATO'],
@@ -220,6 +233,10 @@ it:{titolo:'Moltiplicazione di frazioni',liv:'Livello',es:'Esercizio',di:'di',fa
  indietro:'Indietro',aiuto:'Aiuto',nuovo:'Nuovo esercizio',fineFase:{diag:'In diagonale ho finito',vert:'In verticale ho finito'},
  passi:'I miei passi',passiVuoto:'Qui restano scritti i tuoi passi.',fbVuoto:'Qui compare la risposta.',noSemp:(a,b)=>`${a} e ${b}: non si semplifica`,
  scegliSigla:'Scegli la tua sigla',inizia:'Tocca la tua sigla per iniziare.',chiudiX:'Chiudi',
+ vedoVoto:'Vedo il mio voto',votoTit:'Il tuo voto',statT:(n,p,e)=>`${n} esercizi · ${p} al primo colpo · ${e} errori`,daRip:'Da ripassare',errN:n=>n===1?'1 errore':`${n} errori`,
+ tokTit:'Il tuo codice risultato',tokIstr:'Copialo e incollalo nell’app Risultati: serve anche per le tue missioni.',copia:'Copia il codice',copiato:'Copiato ✓',copiaMan:'Tieni premuto sul codice, scegli «Seleziona tutto» e poi «Copia».',apriRis:'Apri i Risultati',
+ giud:{g4:'Non ancora sufficiente. Non scoraggiarti: ogni esercizio ti allena. Ripassa e riprova.',g5:'Quasi sufficiente: ti manca poco. Ripassa e riprova.',g6:'Sufficiente: ce l’hai fatta!',g7:'Bene! Stai prendendo il ritmo.',g8:'Molto bene! Il metodo funziona.',g9:'Ottimo lavoro! Sei preciso.',g10:'Eccellente! Un lavoro perfetto.'},
+ fasiR:{rib:'Ribaltare la seconda frazione',diag:'Semplificare in diagonale',vert:'Semplificare in verticale',semp:'Dividere per un divisore comune',oriz:'Moltiplicare in orizzontale'},
  fineTit:'Allenamento completato!',fineTxt:(n,p)=>`Hai fatto ${n} esercizi. ${p} al primo colpo. Ogni esercizio ti allena.`,chiudoQui:'Chiudo qui',continuo:'Continuo ancora',salvato:'Bravo! Per oggi hai finito.',nuovaSeduta:'Nuova seduta',ricevuta:'Ricevuta (solo per l’educatore)',
  rip:['<b>Diagonale</b> (blu): un numero sopra e uno sotto, in due frazioni diverse. Li divido per lo stesso numero.','<b>Verticale</b> (rosso): sopra e sotto nella stessa frazione. Li divido per lo stesso numero.','<b>Orizzontale</b> (verde): sopra × sopra, sotto × sotto. Il puntino · vuol dire ×.','Quando divido: <b>barro</b> il numero vecchio e scrivo quello nuovo.'],
  ok:{DIVISO:d=>`Giusto! ${d.a} ÷ ${d.d} = ${d.ra} e ${d.b} ÷ ${d.d} = ${d.rb}.`+(d.ancora?' Questi due si possono semplificare ancora.':''),NON_SI_SEMPLIFICA:d=>`Giusto! ${d.a} e ${d.b} non hanno divisori comuni.`,
@@ -248,6 +265,10 @@ fr:{titolo:'Multiplication de fractions',liv:'Niveau',es:'Exercice',di:'sur',fat
  indietro:'Retour',aiuto:'Aide',nuovo:'Nouvel exercice',fineFase:{diag:'En diagonale, j’ai fini',vert:'À la verticale, j’ai fini'},
  passi:'Mes étapes',passiVuoto:'Tes étapes restent écrites ici.',fbVuoto:'La réponse apparaît ici.',noSemp:(a,b)=>`${a} et ${b} : pas de simplification`,
  scegliSigla:'Choisis ton code',inizia:'Touche ton code pour commencer.',chiudiX:'Fermer',
+ vedoVoto:'Je vois ma note',votoTit:'Ta note',statT:(n,p,e)=>`${n} exercices · ${p} du premier coup · ${e} erreurs`,daRip:'À réviser',errN:n=>n===1?'1 erreur':`${n} erreurs`,
+ tokTit:'Ton code résultat',tokIstr:'Copie-le et colle-le dans l’app Résultats : il sert aussi pour tes missions.',copia:'Copier le code',copiato:'Copié ✓',copiaMan:'Appuie longtemps sur le code, choisis « Tout sélectionner » puis « Copier ».',apriRis:'Ouvrir les Résultats',
+ giud:{g4:'Pas encore suffisant. Ne te décourage pas : chaque exercice t’entraîne. Révise et réessaie.',g5:'Presque suffisant : il te manque peu. Révise et réessaie.',g6:'Suffisant : tu as réussi !',g7:'Bien ! Tu prends le rythme.',g8:'Très bien ! La méthode marche.',g9:'Excellent travail ! Tu es précis.',g10:'Parfait ! Un travail sans faute.'},
+ fasiR:{rib:'Retourner la deuxième fraction',diag:'Simplifier en diagonale',vert:'Simplifier à la verticale',semp:'Diviser par un diviseur commun',oriz:'Multiplier à l’horizontale'},
  fineTit:'Entraînement terminé !',fineTxt:(n,p)=>`Tu as fait ${n} exercices. ${p} du premier coup. Chaque exercice t’entraîne.`,chiudoQui:'Je m’arrête ici',continuo:'Je continue encore',salvato:'Bravo ! Pour aujourd’hui, tu as fini.',nuovaSeduta:'Nouvelle séance',ricevuta:'Reçu (seulement pour l’éducateur)',
  rip:['<b>Diagonale</b> (bleu) : un nombre en haut et un en bas, dans deux fractions différentes. Je les divise par le même nombre.','<b>Verticale</b> (rouge) : en haut et en bas dans la même fraction. Je les divise par le même nombre.','<b>Horizontale</b> (vert) : haut × haut, bas × bas. Le point · veut dire ×.','Quand je divise : je <b>barre</b> l’ancien nombre et j’écris le nouveau.'],
  ok:{DIVISO:d=>`C’est juste ! ${d.a} ÷ ${d.d} = ${d.ra} et ${d.b} ÷ ${d.d} = ${d.rb}.`+(d.ancora?' On peut encore simplifier ces deux nombres.':''),NON_SI_SEMPLIFICA:d=>`C’est juste ! ${d.a} et ${d.b} n’ont pas de diviseur commun.`,
@@ -274,32 +295,56 @@ function testoFeedback(fb,lang){const L=T[lang]||T.it;if(!fb)return'';
  if(fb.tipo==='ok')return L.ok[fb.codice](fb.dati);if(fb.tipo==='err')return L.err[fb.codice](fb.dati);
  if(fb.tipo==='aiuto')return L.aiutoT[fb.dati.k](fb.dati);return L.info[fb.codice]||''}
 
-/* ============ 4. REGISTRO E CONSEGNA (schema token-v1) ============ */
+/* ============ 4. REGISTRO, VOTO E TOKEN (schema token-v2, codice DG2: stesso blocco di somma e sottrazione) ============ */
 function codiceCasuale(n,rng){const abc='ABCDEFGHJKMNPQRSTUVWXYZ23456789';let o='';
  if(!rng&&G.crypto&&G.crypto.getRandomValues){const b=new Uint8Array(n);G.crypto.getRandomValues(b);for(const x of b)o+=abc[x%abc.length];return o}
  rng=rng||Math.random;for(let i=0;i<n;i++)o+=abc[Math.floor(rng()*abc.length)];return o}
 function nuovoRegistro(sigla,lingua,ora,rng){return{codice:codiceCasuale(16,rng),sigla,lingua,app:CONFIG.app,appId:APP_ID,versione:CONFIG.versione,inizio:ora,fine:null,esercizi:[]}}
-function registraEsercizio(reg,s,completato){reg.esercizi.push({argomento:s.argomento,tipologia:s.expr.tipologia,livello:s.livello,abilita:s.expr.abilita.slice(),
- esito:!completato?'non_completato':s.stat.errori?'con_errori':'primo_tentativo',errori:s.stat.errori,codiciErrore:s.stat.codici.slice(),aiuti:s.stat.aiuti,annulla:s.stat.annulla})}
+function registraEsercizio(reg,s,completato){reg.esercizi.push({argomento:s.argomento,tipologia:s.expr.tipologia,operazione:'×',livello:s.livello,abilita:s.expr.abilita.slice(),
+ esito:!completato?'non_completato':s.stat.errori?'con_errori':'primo_tentativo',errori:s.stat.errori,codiciErrore:s.stat.codici.slice(),esplorazioni:s.stat.esplorazioni||0,aiuti:s.stat.aiuti,annulla:s.stat.annulla})}
+const V=CONFIG.voto;
+const punteggio=e=>e.esito==='non_completato'?0:Math.max(V.minimoCompletato,1-V.pesoErrore*e.errori-V.pesoAiuto*e.aiuti);
+function calcolaVoto(es){if(!es.length)return V.min;const m=es.reduce((t,e)=>t+punteggio(e),0)/es.length;return Math.min(V.max,Math.max(V.min,Math.round(m*20)/2))}
+const giudizio=v=>v<5?'g4':v<6?'g5':v<6.5?'g6':v<7.5?'g7':v<8.5?'g8':v<10?'g9':'g10';
+const fmtVoto=v=>String(v).replace('.',',');
+function daRipassare(es){const c={};es.forEach(e=>e.codiciErrore.forEach(k=>{const f=PLUGIN.faseErrore[k];if(f)c[f]=(c[f]||0)+1}));
+ return PLUGIN.fasiRipasso.map(f=>({fase:f,n:c[f]||0})).filter(x=>x.n).sort((a,b)=>b.n-a.n)}
 function costruisciRicevuta(reg){const e=reg.esercizi,c=k=>e.filter(x=>x.esito===k).length,sum=k=>e.reduce((t,x)=>t+x[k],0);
- return{schema:'token-v1',seduta:{codice:reg.codice,sigla:reg.sigla,app:reg.app,appId:reg.appId,versione:reg.versione,lingua:reg.lingua,inizio:reg.inizio,fine:reg.fine},
-  riepilogo:{esercizi:e.length,primo_tentativo:c('primo_tentativo'),con_errori:c('con_errori'),non_completato:c('non_completato'),errori:sum('errori'),aiuti:sum('aiuti'),annulla:sum('annulla')},
-  esercizi:e.map(x=>({argomento:x.argomento,tipologia:x.tipologia,livello:x.livello,abilita:x.abilita.slice(),esito:x.esito,errori:x.errori,codiciErrore:x.codiciErrore.slice(),aiuti:x.aiuti,annulla:x.annulla}))}}
+ return{schema:'token-v2',seduta:{codice:reg.codice,sigla:reg.sigla,app:reg.app,appId:reg.appId,versione:reg.versione,lingua:reg.lingua,inizio:reg.inizio,fine:reg.fine},
+  riepilogo:{esercizi:e.length,primo_tentativo:c('primo_tentativo'),con_errori:c('con_errori'),non_completato:c('non_completato'),errori:sum('errori'),esplorazioni:sum('esplorazioni'),aiuti:sum('aiuti'),annulla:sum('annulla')},
+  voto:{valore:calcolaVoto(e),scala:V.min+'-'+V.max,regola:'media-punteggi-v1'},
+  esercizi:e.map(x=>({argomento:x.argomento,tipologia:x.tipologia,operazione:x.operazione,livello:x.livello,abilita:x.abilita.slice(),esito:x.esito,errori:x.errori,codiciErrore:x.codiciErrore.slice(),esplorazioni:x.esplorazioni,aiuti:x.aiuti,annulla:x.annulla}))}}
 function validaRicevuta(r){const E=[],str=v=>typeof v==='string'&&v.length>0,int=v=>Number.isInteger(v)&&v>=0,iso=v=>str(v)&&!isNaN(Date.parse(v));
- if(!r||r.schema!=='token-v1')return['schema'];const s=r.seduta||{},p=r.riepilogo||{};
+ if(!r||r.schema!=='token-v2')return['schema'];const s=r.seduta||{},p=r.riepilogo||{},v=r.voto||{};
  if(!str(s.codice)||s.codice.length<12)E.push('seduta.codice');['sigla','app','appId','versione','lingua'].forEach(k=>str(s[k])||E.push('seduta.'+k));['inizio','fine'].forEach(k=>iso(s[k])||E.push('seduta.'+k));
- ['esercizi','primo_tentativo','con_errori','non_completato','errori','aiuti','annulla'].forEach(k=>int(p[k])||E.push('riepilogo.'+k));
+ ['esercizi','primo_tentativo','con_errori','non_completato','errori','esplorazioni','aiuti','annulla'].forEach(k=>int(p[k])||E.push('riepilogo.'+k));
+ if(!(typeof v.valore==='number'&&v.valore>=V.min&&v.valore<=V.max&&v.valore*2===Math.round(v.valore*2)))E.push('voto.valore');
  if(!Array.isArray(r.esercizi))return E.concat('esercizi');if(p.esercizi!==r.esercizi.length)E.push('riepilogo.esercizi≠');
- r.esercizi.forEach((x,i)=>{const q='esercizi['+i+'].';['argomento','tipologia'].forEach(k=>str(x[k])||E.push(q+k));[1,2,3].includes(x.livello)||E.push(q+'livello');
-  ['primo_tentativo','con_errori','non_completato'].includes(x.esito)||E.push(q+'esito');['errori','aiuti','annulla'].forEach(k=>int(x[k])||E.push(q+k));
+ r.esercizi.forEach((x,i)=>{const q='esercizi['+i+'].';str(x.argomento)||E.push(q+'argomento');PLUGIN.tipologie.includes(x.tipologia)||E.push(q+'tipologia');OPS.includes(x.operazione)||E.push(q+'operazione');
+  [1,2,3].includes(x.livello)||E.push(q+'livello');ESITI.includes(x.esito)||E.push(q+'esito');['errori','esplorazioni','aiuti','annulla'].forEach(k=>int(x[k])||E.push(q+k));
   Array.isArray(x.abilita)&&x.abilita.length&&x.abilita.every(a=>PLUGIN.etichetteAbilita.includes(a))||E.push(q+'abilita');
   Array.isArray(x.codiciErrore)&&x.codiciErrore.length===x.errori&&x.codiciErrore.every(a=>PLUGIN.codiciErrore.includes(a))||E.push(q+'codiciErrore');
-  if(x.esito==='primo_tentativo'&&x.errori)E.push(q+'esito/errori');Object.keys(x).some(k=>/tempo|durata|secondi/.test(k))&&E.push(q+'tempo')});
+  if(x.esito==='primo_tentativo'&&x.errori)E.push(q+'esito/errori');if(Object.keys(x).some(k=>/tempo|durata|secondi/.test(k)))E.push(q+'tempo')});
  return E}
-/* Fase 1: consegna provvisoria, nessun invio. In Fase 2 si sostituisce solo questo oggetto. */
-const Consegna={deposita(ricevuta){return Promise.resolve({ok:true,codice:null,provvisoria:true})}};
+/* codice da copiare: DG2.<dati in base64url>.<controllo>. Il controllo scopre gli errori di copia, NON è una protezione anti-frode. */
+const ESITI=['primo_tentativo','con_errori','non_completato'],OPS=['×'];
+const fnv=str=>{let h=0x811c9dc5;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,0x01000193)}return(h>>>0).toString(36)};
+const b64e=s=>(typeof btoa!=='undefined'?btoa(s):Buffer.from(s,'binary').toString('base64')).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const b64d=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return typeof atob!=='undefined'?atob(s):Buffer.from(s,'base64').toString('binary')};
+function codificaToken(r){const s=r.seduta,m=x=>Math.round(Date.parse(x)/60000),P=PLUGIN;
+ const p={v:2,c:s.codice,s:s.sigla,a:s.app,id:s.appId,ve:s.versione,l:s.lingua,i:m(s.inizio),f:m(s.fine),vo:r.voto.valore,
+  e:r.esercizi.map(x=>[x.livello,P.tipologie.indexOf(x.tipologia),OPS.indexOf(x.operazione),ESITI.indexOf(x.esito),x.errori,x.esplorazioni,x.aiuti,x.annulla,
+   x.abilita.reduce((t,a)=>t|(1<<P.etichetteAbilita.indexOf(a)),0),x.codiciErrore.map(c=>P.codiciErrore.indexOf(c))])};
+ const d=b64e(JSON.stringify(p));return'DG2.'+d+'.'+fnv(d)}
+function decodificaToken(tok){const m=/^DG2\.([A-Za-z0-9_-]+)\.([0-9a-z]+)$/.exec(String(tok).trim());if(!m||fnv(m[1])!==m[2])return null;
+ let p;try{p=JSON.parse(b64d(m[1]))}catch(e){return null}if(!p||p.v!==2||!Array.isArray(p.e))return null;const P=PLUGIN,iso=x=>new Date(x*60000).toISOString();
+ const es=p.e.map(x=>({argomento:P.id,tipologia:P.tipologie[x[1]],operazione:OPS[x[2]],livello:x[0],abilita:P.etichetteAbilita.filter((a,i)=>x[8]&(1<<i)),esito:ESITI[x[3]],errori:x[4],codiciErrore:x[9].map(i=>P.codiciErrore[i]),esplorazioni:x[5],aiuti:x[6],annulla:x[7]}));
+ const reg={codice:p.c,sigla:p.s,app:p.a,appId:p.id,versione:p.ve,lingua:p.l,inizio:iso(p.i),fine:iso(p.f),esercizi:es},r=costruisciRicevuta(reg);r.voto.valore=p.vo;return r}
+function salvaLocale(tok){try{const k=CONFIG.chiaveRisultati,l=JSON.parse(localStorage.getItem(k)||'[]');if(!l.includes(tok)){l.push(tok);localStorage.setItem(k,JSON.stringify(l))}return true}catch(e){return false}}
+/* Consegna: restituisce il codice da copiare e lo salva sul dispositivo. In futuro si sostituisce solo questo oggetto. */
+const Consegna={deposita(r){const codice=codificaToken(r);return Promise.resolve({ok:true,codice,salvato:salvaLocale(codice)})}};
 
-G.BANCO={APP_ID,VERSIONE,CONFIG,PLUGIN,T,gcd,val,trova,celle,rngSeme,nuovoStato,riduci,analizza,testoFeedback,nuovoRegistro,registraEsercizio,costruisciRicevuta,validaRicevuta,Consegna};
+G.BANCO={APP_ID,VERSIONE,CONFIG,PLUGIN,T,gcd,val,trova,celle,rngSeme,nuovoStato,riduci,analizza,testoFeedback,nuovoRegistro,registraEsercizio,costruisciRicevuta,validaRicevuta,calcolaVoto,codificaToken,decodificaToken,Consegna};
 if(typeof document==='undefined')return;
 
 /* ============ 3. VIEW: render(stato) ridisegna tutto in un solo contenitore ============ */
@@ -316,7 +361,7 @@ const IC={
  help:'<svg width="26" height="26" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="9"/><path d="M8.5 8.5a2.5 2.5 0 114 2c-1 .7-1.5 1.2-1.5 2.3M11 16h.01"/></svg>',
  undo:'<svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4L3 9l5 5M3 9h10a5 5 0 010 10h-3"/></svg>',
  av:'<svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11h16M13 5l6 6-6 6"/></svg>'};
-const A={lang:'it',livello:1,sigla:null,reg:null,s:null,epoca:0,serie:0,fresh:false,avvisoFine:false,chiusa:false,ricevuta:null,
+const A={lang:'it',livello:1,sigla:null,reg:null,s:null,epoca:0,serie:0,fresh:false,avvisoFine:false,chiusa:false,ricevuta:null,token:null,copia:'',
  ui:{ov:'sigla',dr:null,tav:null,calc:{acc:null,op:null,cur:'',disp:'0'}}};
 try{const m=JSON.parse(localStorage.getItem('frazioni-motore-v1'));if(m){if(T[m.lang])A.lang=m.lang;if([1,2,3].includes(m.livello))A.livello=m.livello}}catch(e){}
 const ricorda=()=>{try{localStorage.setItem('frazioni-motore-v1',JSON.stringify({lang:A.lang,livello:A.livello}))}catch(e){}};
@@ -367,8 +412,14 @@ function overlay(L){const u=A.ui;
  if(u.ov==='sigla')return`<div class="ov"><div class="card" role="dialog" aria-label="${L.scegliSigla}"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h2>${L.scegliSigla}</h2>${lingua()}</div><p>${L.inizia}</p><div class="sig">${CONFIG.sigle.map(x=>`<button class="wide" data-a="sigla" data-v="${x}"><b>${x}</b></button>`).join('')}</div></div></div>`;
  if(u.ov==='ripasso')return`<div class="ov"><div class="card" role="dialog" aria-label="${L.ripasso}"><h2>${L.ripasso}</h2><ol class="rip" style="margin:0;padding-left:22px">${L.rip.map((t,i)=>`<li>${i<3?IC[['diag','vert','oriz'][i]]()+' ':''}${t}</li>`).join('')}</ol><button class="bt main" style="margin:0" data-a="chiudiOv">${L.chiudiX}</button></div></div>`;
  if(u.ov==='fine'){const n=completati(),p=A.reg.esercizi.filter(e=>e.esito==='primo_tentativo').length;
-  return`<div class="ov"><div class="card" role="dialog" aria-label="${L.fineTit}">${IC.ok}<h2>${L.fineTit}</h2><p>${L.fineTxt(n,p)}</p>${A.chiusa?`<p><b>${L.salvato}</b></p>${prova&&A.ricevuta?`<p style="font-size:14px">${L.ricevuta}</p><pre>${JSON.stringify(A.ricevuta,null,1)}</pre>`:''}<button class="bt main" style="margin:0" data-a="nuovaSeduta">${L.nuovaSeduta}</button>`:`<div class="bar"><button class="bt main" style="margin:0" data-a="chiudiSeduta">${L.chiudoQui}</button><button class="bt out" data-a="chiudiOv">${L.continuo}</button></div>`}</div></div>`}
+  return`<div class="ov"><div class="card" role="dialog" aria-label="${L.fineTit}">${IC.ok}<h2>${L.fineTit}</h2><p>${L.fineTxt(n,p)}</p>${A.chiusa?votoFine(L):`<div class="bar"><button class="bt main" style="margin:0" data-a="chiudiSeduta">${L.vedoVoto}</button><button class="bt out" data-a="chiudiOv">${L.continuo}</button></div>`}</div></div>`}
  return''}
+function votoFine(L){const es=A.reg.esercizi,p=es.filter(e=>e.esito==='primo_tentativo').length,v=A.ricevuta.voto.valore,pos=v>=6,rip=daRipassare(es),err=es.reduce((t,e)=>t+e.errori,0);
+ return`${CONFIG.voto.mostra?`<div style="font-size:14px;color:var(--mut)">${L.votoTit}</div><div class="voto ${pos?'vok':'vko'}"><b>${fmtVoto(v)}</b><small>/10</small></div><p><b>${L.giud[giudizio(v)]}</b></p>`:''}
+  <p style="color:var(--mut);font-size:14px">${L.statT(es.length,p,err)}</p>${rip.length?`<div class="box"><b>${L.daRip}</b><br>${rip.map(r=>`${L.fasiR[r.fase]}${A.lang==='fr'?'\u00a0:':':'} ${L.errN(r.n)}`).join('<br>')}</div>`:''}
+  ${A.token?`<div><b>${L.tokTit}</b><p style="font-size:14px;color:var(--mut);margin:4px 0 8px">${L.tokIstr}</p><textarea class="tok" readonly aria-label="${L.tokTit}">${A.token}</textarea></div>`:''}
+  <div class="bar"><button class="bt main" style="margin:0" data-a="copia">${L.copia}</button>${CONFIG.urlRisultati?`<a class="bt out" href="${CONFIG.urlRisultati}" target="_blank" rel="noopener">${L.apriRis}</a>`:''}<button class="bt out" data-a="nuovaSeduta">${L.nuovaSeduta}</button></div>
+  ${A.copia?`<p style="font-size:14px;color:${A.copia==='ok'?'var(--ok)':'var(--mut)'}">${A.copia==='ok'?L.copiato:L.copiaMan}</p>`:''}${prova&&A.ricevuta?`<p style="font-size:13px">${L.ricevuta}</p><pre>${JSON.stringify(A.ricevuta,null,1)}</pre>`:''}`}
 function cassetto(L){const u=A.ui;if(!u.dr)return'';
  const top=t=>`<div class="top"><span>${t}</span><button class="tb" data-a="dr" data-v="${u.dr}" aria-label="${L.chiudiX}">✕</button></div>`;
  if(u.dr==='tav'){let h='<tr><th>×</th>';for(let c=1;c<=10;c++)h+=`<th>${c}</th>`;h+='</tr>';
@@ -416,7 +467,7 @@ function calcolatrice(k){const c=A.ui.calc,f=(a,o,b)=>o==='+'?a+b:o==='−'?a-b:
  c.cur='';c.op=k==='='?null:k;c.disp=c.acc==null?'0':mostra(c.acc)}
 function gestisci(el){const a=el.getAttribute('data-a'),v=el.getAttribute('data-v'),u=A.ui;
  switch(a){
-  case'sigla':A.sigla=v;A.reg=nuovoRegistro(v,A.lang,adesso());A.serie=0;A.avvisoFine=false;A.chiusa=false;A.ricevuta=null;A.s=null;nuovoEsercizio();u.ov=null;break;
+  case'sigla':A.sigla=v;A.token=null;A.copia='';A.reg=nuovoRegistro(v,A.lang,adesso());A.serie=0;A.avvisoFine=false;A.chiusa=false;A.ricevuta=null;A.s=null;nuovoEsercizio();u.ov=null;break;
   case'lang':A.lang=v;if(A.reg)A.reg.lingua=v;ricorda();break;
   case'livello':A.livello=+v;A.serie=0;ricorda();nuovoEsercizio();break;
   case'dr':u.dr=u.dr===v?null:v;break;
@@ -425,7 +476,9 @@ function gestisci(el){const a=el.getAttribute('data-a'),v=el.getAttribute('data-
   case'ripasso':u.ov='ripasso';break;
   case'chiudiOv':u.ov=null;break;
   case'fine':u.ov='fine';break;
-  case'chiudiSeduta':chiudiEsercizio(false);A.reg.fine=adesso();A.ricevuta=costruisciRicevuta(A.reg);A.chiusa=true;Consegna.deposita(A.ricevuta);break;
+  case'chiudiSeduta':chiudiEsercizio(false);A.reg.fine=adesso();A.ricevuta=costruisciRicevuta(A.reg);A.chiusa=true;A.copia='';
+   Consegna.deposita(A.ricevuta).then(r=>{A.token=r.codice;render()});return;
+  case'copia':try{if(navigator.clipboard&&G.isSecureContext){navigator.clipboard.writeText(A.token).then(()=>{A.copia='ok';render()},copiaManuale);return}}catch(e){}copiaManuale();return;
   case'nuovaSeduta':A.s=null;A.sigla=null;A.reg=null;u.ov='sigla';u.dr=null;break;
   case'nuovo':nuovoEsercizio();break;
   case'tocca':azione({t:'tocca',id:el.getAttribute('data-id')});break;
@@ -434,6 +487,7 @@ function gestisci(el){const a=el.getAttribute('data-a'),v=el.getAttribute('data-
   default:azione({t:a})}
  render()}
 root.addEventListener('pointerdown',()=>{tastiera=false});root.addEventListener('keydown',()=>{tastiera=true},true);
+function copiaManuale(){let ok=false;const t=root.querySelector('.tok');try{t.focus();t.select();t.setSelectionRange(0,99999);ok=document.execCommand('copy')}catch(e){}A.copia=ok?'ok':'man';render()}
 root.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(el&&root.contains(el))gestisci(el)});
 root.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('g[data-a]')){e.preventDefault();gestisci(e.target)}});
 render();
