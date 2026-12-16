@@ -73,7 +73,7 @@ input.pin{height:46px;border:1px solid var(--line);border-radius:12px;padding:0 
 <script>
 (function(G){'use strict';
 /* ================= DATI DELL'APP ================= */
-const APP_ID='risultati',VERSIONE='2.0.3';   /* 2.0.0: missioni e collezione, voci mcm, moltiplicazione, divisione, app sconosciute accettate */   /* questa app non invia report: legge i codici delle altre */
+const APP_ID='risultati',VERSIONE='2.0.4';   /* 2.0.0: missioni e collezione, voci mcm, moltiplicazione, divisione, app sconosciute accettate */   /* questa app non invia report: legge i codici delle altre */
 /* ================= CONFIGURAZIONE ================= */
 const CONFIG={
  chiave:'didattigame-risultati-v1',  /* uguale nelle app che producono i codici */
@@ -95,6 +95,10 @@ const APPS={
   codici:['DIAG_COPPIA_VERTICALE','DIAG_COPPIA_ORIZZONTALE','VERT_COPPIA_DIAGONALE','VERT_COPPIA_ORIZZONTALE','DIV_NON_ESATTA','COPPIA_HA_DIVISORE','DIAG_RESTA_DIVISORE','VERT_RESTA_DIVISORE','ORIZ_TROPPO_PRESTO','ORIZ_SOMMA_INVECE_DI_PRODOTTO','ORIZ_PRODOTTO_SBAGLIATO','RIB_PRIMA_RIBALTA','RIB_PRIMA_FRAZIONE'],
   fase:['diag','diag','vert','vert','semp','semp','diag','vert','oriz','oriz','oriz','rib','rib'],
   fasi:{it:{rib:'Ribaltare la seconda frazione',diag:'Semplificare in diagonale',vert:'Semplificare in verticale',semp:'Dividere per un divisore comune',oriz:'Moltiplicare in orizzontale'},fr:{rib:'Retourner la deuxième fraction',diag:'Simplifier en diagonale',vert:'Simplifier à la verticale',semp:'Diviser par un diviseur commun',oriz:'Multiplier à l’horizontale'}}},
+ 'scomposizione-fattori-primi':{titolo:{it:'Scomposizione in fattori primi',fr:'Décomposition en facteurs premiers'},breve:{it:'Scomposizione',fr:'Décomposition'},
+  codici:['FATT_NON_PRIMO','FATT_NON_DIVIDE','FATT_QUOZIENTE','FATT_ESPONENTE'],
+  fase:['primi','criteri','calcolo','potenze'],
+  fasi:{it:{primi:'Riconoscere i numeri primi',criteri:'Le regole: si divide per 2, 3, 5?',calcolo:'Le divisioni (usa la tavola pitagorica)',potenze:'Scrivere con le potenze'},fr:{primi:'Reconnaître les nombres premiers',criteri:'Les règles : divisible par 2, 3, 5 ?',calcolo:'Les divisions (utilise la table de multiplication)',potenze:'Écrire avec les puissances'}}},
  'frazioni-parti-tipi':{titolo:{it:'Parti e tipi di frazione',fr:'Parties et types de fractions'},breve:{it:'Parti e tipi',fr:'Parties et types'},
   codici:['NUM_SBAGLIATO','DEN_SBAGLIATO','NOME_SBAGLIATO','COLORE_SBAGLIATO','TIPO_SBAGLIATO','INTERI_SBAGLIATO','CONFRONTO_SBAGLIATO'],
   fase:['leggi','leggi','nomi','colora','tipo','interi','confronta'],

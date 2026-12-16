@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scomposizione in fattori primi</title>
+<style>
+:root{--bg:#FBF7EE;--box:#F3E1DE;--ink:#26332E;--tit:#3F6B53;--main:#F0C75E;--sec:#A9C4A5;--help:#C98B8B;--ok:#2F7D52;--okbg:#DCEFD8;--ko:#A8403F;--kobg:#FADBC5;--line:#B9B2A0;--mut:#5B635E}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg)}
+body{color:var(--ink);font:17px/1.35 Verdana,Arial,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+g[tabindex]:focus{outline:none}
+button:focus-visible,[tabindex]:focus-visible{outline:3px solid #1D4ED8;outline-offset:2px}
+#app{position:relative;height:100vh;height:100dvh;min-height:520px;max-width:1180px;margin:0 auto;padding:10px 14px;display:flex;flex-direction:column;gap:8px;overflow:hidden}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.hd h1{margin:0;font-size:20px;color:var(--tit)}
+.sub{display:flex;align-items:center;gap:8px;font-size:14px;flex-wrap:wrap}
+.tit{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.cnt{display:inline-flex;align-items:center;gap:8px;min-height:28px;padding:2px 11px;border:1.5px solid var(--line);border-radius:15px;background:#fff;font-size:15px;color:var(--ink);white-space:nowrap;font-weight:400}.cnt b{font-size:17px}.cnt.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok)}.cnt .dots{display:flex;gap:3px}.cnt .dots i{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--mut);box-sizing:border-box}.cnt .dots i.f{background:var(--tit);border-color:var(--tit)}.cnt .dots i.c{border:3px solid var(--ink)}
+.tools{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.tb{height:46px;min-width:46px;padding:0 12px;font-size:15px;border-radius:10px;border:2px solid var(--tit);background:var(--bg);display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.tb.on{background:var(--tit);color:#fff;font-weight:700}
+.seg{display:inline-flex;align-items:center;border:2px solid var(--tit);border-radius:10px;overflow:hidden;height:46px}
+.seg span{padding:0 8px;font-size:14px}
+.seg button{height:100%;min-width:42px;border:0;background:var(--bg);font-size:16px}
+.seg button.on{background:var(--tit);color:#fff;font-weight:700}
+.phs{display:flex;gap:8px}
+.ph{flex:1;min-height:42px;display:flex;align-items:center;gap:8px;padding:0 12px;border-radius:10px;border:2px solid #C9C2B0;color:var(--mut);font-size:16px}
+.ph.on{border:3px solid var(--c);background:var(--t);color:var(--c);font-weight:700}
+.ph.done{border-style:dashed}
+.ph small{margin-left:auto;font-size:12px}
+.ins{min-height:30px;font-size:18px;font-weight:700}
+.mid{flex:1;min-height:0;display:flex;gap:10px}
+.scn{flex:1;min-width:0;border-radius:16px;border:3px solid #E3D3CF;background:#FFFDF8;display:flex}
+.scn svg{width:100%;height:100%;display:block}
+.pan{width:290px;border-radius:16px;border:3px solid var(--c,#E3D3CF);background:var(--box);padding:12px;display:flex;flex-direction:column;gap:8px;overflow:auto}
+.pan h2{margin:0;font-size:18px;line-height:1.3}
+.pan p{margin:0;font-size:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.k{min-height:46px;font-size:24px;font-weight:700;border-radius:10px;border:2px solid var(--ink);background:var(--bg)}
+.wide{min-height:46px;padding:4px 10px;font-size:16px;border-radius:10px;border:2px solid var(--ink);background:var(--bg)}
+.lnk{min-height:40px;border:0;background:none;text-decoration:underline;font-size:15px}
+.disp{min-height:50px;border-radius:10px;border:2px solid var(--ink);background:#fff;font-size:26px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px}
+.fb{min-height:56px;border-radius:10px;border:2px dashed var(--line);display:flex;align-items:center;gap:10px;padding:4px 12px;font-size:16px;color:var(--mut)}
+.fb svg{flex:none}
+.fb.ok{border:3px solid var(--ok);background:var(--okbg);color:#1F5A3A}
+.fb.err{border:3px solid var(--ko);background:var(--kobg);color:#7A2726}
+.fb.aiuto{border:3px solid var(--help);background:#F6E6E6;color:#5E2F2F}
+.fb.info{border:2px solid var(--line);color:var(--ink)}
+.qd{height:84px;border-radius:12px;background:var(--box);padding:6px 10px;display:flex;gap:10px;overflow:auto}
+.qd b.t{flex:none;width:76px;font-size:14px;color:var(--tit);line-height:1.2;padding-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:5px 8px;align-content:flex-start}
+.chip{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 10px;border-radius:8px;background:var(--bg);border:2px solid var(--c);font-size:15px;white-space:nowrap}
+.bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.bt{min-height:50px;padding:0 16px;font-size:16px;border-radius:12px;border:0;display:inline-flex;align-items:center;gap:8px}
+.bt.sec{background:var(--sec)}.bt.help{background:var(--help)}.bt.out{background:var(--bg);border:2px solid var(--tit)}
+.bt.main{background:var(--main);font-weight:700;margin-left:auto}
+.ink{fill:var(--ink)}
+svg text{font-family:Verdana,Arial,sans-serif;font-weight:700;text-anchor:middle;dominant-baseline:central;fill:var(--ink)}
+.cl{cursor:pointer}.cl rect{fill:var(--bg);stroke:var(--line);stroke-width:2;stroke-dasharray:6 5}
+.cl.sel rect{fill:var(--t);stroke:var(--c);stroke-width:5;stroke-dasharray:none}.cl.sel text{fill:var(--c)}
+.cl.hot rect{stroke:var(--c);stroke-width:3}
+.cl.off{cursor:default}.cl.off rect{fill:none;stroke:none}
+.old{fill:#7A827D}
+.ov{position:absolute;inset:0;background:rgba(38,51,46,.45);display:flex;align-items:center;justify-content:center;padding:12px;z-index:5}
+.card{background:var(--bg);border-radius:16px;border:3px solid var(--tit);padding:18px;max-width:640px;width:100%;max-height:100%;overflow:auto;display:flex;flex-direction:column;gap:12px}
+.card h2{margin:0;color:var(--tit);font-size:22px}
+.card p{margin:0}
+.sig{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
+.dr{position:absolute;top:66px;right:14px;width:400px;max-width:calc(100% - 28px);background:var(--bg);border:3px solid var(--tit);border-radius:16px;padding:10px;z-index:4;display:flex;flex-direction:column;gap:8px}
+.dr .top{display:flex;align-items:center;justify-content:space-between;font-weight:700;color:var(--tit)}
+.tav{border-collapse:collapse;width:100%;table-layout:fixed}
+.tav td,.tav th{height:32px;text-align:center;font-size:15px;border:1px solid #D8CFBB;padding:0}
+.tav th{background:var(--sec)}.tav td.h{background:#FBE9B4}.tav td.x{background:var(--main);font-weight:700}
+.tav td{cursor:pointer}
+.ck{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+/* voto e codice DG2 */
+.voto{display:flex;align-items:baseline;gap:10px;font-weight:700}
+.voto b{font-size:64px;line-height:1}.voto small{font-size:20px;color:var(--mut)}
+.vok{color:var(--ok)}.vko{color:var(--ko)}
+.box{border-radius:14px;background:#fff;padding:12px 14px;font-size:14px;line-height:1.5}
+.tok{width:100%;min-height:74px;resize:none;border:1px solid var(--line);border-radius:10px;padding:8px;font:12px/1.4 Menlo,Consolas,monospace;color:var(--ink);background:#fff;word-break:break-all}
+a.bt{color:inherit;text-decoration:none}
+pre{margin:0;max-height:220px;overflow:auto;background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px;font-size:12px}
+.rip li{margin-bottom:8px}
+@keyframes pop{0%{transform:scale(.92)}45%{transform:scale(1.04)}100%{transform:scale(1)}}
+@keyframes shk{20%{transform:translateX(-10px)}40%{transform:translateX(9px)}60%{transform:translateX(-6px)}80%{transform:translateX(4px)}}
+@keyframes okf{0%,60%{border-color:var(--ok);background:var(--okbg)}}
+@keyframes kof{0%,60%{border-color:var(--ko);background:var(--kobg)}}
+.fb.fresh{animation:pop .5s ease-out 1}
+.scn.fresh-ok{animation:okf .9s ease-out 1}
+.scn.fresh-err{animation:kof .9s ease-out 1,shk .45s ease-out 1}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:940px){.tb .lb{display:none}.hd h1{font-size:18px}.ph{font-size:14px;padding:0 8px}.pan{width:250px}}
+
+@media(max-height:680px) and (min-width:721px){.qd{height:46px}.fb{min-height:46px;font-size:15px}.ph{min-height:36px}.ph small{display:none}.ins{font-size:16px;min-height:24px}.pan{padding:8px;gap:6px}.pan h2{font-size:16px}.k{min-height:36px;font-size:20px}.wide{min-height:38px;font-size:15px}.lnk{min-height:30px}.disp{min-height:38px;font-size:22px}.bt{min-height:44px}.tb,.seg{height:42px}}
+@media(max-width:720px){#app{height:auto;min-height:0;overflow:visible}.mid{flex-direction:column}.scn{height:66vw;min-height:230px;flex:none}.pan{width:auto}.ph:not(.on) .lb{display:none}.ph:not(.on){flex:none}.ph{min-width:0;padding:4px 8px;line-height:1.15}.ph small{display:none}.qd{height:auto;min-height:60px}.dr{top:8px;right:8px;max-width:calc(100% - 16px)}.bt.main{margin-left:0}}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.opsd{display:grid;grid-template-columns:1fr 1fr 1.7fr;gap:7px}.opsd .disp{min-height:46px}.ops{display:grid;grid-template-columns:1fr 1fr;gap:7px}.k.on{background:var(--tit);color:#fff;border-color:var(--tit)}
+.fb.prova{border:3px solid var(--ko);background:#FBEDE4;color:#7A2726}
+.pz{cursor:pointer}.pz:focus-visible{outline:none;stroke:#1D4ED8;stroke-width:3}
+@keyframes entra{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+@keyframes taglio{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.nw{animation:entra .45s ease-out}.tg{transform-box:fill-box;transform-origin:center;animation:taglio .5s ease-out .25s both}
+@media(max-height:680px) and (min-width:721px){.pan>p.da{display:none}.ops .k{min-height:32px;font-size:18px}.grid4,.ops,.opsd{gap:5px}.opsd .disp{min-height:36px;font-size:22px}.opsd .k{min-height:36px}}
+@media(max-width:940px){.seg button{min-width:36px}}
+.tap{cursor:pointer}
+</style></head><body><div id="app"></div>
+<script>
+(function(G){'use strict';
+/* ============ DATI DELL'APP ============ */
+const APP_ID='scomposizione-fattori-primi',VERSIONE='1.0.0';
+/* ============ CONFIGURAZIONE (l'educatore può cambiare questi valori) ============ */
+const CONFIG={
+ app:'scomposizione-fattori-primi',appId:APP_ID,versione:VERSIONE,
+ minEsercizi:10,          /* esercizi minimi per chiudere la seduta */
+ modoProva:false,         /* true: alla fine mostra la ricevuta (solo per l'educatore) */
+ serieSuggerimento:3,     /* esercizi giusti di fila prima di proporre il livello dopo */
+ fattori:[2,3,4,5,6,7,9,11,13], /* pulsanti: anche 4, 6, 9 che non sono primi (errore FATT_NON_PRIMO), come nell'app mcm */
+ livelli:[{max:100,min:12,primi:[2,3,5]},{max:300,min:30,primi:[2,3,5,7]},{max:999,min:100,primi:[2,3,5,7,11,13]}],
+ sigle:['A01','A02','A03','A04','A05','A06','A07','A08','A09','A10','A11','A12','A13','A14','A15','A16','A17','A18','A19'],
+ voto:{mostra:true,pesoErrore:0.15,pesoAiuto:0.05,minimoCompletato:0.4,min:4,max:10},
+ chiaveRisultati:'didattigame-risultati-v1', /* uguale nell'app Risultati */
+ urlRisultati:'Matematica_Risultati.html'    /* stessa cartella; '' per nascondere il pulsante */
+};
+
+/* ============ 1. MODEL: stato puro e serializzabile ============ */
+/* Colonna: a sinistra il numero, a destra un primo che lo divide, sotto il risultato, fino a 1. Poi le potenze: N = 2⁴ × 3². */
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+function rngSeme(s){return function(){s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const primo=n=>{if(n<2)return false;for(let d=2;d*d<=n;d++)if(n%d===0)return false;return true};
+const minDiv=n=>{for(let d=2;d*d<=n;d++)if(n%d===0)return d;return n};
+function fattorizza(n){const f={};let d=2;while(n>1){while(n%d===0){f[d]=(f[d]||0)+1;n/=d}d++}return f}
+const basi=f=>Object.keys(f).map(Number).sort((a,b)=>a-b);
+const crit=n=>{const d=String(n).split('');return{u:n%10,cifre:d.join(' + '),somma:d.reduce((t,x)=>t+ +x,0),una:d.length===1}};
+function esercizio(N,livello){const f=fattorizza(N),B=basi(f),tip=['piccolo','medio','grande'][Math.max(0,Math.min(2,(livello||1)-1))];
+ return{modo:'colonna',N,f,basi:B,fasi:['colonna','potenze'],tipologia:tip,abilita:PLUGIN.etichetteAbilita.slice()}}
+function nuovoStato(P,livello,rng,epoca,expr){expr=expr||P.genera(livello,rng);
+ return{epoca:epoca||0,argomento:P.id,livello,expr,fase:0,input:'',col:[{n:expr.N,p:null,q:null}],esp:{},passi:[],storia:[],fb:null,finito:false,aiutoLiv:0,
+  stat:{errori:0,codici:[],esplorazioni:0,aiuti:0,annulla:0,mosse:0}}}
+const rigaAttuale=s=>s.col[s.col.length-1];
+const baseAttuale=s=>s.expr.basi.find(p=>s.esp[p]==null);
+
+/* ============ MOTORE: una sola funzione pura ============ */
+function riduci(P,s0,az){const s=JSON.parse(JSON.stringify(s0));s.fb=null;
+ const e=s.expr,f=e.fasi[s.fase];
+ const fb=(tipo,codice,dati)=>{s.fb={tipo,codice,dati:dati||{}};return s};
+ const err=(codice,dati)=>{s.stat.errori++;s.stat.codici.push(codice);return fb('err',codice,dati)};
+ const salva=()=>{s.storia.push(JSON.stringify({fase:s0.fase,col:s0.col,esp:s0.esp,passi:s0.passi}));s.stat.mosse++;s.aiutoLiv=0};
+ if(s.finito){if(az.t==='annulla'||az.t==='aiuto')return fb('info','GIA_FINITO');s.fb=s0.fb;return s}
+ if(az.t==='annulla'){if(!s.storia.length)return fb('info','NIENTE_DA_ANNULLARE');
+  Object.assign(s,JSON.parse(s.storia.pop()));s.input='';s.aiutoLiv=0;s.stat.annulla++;return fb('info','ANNULLATO')}
+ if(az.t==='aiuto'){s.stat.aiuti++;s.aiutoLiv=Math.min(3,s.aiutoLiv+1);return fb('aiuto','AIUTO',P.aiuto(s,s.aiutoLiv))}
+ if(f==='colonna'){const r=rigaAttuale(s);
+  if(az.t==='scegli'){if(r.p!=null)return s;const p=+az.v;
+   if(!primo(p))return err('FATT_NON_PRIMO',{p,d:minDiv(p),n:r.n});
+   if(r.n%p)return err('FATT_NON_DIVIDE',Object.assign({n:r.n,p},crit(r.n)));
+   salva();r.p=p;s.input='';return fb('ok','FATTORE_GIUSTO',{n:r.n,p})}
+  if(az.t==='tasto'){if(r.p==null)return fb('info','SCEGLI_PRIMO');if(az.k==='canc')s.input=s.input.slice(0,-1);else if(s.input.length<3)s.input+=String(az.k);return s}
+  if(az.t==='ok'){if(r.p==null)return fb('info','SCEGLI_PRIMO');if(s.input==='')return fb('info','SCRIVI_NUMERO');
+   const x=+s.input,q=r.n/r.p;if(x!==q){s.input='';return err('FATT_QUOZIENTE',{a:r.n,b:r.p,x})}
+   salva();r.q=q;s.passi.push({f,a:r.n,b:r.p,r:q});s.input='';
+   if(q===1){s.fase=1;return fb('ok','COLONNA_FINITA',{N:e.N})}
+   s.col.push({n:q,p:null,q:null});return fb('ok','QUOZIENTE_GIUSTO',{a:r.n,b:r.p,r:q})}
+  return s}
+ if(f==='potenze'){const p=baseAttuale(s);if(az.t!=='esp'||p==null)return s;const v=+az.v;
+  if(v!==e.f[p])return err('FATT_ESPONENTE',{p,v,N:e.N});
+  salva();s.esp[p]=v;s.passi.push({f,p,v});
+  if(baseAttuale(s)==null){s.finito=true;return fb('ok','ESERCIZIO_FINITO',{N:e.N,f:e.f})}
+  return fb('ok','ESPONENTE_GIUSTO',{p,v})}
+ return s}
+
+/* ============ 2. REGOLE DELL'ARGOMENTO (plugin): scomposizione in fattori primi ============ */
+const A_='numeri.scomposizione.';
+const PLUGIN={
+ id:'numeri.scomposizione',
+ tipologie:['piccolo','medio','grande'], /* solo aggiunte in fondo (codice DG2) */
+ codiciErrore:['FATT_NON_PRIMO','FATT_NON_DIVIDE','FATT_QUOZIENTE','FATT_ESPONENTE'],
+ faseErrore:{FATT_NON_PRIMO:'primi',FATT_NON_DIVIDE:'criteri',FATT_QUOZIENTE:'calcolo',FATT_ESPONENTE:'potenze'},
+ fasiRipasso:['primi','criteri','calcolo','potenze'],
+ titolo:{it:'Scomposizione in fattori primi',fr:'Décomposition en facteurs premiers'},
+ etichetteAbilita:[A_+'colonna',A_+'potenze'],
+ genera(livello,rng){const L=CONFIG.livelli[Math.max(0,Math.min(2,(livello||1)-1))],R=(a,b)=>a+Math.floor(rng()*(b-a+1));
+  for(let t=0;t<2000;t++){const N=R(L.min,L.max),f=fattorizza(N),B=basi(f),k=B.reduce((t,p)=>t+f[p],0);
+   if(k<2||!B.every(p=>L.primi.includes(p)))continue;if(livello>=2&&k<3&&rng()<.7)continue;
+   return esercizio(N,livello)}
+  return esercizio(60,livello)},
+ mossaGiusta(s){if(s.finito)return[];const e=s.expr,f=e.fasi[s.fase];
+  if(f==='colonna'){const r=rigaAttuale(s);if(r.p==null)return[{t:'scegli',v:minDiv(r.n)}];return[...String(r.n/r.p).split('').map(k=>({t:'tasto',k})),{t:'ok'}]}
+  const p=baseAttuale(s);return[{t:'esp',v:e.f[p]}]},
+ risolvi(expr){let s=nuovoStato(PLUGIN,0,null,0,JSON.parse(JSON.stringify(expr)));const out=[];let g=0;
+  while(!s.finito&&g++<40){for(const az of PLUGIN.mossaGiusta(s)){out.push(az);s=riduci(PLUGIN,s,az)}}return out},
+ aiuto(s,liv){const e=s.expr,f=e.fasi[s.fase];
+  if(f==='colonna'){const r=rigaAttuale(s);if(r.p!=null)return{k:liv===1?'Q1':'Q2',a:r.n,b:r.p};
+   return Object.assign({k:'C'+Math.min(liv,3),n:r.n,p:minDiv(r.n)},crit(r.n))}
+  const p=baseAttuale(s);return{k:liv===1?'P1':'P2',p,v:e.f[p],N:e.N}}
+};
+/* ============ TESTI IT / FR ============ */
+const T={
+it:{titolo:'Scomposizione in fattori primi',liv:'Livello',es:'Esercizio',di:'di',fatti:'fatti',pronto:'puoi chiudere',tavola:'Tavola',calc:'Calcolatrice',ripasso:'Ripasso',sigla:'Sigla',
+ modi:{colonna:'Scompongo'},
+ fasi:{colonna:{colonna:'Divido fino a 1',potenze:'Scrivo con le potenze'}},adesso:'ADESSO',fatto:'FATTO',
+ ins:{col:n=>`Per quale numero primo si divide ${n}?`,colQ:(n,p)=>`Scrivi il risultato: ${n} ÷ ${p}.`,pot:p=>`Quante volte c’è il ${p} nella colonna?`,fine:'Esercizio finito!'},
+ criteri:'Si divide…',crit:['per 2 se l’ultima cifra è pari (0, 2, 4, 6, 8)','per 3 se la somma delle cifre è nella tabellina del 3','per 5 se finisce con 0 o con 5'],
+ quante:p=>`Quante volte c’è il ${p}?`,contaP:'Conta i fattori a destra della linea.',
+ canc:'Cancella',okk:'OK',finePan:'Hai finito questo esercizio.',suLiv:n=>`Prova il livello ${n}`,chiudi:'Ho finito per oggi',
+ indietro:'Indietro',aiuto:'Aiuto',nuovo:'Nuovo esercizio',
+ passi:'I miei passi',passiVuoto:'Qui restano scritti i tuoi calcoli.',fbVuoto:'Qui compare la risposta.',
+ scegliSigla:'Scegli la tua sigla',inizia:'Tocca la tua sigla per iniziare.',chiudiX:'Chiudi',
+ vedoVoto:'Vedo il mio voto',votoTit:'Il tuo voto',statT:(n,p,e)=>`${n} esercizi · ${p} al primo colpo · ${e} errori`,daRip:'Da ripassare',errN:n=>n===1?'1 errore':`${n} errori`,
+ tokTit:'Il tuo codice risultato',tokIstr:'Copialo e incollalo nell’app Risultati: serve anche per le tue missioni.',copia:'Copia il codice',copiato:'Copiato ✓',copiaMan:'Tieni premuto sul codice, scegli «Seleziona tutto» e poi «Copia».',apriRis:'Apri i Risultati',
+ giud:{g4:'Non ancora sufficiente. Non scoraggiarti: ogni esercizio ti allena. Ripassa e riprova.',g5:'Quasi sufficiente: ti manca poco. Ripassa e riprova.',g6:'Sufficiente: ce l’hai fatta!',g7:'Bene! Stai prendendo il ritmo.',g8:'Molto bene! Il metodo funziona.',g9:'Ottimo lavoro! Sei preciso.',g10:'Eccellente! Un lavoro perfetto.'},
+ fasiR:{primi:'Riconoscere i numeri primi',criteri:'Le regole: si divide per 2, 3, 5?',calcolo:'Le divisioni (usa la tavola pitagorica)',potenze:'Scrivere con le potenze'},
+ fineTit:'Allenamento completato!',fineTxt:(n,p)=>`Hai fatto ${n} esercizi. ${p} al primo colpo. Ogni esercizio ti allena.`,continuo:'Continuo ancora',nuovaSeduta:'Nuova seduta',ricevuta:'Ricevuta (solo per l’educatore)',
+ rip:['Un numero <b>primo</b> si divide solo per 1 e per sé stesso: 2, 3, 5, 7, 11, 13…',
+  '<b>Colonna</b>: a sinistra il numero, a destra un primo che lo divide, sotto il risultato. Ripeti fino a <b>1</b>.',
+  '<b>Si divide per 2</b> se l’ultima cifra è pari. <b>Per 3</b> se la somma delle cifre si divide per 3. <b>Per 5</b> se finisce con 0 o 5.',
+  '<b>Potenze</b>: se un fattore si ripete, scrivilo una volta sola con l’esponente. 2 × 2 × 2 × 2 = 2<sup>4</sup>.'],
+ ok:{FATTORE_GIUSTO:d=>`Giusto: ${d.n} si divide per ${d.p}. Adesso scrivi ${d.n} ÷ ${d.p}.`,QUOZIENTE_GIUSTO:d=>`Giusto: ${d.a} ÷ ${d.b} = ${d.r}.`,
+  COLONNA_FINITA:d=>`Sei arrivato a 1! Adesso scrivi ${d.N} con le potenze.`,ESPONENTE_GIUSTO:d=>`Giusto: il ${d.p} c’è ${d.v} ${d.v===1?'volta':'volte'}.`,
+  ESERCIZIO_FINITO:d=>`Bravo! ${d.N} = ${potStr(d.f)}.`},
+ err:{FATT_NON_PRIMO:d=>`${d.p} non è un numero primo: si divide anche per ${d.d}. Usa solo numeri primi (2, 3, 5, 7, 11, 13…).`,
+  FATT_NON_DIVIDE:d=>d.p===2?`${d.n} non si divide per 2: l’ultima cifra, ${d.u}, è dispari.`:d.p===3?(d.una?`${d.n} non sta nella tabellina del 3.`:`${d.n} non si divide per 3: ${d.cifre} = ${d.somma}, e ${d.somma} non sta nella tabellina del 3.`):d.p===5?`${d.n} non si divide per 5: non finisce con 0 o con 5.`:`${d.n} ÷ ${d.p} non dà un numero intero. Prova un altro numero primo.`,
+  FATT_QUOZIENTE:d=>`${d.a} ÷ ${d.b} non fa ${d.x}. Pensa: ${d.b} × quanto fa ${d.a}?`,
+  FATT_ESPONENTE:d=>`Il ${d.p} non c’è ${d.v} ${d.v===1?'volta':'volte'}. Conta di nuovo i ${d.p} a destra della linea.`},
+ info:{NIENTE_DA_ANNULLARE:'Non c’è niente da annullare.',ANNULLATO:'Ho annullato l’ultimo passo.',SCRIVI_NUMERO:'Scrivi prima un numero.',SCEGLI_PRIMO:'Prima tocca un numero primo.',GIA_FINITO:'Questo esercizio è finito. Premi “Nuovo esercizio”.'},
+ aiutoT:{C1:()=>'Si divide per 2 se l’ultima cifra è pari. Per 3 se la somma delle cifre è nella tabellina del 3. Per 5 se finisce con 0 o con 5.',
+  C2:d=>d.una?`${d.n} è nella tabellina di quale numero primo?`:`L’ultima cifra di ${d.n} è ${d.u}. La somma delle cifre è ${d.cifre} = ${d.somma}.`,
+  C3:d=>`Prova con ${d.p}.`,Q1:d=>`Pensa: ${d.b} × quanto fa ${d.a}?`,Q2:d=>`Nella tavola pitagorica cerca ${d.a} nella riga del ${d.b}: in cima alla colonna c’è il risultato.`,
+  P1:()=>'L’esponente dice quante volte c’è il fattore nella colonna, a destra della linea.',P2:d=>`Il ${d.p} c’è ${d.v} ${d.v===1?'volta':'volte'}.`},
+ giusto:'Giusto',sbagliato:'Riprova',aiutoL:'Aiuto'},
+fr:{titolo:'Décomposition en facteurs premiers',liv:'Niveau',es:'Exercice',di:'sur',fatti:'faits',pronto:'tu peux finir',tavola:'Table',calc:'Calculatrice',ripasso:'Rappel',sigla:'Code',
+ modi:{colonna:'Je décompose'},
+ fasi:{colonna:{colonna:'Je divise jusqu’à 1',potenze:'J’écris avec les puissances'}},adesso:'ICI',fatto:'FAIT',
+ ins:{col:n=>`Par quel nombre premier se divise ${n} ?`,colQ:(n,p)=>`Écris le résultat : ${n} ÷ ${p}.`,pot:p=>`Combien de fois y a-t-il ${p} dans la colonne ?`,fine:'Exercice terminé !'},
+ criteri:'Il se divise…',crit:['par 2 si le dernier chiffre est pair (0, 2, 4, 6, 8)','par 3 si la somme des chiffres est dans la table de 3','par 5 s’il finit par 0 ou par 5'],
+ quante:p=>`Combien de fois y a-t-il ${p} ?`,contaP:'Compte les facteurs à droite de la ligne.',
+ canc:'Effacer',okk:'OK',finePan:'Tu as terminé cet exercice.',suLiv:n=>`Essaie le niveau ${n}`,chiudi:'J’ai fini pour aujourd’hui',
+ indietro:'Retour',aiuto:'Aide',nuovo:'Nouvel exercice',
+ passi:'Mes étapes',passiVuoto:'Tes calculs restent écrits ici.',fbVuoto:'La réponse apparaît ici.',
+ scegliSigla:'Choisis ton code',inizia:'Touche ton code pour commencer.',chiudiX:'Fermer',
+ vedoVoto:'Je vois ma note',votoTit:'Ta note',statT:(n,p,e)=>`${n} exercices · ${p} du premier coup · ${e} erreurs`,daRip:'À réviser',errN:n=>n===1?'1 erreur':`${n} erreurs`,
+ tokTit:'Ton code résultat',tokIstr:'Copie-le et colle-le dans l’app Résultats : il sert aussi pour tes missions.',copia:'Copier le code',copiato:'Copié ✓',copiaMan:'Appuie longtemps sur le code, choisis « Tout sélectionner » puis « Copier ».',apriRis:'Ouvrir les Résultats',
+ giud:{g4:'Pas encore suffisant. Ne te décourage pas : chaque exercice t’entraîne. Révise et réessaie.',g5:'Presque suffisant : il te manque peu. Révise et réessaie.',g6:'Suffisant : tu as réussi !',g7:'Bien ! Tu prends le rythme.',g8:'Très bien ! La méthode marche.',g9:'Excellent travail ! Tu es précis.',g10:'Parfait ! Un travail sans faute.'},
+ fasiR:{primi:'Reconnaître les nombres premiers',criteri:'Les règles : divisible par 2, 3, 5 ?',calcolo:'Les divisions (utilise la table de multiplication)',potenze:'Écrire avec les puissances'},
+ fineTit:'Entraînement terminé !',fineTxt:(n,p)=>`Tu as fait ${n} exercices. ${p} du premier coup. Chaque exercice t’entraîne.`,continuo:'Je continue encore',nuovaSeduta:'Nouvelle séance',ricevuta:'Reçu (seulement pour l’éducateur)',
+ rip:['Un nombre <b>premier</b> se divise seulement par 1 et par lui-même : 2, 3, 5, 7, 11, 13…',
+  '<b>Colonne</b> : à gauche le nombre, à droite un nombre premier qui le divise, en dessous le résultat. Recommence jusqu’à <b>1</b>.',
+  '<b>Divisible par 2</b> si le dernier chiffre est pair. <b>Par 3</b> si la somme des chiffres se divise par 3. <b>Par 5</b> s’il finit par 0 ou 5.',
+  '<b>Puissances</b> : si un facteur se répète, écris-le une seule fois avec l’exposant. 2 × 2 × 2 × 2 = 2<sup>4</sup>.'],
+ ok:{FATTORE_GIUSTO:d=>`C’est juste : ${d.n} se divise par ${d.p}. Maintenant, écris ${d.n} ÷ ${d.p}.`,QUOZIENTE_GIUSTO:d=>`C’est juste : ${d.a} ÷ ${d.b} = ${d.r}.`,
+  COLONNA_FINITA:d=>`Tu es arrivé à 1 ! Maintenant, écris ${d.N} avec les puissances.`,ESPONENTE_GIUSTO:d=>`C’est juste : ${d.p} est là ${d.v} fois.`,
+  ESERCIZIO_FINITO:d=>`Bravo ! ${d.N} = ${potStr(d.f)}.`},
+ err:{FATT_NON_PRIMO:d=>`${d.p} n’est pas un nombre premier : il se divise aussi par ${d.d}. Utilise seulement des nombres premiers (2, 3, 5, 7, 11, 13…).`,
+  FATT_NON_DIVIDE:d=>d.p===2?`${d.n} ne se divise pas par 2 : le dernier chiffre, ${d.u}, est impair.`:d.p===3?(d.una?`${d.n} n’est pas dans la table de 3.`:`${d.n} ne se divise pas par 3 : ${d.cifre} = ${d.somma}, et ${d.somma} n’est pas dans la table de 3.`):d.p===5?`${d.n} ne se divise pas par 5 : il ne finit pas par 0 ou par 5.`:`${d.n} ÷ ${d.p} ne donne pas un nombre entier. Essaie un autre nombre premier.`,
+  FATT_QUOZIENTE:d=>`${d.a} ÷ ${d.b} ne fait pas ${d.x}. Pense : ${d.b} × combien font ${d.a} ?`,
+  FATT_ESPONENTE:d=>`${d.p} n’est pas là ${d.v} fois. Compte encore les ${d.p} à droite de la ligne.`},
+ info:{NIENTE_DA_ANNULLARE:'Il n’y a rien à annuler.',ANNULLATO:'J’ai annulé la dernière étape.',SCRIVI_NUMERO:'Écris d’abord un nombre.',SCEGLI_PRIMO:'Touche d’abord un nombre premier.',GIA_FINITO:'Cet exercice est terminé. Appuie sur « Nouvel exercice ».'},
+ aiutoT:{C1:()=>'Divisible par 2 si le dernier chiffre est pair. Par 3 si la somme des chiffres est dans la table de 3. Par 5 s’il finit par 0 ou par 5.',
+  C2:d=>d.una?`${d.n} est dans la table de quel nombre premier ?`:`Le dernier chiffre de ${d.n} est ${d.u}. La somme des chiffres est ${d.cifre} = ${d.somma}.`,
+  C3:d=>`Essaie avec ${d.p}.`,Q1:d=>`Pense : ${d.b} × combien font ${d.a} ?`,Q2:d=>`Dans la table de multiplication, cherche ${d.a} dans la ligne de ${d.b} : en haut de la colonne, il y a le résultat.`,
+  P1:()=>'L’exposant dit combien de fois le facteur est dans la colonne, à droite de la ligne.',P2:d=>`${d.p} est là ${d.v} fois.`},
+ giusto:'Juste',sbagliato:'Réessaie',aiutoL:'Aide'}};
+const SUP={0:'⁰',1:'¹',2:'²',3:'³',4:'⁴',5:'⁵',6:'⁶',7:'⁷',8:'⁸',9:'⁹'};
+const potStr=f=>basi(f).map(p=>p+(f[p]>1?String(f[p]).split('').map(c=>SUP[c]).join(''):'')).join(' × ');
+(function nb(o){for(const k in o){const v=o[k],f=x=>typeof x==='string'?x.replace(/ ([:!?»;])/g,' $1').replace(/« /g,'« '):x;
+ if(typeof v==='string')o[k]=f(v);else if(typeof v==='function')o[k]=(...a)=>f(v(...a));else if(v&&typeof v==='object')nb(v)}})(T.fr);
+function testoFeedback(fb,lang){const L=T[lang]||T.it;if(!fb)return'';
+ if(fb.tipo==='ok')return L.ok[fb.codice](fb.dati);if(fb.tipo==='err')return L.err[fb.codice](fb.dati);
+ if(fb.tipo==='aiuto')return L.aiutoT[fb.dati.k](fb.dati);return L.info[fb.codice]||''}
+
+/* ============ 4. REGISTRO, VOTO E TOKEN (schema token-v2, codice DG2: stesso blocco di somma e sottrazione) ============ */
+function codiceCasuale(n,rng){const abc='ABCDEFGHJKMNPQRSTUVWXYZ23456789';let o='';
+ if(!rng&&G.crypto&&G.crypto.getRandomValues){const b=new Uint8Array(n);G.crypto.getRandomValues(b);for(const x of b)o+=abc[x%abc.length];return o}
+ rng=rng||Math.random;for(let i=0;i<n;i++)o+=abc[Math.floor(rng()*abc.length)];return o}
+function nuovoRegistro(sigla,lingua,ora,rng){return{codice:codiceCasuale(16,rng),sigla,lingua,app:CONFIG.app,appId:APP_ID,versione:CONFIG.versione,inizio:ora,fine:null,esercizi:[]}}
+function registraEsercizio(reg,s,completato){reg.esercizi.push({argomento:s.argomento,tipologia:s.expr.tipologia,operazione:'=',livello:s.livello,abilita:s.expr.abilita.slice(),
+ esito:!completato?'non_completato':s.stat.errori?'con_errori':'primo_tentativo',errori:s.stat.errori,codiciErrore:s.stat.codici.slice(),esplorazioni:s.stat.esplorazioni||0,aiuti:s.stat.aiuti,annulla:s.stat.annulla})}
+const V=CONFIG.voto;
+const punteggio=e=>e.esito==='non_completato'?0:Math.max(V.minimoCompletato,1-V.pesoErrore*e.errori-V.pesoAiuto*e.aiuti);
+function calcolaVoto(es){if(!es.length)return V.min;const m=es.reduce((t,e)=>t+punteggio(e),0)/es.length;return Math.min(V.max,Math.max(V.min,Math.round(m*20)/2))}
+const giudizio=v=>v<5?'g4':v<6?'g5':v<6.5?'g6':v<7.5?'g7':v<8.5?'g8':v<10?'g9':'g10';
+const fmtVoto=v=>String(v).replace('.',',');
+function daRipassare(es){const c={};es.forEach(e=>e.codiciErrore.forEach(k=>{const f=PLUGIN.faseErrore[k];if(f)c[f]=(c[f]||0)+1}));
+ return PLUGIN.fasiRipasso.map(f=>({fase:f,n:c[f]||0})).filter(x=>x.n).sort((a,b)=>b.n-a.n)}
+function costruisciRicevuta(reg){const e=reg.esercizi,c=k=>e.filter(x=>x.esito===k).length,sum=k=>e.reduce((t,x)=>t+x[k],0);
+ return{schema:'token-v2',seduta:{codice:reg.codice,sigla:reg.sigla,app:reg.app,appId:reg.appId,versione:reg.versione,lingua:reg.lingua,inizio:reg.inizio,fine:reg.fine},
+  riepilogo:{esercizi:e.length,primo_tentativo:c('primo_tentativo'),con_errori:c('con_errori'),non_completato:c('non_completato'),errori:sum('errori'),esplorazioni:sum('esplorazioni'),aiuti:sum('aiuti'),annulla:sum('annulla')},
+  voto:{valore:calcolaVoto(e),scala:V.min+'-'+V.max,regola:'media-punteggi-v1'},
+  esercizi:e.map(x=>({argomento:x.argomento,tipologia:x.tipologia,operazione:x.operazione,livello:x.livello,abilita:x.abilita.slice(),esito:x.esito,errori:x.errori,codiciErrore:x.codiciErrore.slice(),esplorazioni:x.esplorazioni,aiuti:x.aiuti,annulla:x.annulla}))}}
+function validaRicevuta(r){const E=[],str=v=>typeof v==='string'&&v.length>0,int=v=>Number.isInteger(v)&&v>=0,iso=v=>str(v)&&!isNaN(Date.parse(v));
+ if(!r||r.schema!=='token-v2')return['schema'];const s=r.seduta||{},p=r.riepilogo||{},v=r.voto||{};
+ if(!str(s.codice)||s.codice.length<12)E.push('seduta.codice');['sigla','app','appId','versione','lingua'].forEach(k=>str(s[k])||E.push('seduta.'+k));['inizio','fine'].forEach(k=>iso(s[k])||E.push('seduta.'+k));
+ ['esercizi','primo_tentativo','con_errori','non_completato','errori','esplorazioni','aiuti','annulla'].forEach(k=>int(p[k])||E.push('riepilogo.'+k));
+ if(!(typeof v.valore==='number'&&v.valore>=V.min&&v.valore<=V.max&&v.valore*2===Math.round(v.valore*2)))E.push('voto.valore');
+ if(!Array.isArray(r.esercizi))return E.concat('esercizi');if(p.esercizi!==r.esercizi.length)E.push('riepilogo.esercizi≠');
+ r.esercizi.forEach((x,i)=>{const q='esercizi['+i+'].';str(x.argomento)||E.push(q+'argomento');PLUGIN.tipologie.includes(x.tipologia)||E.push(q+'tipologia');OPS.includes(x.operazione)||E.push(q+'operazione');
+  [1,2,3].includes(x.livello)||E.push(q+'livello');ESITI.includes(x.esito)||E.push(q+'esito');['errori','esplorazioni','aiuti','annulla'].forEach(k=>int(x[k])||E.push(q+k));
+  Array.isArray(x.abilita)&&x.abilita.length&&x.abilita.every(a=>PLUGIN.etichetteAbilita.includes(a))||E.push(q+'abilita');
+  Array.isArray(x.codiciErrore)&&x.codiciErrore.length===x.errori&&x.codiciErrore.every(a=>PLUGIN.codiciErrore.includes(a))||E.push(q+'codiciErrore');
+  if(x.esito==='primo_tentativo'&&x.errori)E.push(q+'esito/errori');if(Object.keys(x).some(k=>/tempo|durata|secondi/.test(k)))E.push(q+'tempo')});
+ return E}
+/* codice da copiare: DG2.<dati in base64url>.<controllo>. Il controllo scopre gli errori di copia, NON è una protezione anti-frode. */
+const ESITI=['primo_tentativo','con_errori','non_completato'],OPS=['='];
+const fnv=str=>{let h=0x811c9dc5;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,0x01000193)}return(h>>>0).toString(36)};
+const b64e=s=>(typeof btoa!=='undefined'?btoa(s):Buffer.from(s,'binary').toString('base64')).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const b64d=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return typeof atob!=='undefined'?atob(s):Buffer.from(s,'base64').toString('binary')};
+function codificaToken(r){const s=r.seduta,m=x=>Math.round(Date.parse(x)/60000),P=PLUGIN;
+ const p={v:2,c:s.codice,s:s.sigla,a:s.app,id:s.appId,ve:s.versione,l:s.lingua,i:m(s.inizio),f:m(s.fine),vo:r.voto.valore,
+  e:r.esercizi.map(x=>[x.livello,P.tipologie.indexOf(x.tipologia),OPS.indexOf(x.operazione),ESITI.indexOf(x.esito),x.errori,x.esplorazioni,x.aiuti,x.annulla,
+   x.abilita.reduce((t,a)=>t|(1<<P.etichetteAbilita.indexOf(a)),0),x.codiciErrore.map(c=>P.codiciErrore.indexOf(c))])};
+ const d=b64e(JSON.stringify(p));return'DG2.'+d+'.'+fnv(d)}
+function decodificaToken(tok){const m=/^DG2\.([A-Za-z0-9_-]+)\.([0-9a-z]+)$/.exec(String(tok).trim());if(!m||fnv(m[1])!==m[2])return null;
+ let p;try{p=JSON.parse(b64d(m[1]))}catch(e){return null}if(!p||p.v!==2||!Array.isArray(p.e))return null;const P=PLUGIN,iso=x=>new Date(x*60000).toISOString();
+ const es=p.e.map(x=>({argomento:P.id,tipologia:P.tipologie[x[1]],operazione:OPS[x[2]],livello:x[0],abilita:P.etichetteAbilita.filter((a,i)=>x[8]&(1<<i)),esito:ESITI[x[3]],errori:x[4],codiciErrore:x[9].map(i=>P.codiciErrore[i]),esplorazioni:x[5],aiuti:x[6],annulla:x[7]}));
+ const reg={codice:p.c,sigla:p.s,app:p.a,appId:p.id,versione:p.ve,lingua:p.l,inizio:iso(p.i),fine:iso(p.f),esercizi:es},r=costruisciRicevuta(reg);r.voto.valore=p.vo;return r}
+function salvaLocale(tok){try{const k=CONFIG.chiaveRisultati,l=JSON.parse(localStorage.getItem(k)||'[]');if(!l.includes(tok)){l.push(tok);localStorage.setItem(k,JSON.stringify(l))}return true}catch(e){return false}}
+/* Consegna: restituisce il codice da copiare e lo salva sul dispositivo. In futuro si sostituisce solo questo oggetto. */
+const Consegna={deposita(r){const codice=codificaToken(r);return Promise.resolve({ok:true,codice,salvato:salvaLocale(codice)})}};
+
+G.BANCO={APP_ID,VERSIONE,CONFIG,PLUGIN,T,gcd,rngSeme,nuovoStato,riduci,esercizio,primo,fattorizza,testoFeedback,nuovoRegistro,registraEsercizio,costruisciRicevuta,validaRicevuta,calcolaVoto,codificaToken,decodificaToken,Consegna};
+if(typeof document==='undefined')return;
+
+/* ============ 3. VIEW: render(stato) ridisegna tutto in un solo contenitore ============ */
+const P=PLUGIN,DIR={colonna:'#2E5AA8',potenze:'#B0502B'},TINT={colonna:'#E5ECF7',potenze:'#F7EAE3'};
+const IC={
+ dividi:c=>`<svg width="24" height="24" viewBox="0 0 26 26" fill="none" stroke="${c||DIR.dividi}" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 13h16"/><circle cx="13" cy="6" r="1.6" fill="${c||DIR.dividi}"/><circle cx="13" cy="20" r="1.6" fill="${c||DIR.dividi}"/></svg>`,
+ molt:c=>`<svg width="24" height="24" viewBox="0 0 26 26" fill="none" stroke="${c||DIR.molt}" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M7 7l12 12M19 7L7 19"/></svg>`,
+ tav:'<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="16" height="16" rx="2"/><path d="M2 7.5h16M2 12.5h16M7.5 2v16M12.5 2v16"/></svg>',
+ calc:'<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="1.5" width="14" height="17" rx="2"/><path d="M6 5.5h8M6.5 10h.01M10 10h.01M13.5 10h.01M6.5 14h.01M10 14h.01M13.5 14h.01"/></svg>',
+ libro:'<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M10 4.5C8 3 5 3 2.5 3.5v12C5 15 8 15 10 16.5c2-1.5 5-1.5 7.5-1v-12C15 3 12 3 10 4.5zM10 4.5v12"/></svg>',
+ ok:'<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#2F7D52" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg>',
+ ko:'<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#A8403F" stroke-width="3.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+ help:'<svg width="26" height="26" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="9"/><path d="M8.5 8.5a2.5 2.5 0 114 2c-1 .7-1.5 1.2-1.5 2.3M11 16h.01"/></svg>',
+ undo:'<svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4L3 9l5 5M3 9h10a5 5 0 010 10h-3"/></svg>',
+ av:'<svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11h16M13 5l6 6-6 6"/></svg>'};
+const A={lang:'it',livello:1,modo:'colonna',sigla:null,reg:null,s:null,epoca:0,serie:0,fresh:false,avvisoFine:false,chiusa:false,ricevuta:null,token:null,copia:'',
+ ui:{ov:'sigla',dr:null,tav:null,calc:{acc:null,op:null,cur:'',disp:'0'}}};
+const MODI=['colonna'];
+try{const m=JSON.parse(localStorage.getItem('scomposizione-fattori-primi-v1'));if(m){if(T[m.lang])A.lang=m.lang;if([1,2,3].includes(m.livello))A.livello=m.livello;if(MODI.includes(m.modo))A.modo=m.modo}}catch(e){}
+const ricorda=()=>{try{localStorage.setItem('scomposizione-fattori-primi-v1',JSON.stringify({lang:A.lang,livello:A.livello,modo:A.modo}))}catch(e){}};
+let prova=CONFIG.modoProva;try{if(/[?&]prova=1/.test(location.search))prova=true}catch(e){}
+const rng=Math.random,root=document.getElementById('app'),adesso=()=>new Date().toISOString();
+const completati=()=>A.reg?A.reg.esercizi.filter(e=>e.esito!=='non_completato').length:0;
+function dopo(ms,fn){const ep=A.epoca;return setTimeout(()=>{if(ep===A.epoca)fn()},ms)}
+G.BANCO.dopo=dopo;G.BANCO.A=A;
+
+/* SCENA: a sinistra la colonna (numero | primo), a destra N = potenze. */
+const tx=(x,y,v,fs,c,st)=>`<text x="${x}" y="${y}" font-size="${fs}" style="fill:${c||'#26332E'}${st?';'+st:''}">${v}</text>`;
+function scena(s,L){const e=s.expr,f=s.finito?null:e.fasi[s.fase],H=46,cx=230,y0=60,Cb=DIR.colonna;let o='';
+ s.col.forEach((r,i)=>{const y=y0+i*H;o+=tx(cx-60,y,r.n,34);
+  if(r.p!=null)o+=tx(cx+50,y,r.p,32,f==='potenze'&&r.p===baseAttuale(s)?DIR.potenze:Cb);else if(f==='colonna')o+=`<rect x="${cx+16}" y="${y-22}" width="68" height="44" rx="12" fill="${TINT.colonna}" stroke="${Cb}" stroke-width="3"/>`+tx(cx+50,y,'?',24,Cb)});
+ const last=s.col[s.col.length-1],yn=y0+s.col.length*H;let fondo=yn-H;
+ if(last.q===1){o+=tx(cx-60,yn,1,34);fondo=yn}
+ else if(last.p!=null&&f==='colonna'){o+=`<rect x="${cx-110}" y="${yn-23}" width="100" height="46" rx="12" fill="#fff" stroke="#26332E" stroke-width="3"/>`+tx(cx-60,yn,s.input||'?',28,s.input?null:'#8A8F8B');fondo=yn}
+ o+=`<line x1="${cx}" y1="${y0-26}" x2="${cx}" y2="${fondo+26}" stroke="#26332E" stroke-width="3.5"/>`;
+ /* potenze */
+ if(s.fase>=1||s.finito){const Bs=e.basi,yp=Math.max(200,y0+30),pc=s.finito?null:baseAttuale(s),fs=40,cw=24;let x=370;
+  const lw=t=>String(t).split('').reduce((a,ch)=>a+(/\d/.test(ch)?.58:ch===' '?.3:.66)*fs,0),seg=(t,c)=>{o+=`<text x="${x}" y="${yp}" font-size="${fs}" style="fill:${c||'#26332E'};text-anchor:start">${t}</text>`;x+=lw(t)+10};
+  seg(e.N+' =');x+=6;
+  Bs.forEach((p,i)=>{if(i){seg('×');}const att=p===pc;seg(p,att?DIR.potenze:null);x-=8;
+   const v=s.esp[p];if(v!=null)o+=`<text x="${x+10}" y="${yp-24}" font-size="24" style="fill:${DIR.potenze}">${v}</text>`;
+   else o+=`<rect x="${x-4}" y="${yp-46}" width="28" height="30" rx="7" fill="${att?TINT.potenze:'#fff'}" stroke="${att?DIR.potenze:'#8A8F8B'}" stroke-width="${att?3:2}"${att?'':' stroke-dasharray="4 3"'}/>`;
+   x+=34});
+  if(s.finito)o+=`<text x="370" y="${yp+60}" font-size="22" style="fill:#5B635E;font-weight:400;text-anchor:start">= ${Bs.flatMap(p=>Array(e.f[p]).fill(p)).join(' × ')}</text>`;}
+ const Ht=Math.max(400,y0+(s.col.length+1)*H+10);
+ return`<svg viewBox="70 0 720 ${Ht}" preserveAspectRatio="xMidYMid meet" role="group" aria-label="${e.N}">${o}</svg>`}
+
+const tastierino=L=>`<div class="grid4">${[1,2,3,4,5,6,7,8,9,0].map(k=>`<button class="k" data-a="tasto" data-v="${k}">${k}</button>`).join('')}<button class="k" data-a="tasto" data-v="canc" aria-label="${L.canc}">⌫</button><button class="k" style="background:var(--main)" data-a="ok">${L.okk}</button></div>`;
+function pannello(s,L){const e=s.expr;
+ if(s.finito){const su=A.serie>=CONFIG.serieSuggerimento&&A.livello<3;
+  return`<h2>${L.finePan}</h2><p style="font-size:26px;font-weight:700;color:${DIR.potenze}">${e.N} = ${potStr(e.f)}</p>${su?`<button class="wide" data-a="livello" data-v="${A.livello+1}">${L.suLiv(A.livello+1)}</button>`:''}${completati()>=CONFIG.minEsercizi&&!A.chiusa?`<button class="wide" data-a="fine">${L.chiudi}</button>`:''}`}
+ const f=e.fasi[s.fase];
+ if(f==='colonna'){const r=rigaAttuale(s);
+  if(r.p==null)return`<div class="grid3">${CONFIG.fattori.map(p=>`<button class="k" data-a="scegli" data-v="${p}">${p}</button>`).join('')}</div><div class="box" style="font-size:14px;line-height:1.4"><b>${L.criteri}</b><br>${L.crit.map((t,i)=>`<b style="color:${DIR.colonna}">÷ ${[2,3,5][i]}</b> ${t}`).join('<br>')}</div>`;
+  return`<div class="disp"><span>${r.n} <span style="color:${DIR.colonna}">÷</span> ${r.p} = <span style="color:${DIR.colonna}">${s.input||'?'}</span></span></div>${tastierino(L)}`}
+ const p=baseAttuale(s);
+ return`<h2>${L.quante(p)}</h2><div class="grid3">${[1,2,3,4,5,6,7,8,9].map(v=>`<button class="k" data-a="esp" data-v="${v}">${v}</button>`).join('')}</div><p style="font-size:14px;color:var(--mut)">${L.contaP}</p>`}
+
+function overlay(L){const u=A.ui;
+ if(u.ov==='sigla')return`<div class="ov"><div class="card" role="dialog" aria-label="${L.scegliSigla}"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h2>${L.scegliSigla}</h2>${lingua()}</div><p>${L.inizia}</p><div class="sig">${CONFIG.sigle.map(x=>`<button class="wide" data-a="sigla" data-v="${x}"><b>${x}</b></button>`).join('')}</div></div></div>`;
+ if(u.ov==='ripasso')return`<div class="ov"><div class="card" role="dialog" aria-label="${L.ripasso}"><h2>${L.ripasso}</h2><ol class="rip" style="margin:0;padding-left:22px">${L.rip.map(t=>`<li>${t}</li>`).join('')}</ol><button class="bt main" style="margin:0" data-a="chiudiOv">${L.chiudiX}</button></div></div>`;
+ if(u.ov==='fine'){const n=completati(),p=A.reg.esercizi.filter(e=>e.esito==='primo_tentativo').length;
+  return`<div class="ov"><div class="card" role="dialog" aria-label="${L.fineTit}">${IC.ok}<h2>${L.fineTit}</h2><p>${L.fineTxt(n,p)}</p>${A.chiusa?votoFine(L):`<div class="bar"><button class="bt main" style="margin:0" data-a="chiudiSeduta">${L.vedoVoto}</button><button class="bt out" data-a="chiudiOv">${L.continuo}</button></div>`}</div></div>`}
+ return''}
+function votoFine(L){const es=A.reg.esercizi,p=es.filter(e=>e.esito==='primo_tentativo').length,v=A.ricevuta.voto.valore,pos=v>=6,rip=daRipassare(es),err=es.reduce((t,e)=>t+e.errori,0);
+ return`${CONFIG.voto.mostra?`<div style="font-size:14px;color:var(--mut)">${L.votoTit}</div><div class="voto ${pos?'vok':'vko'}"><b>${fmtVoto(v)}</b><small>/10</small></div><p><b>${L.giud[giudizio(v)]}</b></p>`:''}
+  <p style="color:var(--mut);font-size:14px">${L.statT(es.length,p,err)}</p>${rip.length?`<div class="box"><b>${L.daRip}</b><br>${rip.map(r=>`${L.fasiR[r.fase]}${A.lang==='fr'?'\u00a0:':':'} ${L.errN(r.n)}`).join('<br>')}</div>`:''}
+  ${A.token?`<div><b>${L.tokTit}</b><p style="font-size:14px;color:var(--mut);margin:4px 0 8px">${L.tokIstr}</p><textarea class="tok" readonly aria-label="${L.tokTit}">${A.token}</textarea></div>`:''}
+  <div class="bar"><button class="bt main" style="margin:0" data-a="copia">${L.copia}</button>${CONFIG.urlRisultati?`<a class="bt out" href="${CONFIG.urlRisultati}" target="_blank" rel="noopener">${L.apriRis}</a>`:''}<button class="bt out" data-a="nuovaSeduta">${L.nuovaSeduta}</button></div>
+  ${A.copia?`<p style="font-size:14px;color:${A.copia==='ok'?'var(--ok)':'var(--mut)'}">${A.copia==='ok'?L.copiato:L.copiaMan}</p>`:''}${prova&&A.ricevuta?`<p style="font-size:13px">${L.ricevuta}</p><pre>${JSON.stringify(A.ricevuta,null,1)}</pre>`:''}`}
+function cassetto(L){const u=A.ui;if(!u.dr)return'';
+ const top=t=>`<div class="top"><span>${t}</span><button class="tb" data-a="dr" data-v="${u.dr}" aria-label="${L.chiudiX}">✕</button></div>`;
+ if(u.dr==='tav'){let h='<tr><th>×</th>';for(let c=1;c<=10;c++)h+=`<th>${c}</th>`;h+='</tr>';
+  for(let r=1;r<=10;r++){h+=`<tr><th>${r}</th>`;for(let c=1;c<=10;c++){const t=u.tav,k=t&&t[0]===r&&t[1]===c?'x':t&&(t[0]===r&&c<t[1]||t[1]===c&&r<t[0])?'h':'';h+=`<td class="${k}" data-a="tav" data-v="${r},${c}">${r*c}</td>`}h+='</tr>'}
+  return`<div class="dr">${top(L.tavola)}<table class="tav">${h}</table></div>`}
+ return`<div class="dr" style="width:300px">${top(L.calc)}<div class="disp" style="justify-content:flex-end;padding:0 12px">${u.calc.disp}</div><div class="ck">${['7','8','9','÷','4','5','6','×','1','2','3','−','C','0','=','+'].map(k=>`<button class="k" data-a="ck" data-v="${k}">${k}</button>`).join('')}</div></div>`}
+const lingua=()=>`<span class="seg" role="group" aria-label="Lingua / Langue">${['it','fr'].map(l=>`<button class="${A.lang===l?'on':''}" data-a="lang" data-v="${l}" aria-pressed="${A.lang===l}">${l.toUpperCase()}</button>`).join('')}</span>`;
+
+let tastiera=false;
+/* ================= CONTATORE DEGLI ESERCIZI ================= */
+/* Sempre visibile: "3 / 10" + pallini; dopo il minimo "✓ 10 fatti · ...". */
+function contatore(L,n,k){const m=CONFIG.minEsercizi;
+ if(n>=m)return`<span class="cnt ok" aria-label="${n} ${L.fatti}"><span aria-hidden="true">✓</span> <b>${n}</b> ${L.fatti} · ${L.pronto}</span>`;
+ let d='';for(let i=1;i<=m;i++)d+=`<i class="${i<=n?'f':i===k?'c':''}"></i>`;
+ return`<span class="cnt" aria-label="${L.es} ${k} ${L.di} ${m}"><span class="cn"><b>${k}</b> / ${m}</span><span class="dots" aria-hidden="true">${d}</span></span>`}
+function chip(p,L,i,e){const c=DIR[p.f],t=p.f==='colonna'?`${p.a} <b style="color:${c}">÷</b> ${p.b} = <b>${p.r}</b>`:`${p.p}<sup>${p.v}</sup>`;return`<span class="chip" style="--c:${c}"><b>${i+1}</b> ${t}</span>`}
+function render(){const L=T[A.lang],s=A.s;document.documentElement.lang=A.lang;
+ const foc=document.activeElement&&document.activeElement.getAttribute&&document.activeElement.getAttribute('data-a')?[document.activeElement.getAttribute('data-a'),document.activeElement.getAttribute('data-id')||document.activeElement.getAttribute('data-v')||'']:null;
+ if(!s){root.innerHTML=`<div class="hd"><h1>${L.titolo}</h1></div>`+overlay(L);return}
+ const fasi=s.expr.fasi,fase=fasi[s.fase],n=completati(),k=n+(s.finito?0:1);
+ const fb=s.fb,fbt=fb?fb.tipo:'',fresh=A.fresh&&fb?' fresh':'',scF=A.fresh&&fb?(fbt==='ok'?' fresh-ok':fbt==='err'?' fresh-err':''):'';
+ const e_=s.expr,r_=rigaAttuale(s),insK=s.finito?L.ins.fine:fase==='colonna'?(r_.p==null?L.ins.col(r_.n):L.ins.colQ(r_.n,r_.p)):L.ins.pot(baseAttuale(s));
+ const chips=s.passi.map((p,i)=>chip(p,L,i,s.expr)).join('');
+ root.innerHTML=`<div class="hd"><div><div class="tit"><h1>${L.titolo}</h1>${contatore(L,n,k)}</div><div class="sub"><span>${L.sigla}: <b>${A.sigla}</b></span></div></div>
+ <div class="tools">${MODI.length>1?`<span class="seg" role="group" aria-label="modo">${MODI.map(m=>`<button class="${A.modo===m?'on':''}" data-a="modo" data-v="${m}" aria-pressed="${A.modo===m}" style="padding:0 10px">${L.modi[m]}</button>`).join('')}</span>`:''}<span class="seg" role="group" aria-label="${L.liv}"><span>${L.liv}</span>${[1,2,3].map(v=>`<button class="${A.livello===v?'on':''}" data-a="livello" data-v="${v}" aria-pressed="${A.livello===v}">${v}</button>`).join('')}</span>
+ <button class="tb${A.ui.dr==='tav'?' on':''}" data-a="dr" data-v="tav" aria-label="${L.tavola}">${IC.tav}<span class="lb">${L.tavola}</span></button><button class="tb${A.ui.dr==='calc'?' on':''}" data-a="dr" data-v="calc" aria-label="${L.calc}">${IC.calc}<span class="lb">${L.calc}</span></button><button class="tb" data-a="ripasso" aria-label="${L.ripasso}">${IC.libro}<span class="lb">${L.ripasso}</span></button>${lingua()}</div></div>
+ <div class="phs">${fasi.map((f,i)=>`<div class="ph${!s.finito&&i===s.fase?' on':''}${i<s.fase||s.finito?' done':''}" style="--c:${DIR[f]};--t:${TINT[f]}"><span>${i+1}</span><span class="lb">· ${L.fasi[s.expr.modo][f]}</span>${!s.finito&&i===s.fase?`<small>${L.adesso}</small>`:i<s.fase||s.finito?`<small>✓ ${L.fatto}</small>`:''}</div>`).join('')}</div>
+ <div class="ins">${insK}</div>
+ <div class="mid"><div class="scn${scF}">${scena(s,L)}</div><div class="pan" style="--c:${s.finito?DIR.potenze:DIR[fase]}">${pannello(s,L)}</div></div>
+ <div class="fb ${fbt}${fresh}" role="status" aria-live="polite">${fb?`${fbt==='ok'?IC.ok:fbt==='err'?IC.ko:fbt==='prova'?IC.prova:fbt==='aiuto'?IC.help:''}<span>${fbt==='err'?`<b>${L.sbagliato}.</b> `:fbt==='prova'?`<b>${L.provaL}.</b> `:fbt==='aiuto'?`<b>${L.aiutoL}:</b> `:''}${testoFeedback(fb,A.lang)}</span>`:L.fbVuoto}</div>
+ <div class="qd"><b class="t">${L.passi}</b><div class="chips">${chips||`<span style="color:var(--mut);font-size:15px">${L.passiVuoto}</span>`}</div></div>
+ <div class="bar"><button class="bt sec" data-a="annulla">${IC.undo}${L.indietro}</button><button class="bt help" data-a="aiuto">${IC.help}${L.aiuto}</button>${s.finito?`<button class="bt main" data-a="nuovo">${L.nuovo}${IC.av}</button>`:`<button class="bt out" data-a="nuovo">${L.nuovo}</button>`}</div>`+cassetto(L)+overlay(L);
+ A.fresh=false;
+ if(foc&&tastiera){const el=[...root.querySelectorAll(`[data-a="${foc[0]}"]`)].find(e=>(e.getAttribute('data-id')||e.getAttribute('data-v')||'')===foc[1]);if(el)try{el.focus({preventScroll:true})}catch(e){}}}
+
+function chiudiEsercizio(completato){const s=A.s;if(!s||s.registrato)return;if(!completato&&!(s.stat.mosse||s.stat.errori||s.stat.aiuti))return;
+ s.registrato=true;registraEsercizio(A.reg,s,completato);A.serie=completato&&!s.stat.errori?A.serie+1:0}
+function nuovoEsercizio(){chiudiEsercizio(false);A.epoca++;A.s=nuovoStato(P,A.livello,rng,A.epoca,P.genera(A.livello,rng,A.modo))}
+function azione(az){A.s=riduci(P,A.s,az);A.fresh=true;
+ if(A.s.finito&&!A.s.registrato){chiudiEsercizio(true);if(completati()>=CONFIG.minEsercizi&&!A.avvisoFine){A.avvisoFine=true;A.ui.ov='fine'}}}
+function calcolatrice(k){const c=A.ui.calc,f=(a,o,b)=>o==='+'?a+b:o==='−'?a-b:o==='×'?a*b:b===0?NaN:a/b,mostra=v=>isFinite(v)?String(Math.round(v*1e6)/1e6):'—';
+ if(k==='C'){A.ui.calc={acc:null,op:null,cur:'',disp:'0'};return}
+ if(/\d/.test(k)){if(c.cur.length<9)c.cur=(c.cur==='0'?'':c.cur)+k;c.disp=c.cur;return}
+ const v=c.cur===''?null:+c.cur;
+ if(c.op&&v!=null&&c.acc!=null)c.acc=f(c.acc,c.op,v);else if(v!=null)c.acc=v;
+ c.cur='';c.op=k==='='?null:k;c.disp=c.acc==null?'0':mostra(c.acc)}
+function gestisci(el){const a=el.getAttribute('data-a'),v=el.getAttribute('data-v'),u=A.ui;
+ switch(a){
+  case'sigla':A.sigla=v;A.token=null;A.copia='';A.reg=nuovoRegistro(v,A.lang,adesso());A.serie=0;A.avvisoFine=false;A.chiusa=false;A.ricevuta=null;A.s=null;nuovoEsercizio();u.ov=null;break;
+  case'lang':A.lang=v;if(A.reg)A.reg.lingua=v;ricorda();break;
+  case'livello':A.livello=+v;A.serie=0;ricorda();nuovoEsercizio();break;
+  case'dr':u.dr=u.dr===v?null:v;break;
+  case'tav':u.tav=v.split(',').map(Number);break;
+  case'ck':calcolatrice(v);break;
+  case'ripasso':u.ov='ripasso';break;
+  case'chiudiOv':u.ov=null;break;
+  case'fine':u.ov='fine';break;
+  case'chiudiSeduta':chiudiEsercizio(false);A.reg.fine=adesso();A.ricevuta=costruisciRicevuta(A.reg);A.chiusa=true;A.copia='';
+   Consegna.deposita(A.ricevuta).then(r=>{A.token=r.codice;render()});return;
+  case'copia':try{if(navigator.clipboard&&G.isSecureContext){navigator.clipboard.writeText(A.token).then(()=>{A.copia='ok';render()},copiaManuale);return}}catch(e){}copiaManuale();return;
+  case'nuovaSeduta':A.s=null;A.sigla=null;A.reg=null;u.ov='sigla';u.dr=null;break;
+  case'nuovo':nuovoEsercizio();break;
+  case'scegli':azione({t:'scegli',v:+v});break;
+  case'esp':azione({t:'esp',v:+v});break;
+  case'dividi':azione({t:'dividi',d:+v});break;
+  case'tasto':azione({t:'tasto',k:v});break;
+  case'op':azione({t:'op',v});break;
+  case'modo':if(!MODI.includes(v))break;A.modo=v;A.serie=0;ricorda();nuovoEsercizio();break;
+  default:azione({t:a})}
+ render()}
+root.addEventListener('pointerdown',()=>{tastiera=false});root.addEventListener('keydown',()=>{tastiera=true},true);
+function copiaManuale(){let ok=false;const t=root.querySelector('.tok');try{t.focus();t.select();t.setSelectionRange(0,99999);ok=document.execCommand('copy')}catch(e){}A.copia=ok?'ok':'man';render()}
+root.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(el&&root.contains(el))gestisci(el)});
+root.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('g[data-a]')){e.preventDefault();gestisci(e.target)}});
+render();
+})(typeof window!=='undefined'?window:globalThis);
+</script></body></html>
