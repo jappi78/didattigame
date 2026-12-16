@@ -73,7 +73,7 @@ input.pin{height:46px;border:1px solid var(--line);border-radius:12px;padding:0 
 <script>
 (function(G){'use strict';
 /* ================= DATI DELL'APP ================= */
-const APP_ID='risultati',VERSIONE='2.0.4';   /* 2.0.0: missioni e collezione, voci mcm, moltiplicazione, divisione, app sconosciute accettate */   /* questa app non invia report: legge i codici delle altre */
+const APP_ID='risultati',VERSIONE='2.0.5';   /* 2.0.0: missioni e collezione, voci mcm, moltiplicazione, divisione, app sconosciute accettate */   /* questa app non invia report: legge i codici delle altre */
 /* ================= CONFIGURAZIONE ================= */
 const CONFIG={
  chiave:'didattigame-risultati-v1',  /* uguale nelle app che producono i codici */
@@ -111,10 +111,10 @@ const APPS={
   codici:['COLORE_SBAGLIATO','NUM_SBAGLIATO','DEN_SBAGLIATO','NON_ANCORA','RISPOSTA_SBAGLIATA','RIDUCI_NON_FINITA'],
   fase:['colora','leggi','leggi','trasforma','leggi','riduci'],
   fasi:{it:{trasforma:'Trasformare fino al numero giusto',colora:'Colorare la stessa quantità',leggi:'Leggere il numero che manca',riduci:'Ridurre fino ai minimi termini'},fr:{trasforma:'Transformer jusqu’au bon nombre',colora:'Colorier la même quantité',leggi:'Lire le nombre qui manque',riduci:'Simplifier au maximum'}}},
- 'mcm':{titolo:{it:'Minimo comune multiplo',fr:'Plus petit commun multiple'},breve:{it:'mcm',fr:'ppcm'},
-  codici:['MCM_PRODOTTO','MCM_MCD','MCM_SOMMA','MCM_NON_MINIMO','MCM_MASSIMO','MCM_NON_COMUNE','LISTA_MULTIPLO_SBAGLIATO','LISTA_NON_STA','LISTA_STA_INVECE','FATT_NON_PRIMO','FATT_NON_DIVIDE','FATT_QUOZIENTE','FATT_ESPONENTE','FATT_ESP_MINORE','FATT_DIMENTICA_NON_COMUNE','FATT_DIMENTICA_COMUNE','FATT_PRODOTTO','FUORI_ORDINE','MAZZETTO_SBAGLIATO','LATO_DIVISORI','SCEGLI_GRANDE','TABELLINA_ALTRA'],
-  fase:['mazzetti','mazzetti','lista','mazzetti','lista','mazzetti','lista','lista','lista','scomposizione','scomposizione','scomposizione','potenze','regola','regola','regola','calcolo',null,null,null,null,null],
-  fasi:{it:{mazzetti:'I mazzetti',lista:'La tavola pitagorica',scomposizione:'La scomposizione',potenze:'Le potenze',regola:'La regola dei fattori',calcolo:'Il calcolo finale'},fr:{mazzetti:'Les paquets',lista:'La table de Pythagore',scomposizione:'La décomposition',potenze:'Les puissances',regola:'La règle des facteurs',calcolo:'Le calcul final'}}}
+ 'mcm':{titolo:{it:'mcm e MCD',fr:'PPCM et PGCD'},breve:{it:'mcm',fr:'ppcm'},
+  codici:['MCM_PRODOTTO','MCM_MCD','MCM_SOMMA','MCM_NON_MINIMO','MCM_MASSIMO','MCM_NON_COMUNE','LISTA_MULTIPLO_SBAGLIATO','LISTA_NON_STA','LISTA_STA_INVECE','FATT_NON_PRIMO','FATT_NON_DIVIDE','FATT_QUOZIENTE','FATT_ESPONENTE','FATT_ESP_MINORE','FATT_DIMENTICA_NON_COMUNE','FATT_DIMENTICA_COMUNE','FATT_PRODOTTO','FUORI_ORDINE','MAZZETTO_SBAGLIATO','LATO_DIVISORI','SCEGLI_GRANDE','TABELLINA_ALTRA','MCD_NON_COMUNE','MCD_ESP_MAGGIORE','MCD_DIMENTICA_COMUNE'],
+  fase:['mazzetti','mazzetti','lista','mazzetti','lista','mazzetti','lista','lista','lista','scomposizione','scomposizione','scomposizione','potenze','regola','regola','regola','calcolo',null,null,null,null,null,'mcd','mcd','mcd'],
+  fasi:{it:{mazzetti:'I mazzetti',lista:'La tavola pitagorica',scomposizione:'La scomposizione',potenze:'Le potenze',regola:'La regola dei fattori',calcolo:'Il calcolo finale',mcd:'Il MCD'},fr:{mazzetti:'Les paquets',lista:'La table de Pythagore',scomposizione:'La décomposition',potenze:'Les puissances',regola:'La règle des facteurs',calcolo:'Le calcul final',mcd:'Le PGCD'}}}
 };
 /* Un'app non ancora in elenco funziona lo stesso: il codice viene accettato e conta per le missioni (col suo nome "a"); mancano solo titolo e nomi degli errori. */
 const nomeApp=(a,l,breve)=>{const ap=APPS[a];return ap?(breve&&ap.breve?ap.breve[l]:ap.titolo[l]):String(a).replace(/[-_]/g,' ').replace(/^./,c=>c.toUpperCase())};
