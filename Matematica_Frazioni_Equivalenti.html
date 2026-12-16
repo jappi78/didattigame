@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frazioni equivalenti</title>
+<style>
+:root{--bg:#FBF7EE;--box:#F3E1DE;--ink:#26332E;--tit:#3F6B53;--main:#F0C75E;--sec:#A9C4A5;--help:#C98B8B;--ok:#2F7D52;--okbg:#DCEFD8;--ko:#A8403F;--kobg:#FADBC5;--line:#B9B2A0;--mut:#5B635E}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg)}
+body{color:var(--ink);font:17px/1.35 Verdana,Arial,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+g[tabindex]:focus{outline:none}
+button:focus-visible,[tabindex]:focus-visible{outline:3px solid #1D4ED8;outline-offset:2px}
+#app{position:relative;height:100vh;height:100dvh;min-height:520px;max-width:1180px;margin:0 auto;padding:10px 14px;display:flex;flex-direction:column;gap:8px;overflow:hidden}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.hd h1{margin:0;font-size:20px;color:var(--tit)}
+.sub{display:flex;align-items:center;gap:8px;font-size:14px;flex-wrap:wrap}
+.tit{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.cnt{display:inline-flex;align-items:center;gap:8px;min-height:28px;padding:2px 11px;border:1.5px solid var(--line);border-radius:15px;background:#fff;font-size:15px;color:var(--ink);white-space:nowrap;font-weight:400}.cnt b{font-size:17px}.cnt.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok)}.cnt .dots{display:flex;gap:3px}.cnt .dots i{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--mut);box-sizing:border-box}.cnt .dots i.f{background:var(--tit);border-color:var(--tit)}.cnt .dots i.c{border:3px solid var(--ink)}
+.tools{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.tb{height:46px;min-width:46px;padding:0 12px;font-size:15px;border-radius:10px;border:2px solid var(--tit);background:var(--bg);display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.tb.on{background:var(--tit);color:#fff;font-weight:700}
+.seg{display:inline-flex;align-items:center;border:2px solid var(--tit);border-radius:10px;overflow:hidden;height:46px}
+.seg span{padding:0 8px;font-size:14px}
+.seg button{height:100%;min-width:42px;border:0;background:var(--bg);font-size:16px}
+.seg button.on{background:var(--tit);color:#fff;font-weight:700}
+.phs{display:flex;gap:8px}
+.ph{flex:1;min-height:42px;display:flex;align-items:center;gap:8px;padding:0 12px;border-radius:10px;border:2px solid #C9C2B0;color:var(--mut);font-size:16px}
+.ph.on{border:3px solid var(--c);background:var(--t);color:var(--c);font-weight:700}
+.ph.done{border-style:dashed}
+.ph small{margin-left:auto;font-size:12px}
+.ins{min-height:30px;font-size:18px;font-weight:700}
+.mid{flex:1;min-height:0;display:flex;gap:10px}
+.scn{flex:1;min-width:0;border-radius:16px;border:3px solid #E3D3CF;background:#FFFDF8;display:flex}
+.scn svg{width:100%;height:100%;display:block}
+.pan{width:290px;border-radius:16px;border:3px solid var(--c,#E3D3CF);background:var(--box);padding:12px;display:flex;flex-direction:column;gap:8px;overflow:auto}
+.pan h2{margin:0;font-size:18px;line-height:1.3}
+.pan p{margin:0;font-size:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.k{min-height:46px;font-size:24px;font-weight:700;border-radius:10px;border:2px solid var(--ink);background:var(--bg)}
+.wide{min-height:46px;padding:4px 10px;font-size:16px;border-radius:10px;border:2px solid var(--ink);background:var(--bg)}
+.lnk{min-height:40px;border:0;background:none;text-decoration:underline;font-size:15px}
+.disp{min-height:50px;border-radius:10px;border:2px solid var(--ink);background:#fff;font-size:26px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px}
+.fb{min-height:56px;border-radius:10px;border:2px dashed var(--line);display:flex;align-items:center;gap:10px;padding:4px 12px;font-size:16px;color:var(--mut)}
+.fb svg{flex:none}
+.fb.ok{border:3px solid var(--ok);background:var(--okbg);color:#1F5A3A}
+.fb.err{border:3px solid var(--ko);background:var(--kobg);color:#7A2726}
+.fb.aiuto{border:3px solid var(--help);background:#F6E6E6;color:#5E2F2F}
+.fb.info{border:2px solid var(--line);color:var(--ink)}
+.qd{height:84px;border-radius:12px;background:var(--box);padding:6px 10px;display:flex;gap:10px;overflow:auto}
+.qd b.t{flex:none;width:76px;font-size:14px;color:var(--tit);line-height:1.2;padding-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:5px 8px;align-content:flex-start}
+.chip{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 10px;border-radius:8px;background:var(--bg);border:2px solid var(--c);font-size:15px;white-space:nowrap}
+.bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.bt{min-height:50px;padding:0 16px;font-size:16px;border-radius:12px;border:0;display:inline-flex;align-items:center;gap:8px}
+.bt.sec{background:var(--sec)}.bt.help{background:var(--help)}.bt.out{background:var(--bg);border:2px solid var(--tit)}
+.bt.main{background:var(--main);font-weight:700;margin-left:auto}
+.ink{fill:var(--ink)}
+svg text{font-family:Verdana,Arial,sans-serif;font-weight:700;text-anchor:middle;dominant-baseline:central;fill:var(--ink)}
+.cl{cursor:pointer}.cl rect{fill:var(--bg);stroke:var(--line);stroke-width:2;stroke-dasharray:6 5}
+.cl.sel rect{fill:var(--t);stroke:var(--c);stroke-width:5;stroke-dasharray:none}.cl.sel text{fill:var(--c)}
+.cl.hot rect{stroke:var(--c);stroke-width:3}
+.cl.off{cursor:default}.cl.off rect{fill:none;stroke:none}
+.old{fill:#7A827D}
+.ov{position:absolute;inset:0;background:rgba(38,51,46,.45);display:flex;align-items:center;justify-content:center;padding:12px;z-index:5}
+.card{background:var(--bg);border-radius:16px;border:3px solid var(--tit);padding:18px;max-width:640px;width:100%;max-height:100%;overflow:auto;display:flex;flex-direction:column;gap:12px}
+.card h2{margin:0;color:var(--tit);font-size:22px}
+.card p{margin:0}
+.sig{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
+.dr{position:absolute;top:66px;right:14px;width:400px;max-width:calc(100% - 28px);background:var(--bg);border:3px solid var(--tit);border-radius:16px;padding:10px;z-index:4;display:flex;flex-direction:column;gap:8px}
+.dr .top{display:flex;align-items:center;justify-content:space-between;font-weight:700;color:var(--tit)}
+.tav{border-collapse:collapse;width:100%;table-layout:fixed}
+.tav td,.tav th{height:32px;text-align:center;font-size:15px;border:1px solid #D8CFBB;padding:0}
+.tav th{background:var(--sec)}.tav td.h{background:#FBE9B4}.tav td.x{background:var(--main);font-weight:700}
+.tav td{cursor:pointer}
+.ck{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+/* voto e codice DG2 */
+.voto{display:flex;align-items:baseline;gap:10px;font-weight:700}
+.voto b{font-size:64px;line-height:1}.voto small{font-size:20px;color:var(--mut)}
+.vok{color:var(--ok)}.vko{color:var(--ko)}
+.box{border-radius:14px;background:#fff;padding:12px 14px;font-size:14px;line-height:1.5}
+.tok{width:100%;min-height:74px;resize:none;border:1px solid var(--line);border-radius:10px;padding:8px;font:12px/1.4 Menlo,Consolas,monospace;color:var(--ink);background:#fff;word-break:break-all}
+a.bt{color:inherit;text-decoration:none}
+pre{margin:0;max-height:220px;overflow:auto;background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px;font-size:12px}
+.rip li{margin-bottom:8px}
+@keyframes pop{0%{transform:scale(.92)}45%{transform:scale(1.04)}100%{transform:scale(1)}}
+@keyframes shk{20%{transform:translateX(-10px)}40%{transform:translateX(9px)}60%{transform:translateX(-6px)}80%{transform:translateX(4px)}}
+@keyframes okf{0%,60%{border-color:var(--ok);background:var(--okbg)}}
+@keyframes kof{0%,60%{border-color:var(--ko);background:var(--kobg)}}
+.fb.fresh{animation:pop .5s ease-out 1}
+.scn.fresh-ok{animation:okf .9s ease-out 1}
+.scn.fresh-err{animation:kof .9s ease-out 1,shk .45s ease-out 1}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:940px){.tb .lb{display:none}.hd h1{font-size:18px}.ph{font-size:14px;padding:0 8px}.pan{width:250px}}
+
+@media(max-height:680px) and (min-width:721px){.qd{height:46px}.fb{min-height:46px;font-size:15px}.ph{min-height:36px}.ph small{display:none}.ins{font-size:16px;min-height:24px}.pan{padding:8px;gap:6px}.pan h2{font-size:16px}.k{min-height:36px;font-size:20px}.wide{min-height:38px;font-size:15px}.lnk{min-height:30px}.disp{min-height:38px;font-size:22px}.bt{min-height:44px}.tb,.seg{height:42px}}
+@media(max-width:720px){#app{height:auto;min-height:0;overflow:visible}.mid{flex-direction:column}.scn{height:66vw;min-height:230px;flex:none}.pan{width:auto}.ph:not(.on) .lb{display:none}.ph:not(.on){flex:none}.ph{min-width:0;padding:4px 8px;line-height:1.15}.ph small{display:none}.qd{height:auto;min-height:60px}.dr{top:8px;right:8px;max-width:calc(100% - 16px)}.bt.main{margin-left:0}}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.opsd{display:grid;grid-template-columns:1fr 1fr 1.7fr;gap:7px}.opsd .disp{min-height:46px}.ops{display:grid;grid-template-columns:1fr 1fr;gap:7px}.k.on{background:var(--tit);color:#fff;border-color:var(--tit)}
+.fb.prova{border:3px solid var(--ko);background:#FBEDE4;color:#7A2726}
+.pz{cursor:pointer}.pz:focus-visible{outline:none;stroke:#1D4ED8;stroke-width:3}
+@keyframes entra{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+@keyframes taglio{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.nw{animation:entra .45s ease-out}.tg{transform-box:fill-box;transform-origin:center;animation:taglio .5s ease-out .25s both}
+@media(max-height:680px) and (min-width:721px){.pan>p.da{display:none}.ops .k{min-height:32px;font-size:18px}.grid4,.ops,.opsd{gap:5px}.opsd .disp{min-height:36px;font-size:22px}.opsd .k{min-height:36px}}
+@media(max-width:940px){.seg button{min-width:36px}}
+</style></head><body><div id="app"></div>
+<script>
+(function(G){'use strict';
+/* ============ DATI DELL'APP ============ */
+const APP_ID='frazioni-equivalenti',VERSIONE='1.0.0';
+/* ============ CONFIGURAZIONE (l'educatore può cambiare questi valori) ============ */
+const CONFIG={
+ app:'frazioni-equivalenti',appId:APP_ID,versione:VERSIONE,
+ minEsercizi:10,          /* esercizi minimi per chiudere la seduta */
+ modoProva:false,         /* true: alla fine mostra la ricevuta (solo per l'educatore) */
+ serieSuggerimento:3,     /* esercizi giusti di fila prima di proporre il livello dopo */
+ maxRighe:4,              /* frazione di partenza + 3 trasformazioni */
+ maxRigheRiduci:6,        /* nel gioco Riduci servono più divisioni (es. 126/252 con i numeri primi) */
+ maxPezzi:120,            /* oltre, i pezzi della barra sono troppo piccoli */
+ sigle:['A01','A02','A03','A04','A05','A06','A07','A08','A09','A10','A11','A12','A13','A14','A15','A16','A17','A18','A19'],
+ voto:{mostra:true,pesoErrore:0.15,pesoAiuto:0.05,minimoCompletato:0.4,min:4,max:10},
+ chiaveRisultati:'didattigame-risultati-v1', /* uguale nell'app Risultati */
+ urlRisultati:'Matematica_Risultati.html'    /* stessa cartella; '' per nascondere il pulsante */
+};
+
+/* ============ 1. MODEL: stato puro e serializzabile ============ */
+/* Due modi. Laboratorio: trasformo liberamente la frazione, poi verifico colorando la barra.
+   Completa: arrivo per tentativi a ?/9 (o 2/?) e scrivo il numero che manca. Le righe sono la catena di frazioni equivalenti. */
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+function rngSeme(s){return function(){s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function esercizio(modo,a,b,extra,meta){return Object.assign({modo,start:{n:a,d:b},fasi:modo==='lab'?['trasforma','colora']:modo==='completa'?['trasforma','scrivi']:['riduci']},extra||{},meta||{})}
+function nuovoStato(P,livello,rng,epoca,expr){expr=expr||P.genera(livello,rng,'lab');
+ return{epoca:epoca||0,argomento:P.id,livello,expr,fase:0,rows:[{n:expr.start.n,d:expr.start.d}],op:expr.modo==='riduci'?'÷':null,input:'',prova:null,col:0,ris:null,passi:[],storia:[],fb:null,finito:false,aiutoLiv:0,
+  stat:{errori:0,codici:[],esplorazioni:0,aiuti:0,annulla:0,mosse:0}}}
+const ultima=s=>s.rows[s.rows.length-1];
+const nota=e=>e.manca==='n'?'d':'n'; /* nel modo Completa: il numero che conosco dell'obiettivo */
+
+/* ============ MOTORE: una sola funzione pura ============ */
+function riduci(P,s0,az){const s=JSON.parse(JSON.stringify(s0));s.fb=null;s.prova=null;
+ const e=s.expr,fase=e.fasi[s.fase];
+ const fb=(tipo,codice,dati)=>{s.fb={tipo,codice,dati:dati||{}};return s};
+ const err=(codice,dati)=>{s.stat.errori++;s.stat.codici.push(codice);return fb('err',codice,dati)};
+ const salva=()=>{s.storia.push(JSON.stringify({fase:s0.fase,rows:s0.rows,col:s0.col,passi:s0.passi}));s.stat.mosse++;s.aiutoLiv=0};
+ const tasto=max=>{if(az.k==='canc')s.input=s.input.slice(0,-1);else if(s.input.length<max)s.input+=String(az.k);return s};
+ if(s.finito){if(az.t==='annulla'||az.t==='aiuto')return fb('info','GIA_FINITO');s.fb=s0.fb;return s}
+ if(az.t==='annulla'){if(!s.storia.length)return fb('info','NIENTE_DA_ANNULLARE');
+  Object.assign(s,JSON.parse(s.storia.pop()));s.input='';s.aiutoLiv=0;s.stat.annulla++;return fb('info','ANNULLATO')}
+ if(az.t==='aiuto'){s.stat.aiuti++;s.aiutoLiv=Math.min(3,s.aiutoLiv+1);return fb('aiuto','AIUTO',P.aiuto(s,s.aiutoLiv))}
+ if(fase==='trasforma'||fase==='riduci'){const u=ultima(s);
+  if(az.t==='op'){s.op=az.v;return s}
+  if(az.t==='tasto')return tasto(2);
+  if(az.t==='ok'){if(!s.op)return fb('info','SCEGLI_OP');if(s.input==='')return fb('info','SCRIVI_NUMERO');const k=+s.input;s.input='';
+   if(k<2)return fb('info','NUMERO_PICCOLO');
+   if(s.rows.length>=(e.modo==='riduci'?CONFIG.maxRigheRiduci:CONFIG.maxRighe))return fb('info',e.modo==='riduci'?'TROPPE_RIGHE_R':'TROPPE_RIGHE');
+   if(s.op==='×'){if(u.d*k>CONFIG.maxPezzi){s.stat.esplorazioni++;return fb('info','TROPPI_PEZZI',{d:u.d,k,max:Math.floor(CONFIG.maxPezzi/u.d)})}
+    salva();s.rows.push({n:u.n*k,d:u.d*k,op:'×',k});s.passi.push({op:'×',k,n:u.n,d:u.d,rn:u.n*k,rd:u.d*k});return fb('ok','MOLTIPLICATO',{n:u.n,d:u.d,k,rn:u.n*k,rd:u.d*k})}
+   if(u.n%k||u.d%k){s.stat.esplorazioni++;s.prova={k,n:u.n,d:u.d};return fb('prova','DIV_IMPOSSIBILE',{n:u.n,d:u.d,k,no:[u.n,u.d].filter(x=>x%k)})}
+   salva();s.rows.push({n:u.n/k,d:u.d/k,op:'÷',k});s.passi.push({op:'÷',k,n:u.n,d:u.d,rn:u.n/k,rd:u.d/k});return fb('ok','DIVISO',{n:u.n,d:u.d,k,rn:u.n/k,rd:u.d/k})}
+  if(az.t==='fineFase'){
+   if(e.modo==='riduci'){if(gcd(u.n,u.d)>1)return err('RIDUCI_NON_FINITA',{n:u.n,d:u.d});salva();s.ris=u.n;s.finito=true;return fb('ok','RIDOTTA',{a:e.start.n,b:e.start.d,n:u.n,d:u.d})}
+   if(e.modo==='lab'){if(s.rows.length<2)return fb('info','TRASFORMA_PRIMA');salva();s.fase++;s.col=0;s.op=null;return fb('info','ORA_VERIFICA')}
+   const r=nota(e);if(u[r]!==e.target[r])return err('NON_ANCORA',{ho:u[r],voglio:e.target[r],r});
+   salva();s.fase++;s.op=null;return fb('ok','ARRIVATO',{r,v:u[r]})}
+  return s}
+ if(fase==='colora'){const u=ultima(s);
+  if(az.t==='tocca'){const j=+String(az.id).slice(1);if(!(j>=0&&j<u.d))return s;s.col=s.col===j+1?j:j+1;return s}
+  if(az.t==='tasto')return tasto(3);
+  if(az.t==='ok'){if(s.input==='')return fb('info','SCRIVI_NUMERO');const n=+s.input,h=e.nascosto;
+   if(s.col!==u.n){s.input='';return err('COLORE_SBAGLIATO',{col:s.col,a:e.start.n,b:e.start.d})}
+   if(n!==u[h]){s.input='';return err(h==='n'?'NUM_SBAGLIATO':'DEN_SBAGLIATO',{n,col:s.col,d:u.d})}
+   salva();s.ris=n;s.input='';s.finito=true;return fb('ok','ESERCIZIO_FINITO',{a:e.start.n,b:e.start.d,n:u.n,d:u.d})}
+  return s}
+ if(fase==='scrivi'){const u=ultima(s),m=e.manca;
+  if(az.t==='tasto')return tasto(3);
+  if(az.t==='ok'){if(s.input==='')return fb('info','SCRIVI_NUMERO');const n=+s.input;
+   if(n!==u[m]){s.input='';return err('RISPOSTA_SBAGLIATA',{n,m,giusto:u[m]})}
+   salva();s.ris=n;s.input='';s.finito=true;return fb('ok','ESERCIZIO_FINITO',{a:e.start.n,b:e.start.d,n:u.n,d:u.d})}
+  return s}
+ return s}
+
+/* ============ 2. REGOLE DELL'ARGOMENTO (plugin): frazioni equivalenti ============ */
+const A_='frazioni.equivalenti.';
+const PLUGIN={
+ id:'frazioni.equivalenti',
+ tipologie:['laboratorio','moltiplica','dividi','due-salti','riduci','gia-ridotta','apparente'], /* solo aggiunte in fondo (codice DG2) */
+ codiciErrore:['COLORE_SBAGLIATO','NUM_SBAGLIATO','DEN_SBAGLIATO','NON_ANCORA','RISPOSTA_SBAGLIATA','RIDUCI_NON_FINITA'],
+ faseErrore:{COLORE_SBAGLIATO:'colora',NUM_SBAGLIATO:'leggi',DEN_SBAGLIATO:'leggi',NON_ANCORA:'trasforma',RISPOSTA_SBAGLIATA:'leggi',RIDUCI_NON_FINITA:'riduci'},
+ fasiRipasso:['trasforma','colora','leggi','riduci'],
+ titolo:{it:'Frazioni equivalenti',fr:'Fractions équivalentes'},
+ etichetteAbilita:[A_+'trasforma',A_+'stessa-quantita',A_+'completa-moltiplicando',A_+'completa-dividendo',A_+'riduce-poi-moltiplica',A_+'riduce-minimi-termini',A_+'riconosce-apparente'],
+ genera(livello,rng,modo){const R=(a,b)=>a+Math.floor(rng()*(b-a+1)),Pk=a=>a[R(0,a.length-1)];
+  if(modo==='riduci'){for(let t=0;t<5000;t++){let a,b,k,tip='riduci';const q=rng();
+    if(livello===1){b=R(2,6);a=R(1,b-1);k=R(2,5)}
+    else if(livello===2){if(q<.1){b=R(5,15);a=R(2,b+5);k=1;tip='gia-ridotta'}else{b=R(2,10);a=R(1,b+3);k=Pk([4,6,8,9,10,12])}}
+    else if(q<.15){b=R(7,40);a=R(2,70);k=1;tip='gia-ridotta'}else if(q<.3){b=1;a=R(2,12);k=R(4,12);tip='apparente'}else{b=R(2,12);a=R(1,b+6);k=R(6,30)}
+    if(gcd(a,b)>1||a===b&&b>1||a*k>300||b*k>300||(livello===1&&b*k>30))continue;return esercizio('riduci',a*k,b*k,{},PLUGIN.meta(tip))}
+   return esercizio('riduci',12,18,{},PLUGIN.meta('riduci'))}
+  if(modo!=='completa'){const mx=[0,12,24,36][livello]||12;let a,b,g,t=0;
+   do{b=R(2,livello===1?6:9);a=R(1,b-1);g=R(1,livello===1?2:4)}while((gcd(a,b)>1||b*g>mx)&&t++<500);
+   return esercizio('lab',a*g,b*g,{nascosto:rng()<.6?'n':'d'},PLUGIN.meta('laboratorio'))}
+  const manca=Pk(['n','d']),C=(a,b,x,y,tip)=>esercizio('completa',a,b,{target:{n:x,d:y},manca},PLUGIN.meta(tip));
+  for(let t=0;t<5000;t++){
+   if(livello===1){const b=R(2,6),a=R(1,b-1),k=R(2,5);if(gcd(a,b)>1)continue;return C(a,b,a*k,b*k,'moltiplica')}
+   if(livello===2){const b=R(2,10),a=R(1,Math.min(12,2*b)),k=R(2,6);if(gcd(a,b)>1||a===b||b*k>60||a*k>60)continue;
+    return rng()<.5?C(a,b,a*k,b*k,'moltiplica'):C(a*k,b*k,a,b,'dividi')}
+   const q=rng();
+   if(q<.4){const b=R(2,10),a=R(1,b+4),j=R(2,6),k=R(2,8);if(gcd(a,b)>1||a===b||j===k||k%j===0||j%k===0||Math.max(a,b)*Math.max(j,k)>99)continue;
+    return C(a*j,b*j,a*k,b*k,'due-salti')}
+   if(q<.7){const b=R(2,9),a=R(1,b+3),k=Pk([10,11,12,15,20,30]);if(gcd(a,b)>1||a===b||b*k>CONFIG.maxPezzi||a*k>CONFIG.maxPezzi)continue;return C(a,b,a*k,b*k,'moltiplica')}
+   const b=R(2,12),a=R(1,b+3),k=R(2,12);if(gcd(a,b)>1||a===b||b*k>CONFIG.maxPezzi||a*k>CONFIG.maxPezzi)continue;return C(a*k,b*k,a,b,'dividi')}
+  return C(2,3,6,9,'moltiplica')},
+ meta(tip){const m={laboratorio:['trasforma','stessa-quantita'],moltiplica:['trasforma','completa-moltiplicando'],dividi:['trasforma','completa-dividendo'],'due-salti':['trasforma','riduce-poi-moltiplica'],riduci:['riduce-minimi-termini'],'gia-ridotta':['riduce-minimi-termini'],apparente:['riduce-minimi-termini','riconosce-apparente']}[tip].map(x=>A_+x);
+  return{tipologia:tip,abilita:PLUGIN.etichetteAbilita.filter(x=>m.includes(x))}},
+ /* la strada più corta per il modo Completa */
+ strada(e){const r=nota(e),a=e.start[r],v=e.target[r];
+  if(v%a===0)return[['×',v/a]];if(a%v===0)return[['÷',a/v]];
+  const g=gcd(e.start.n,e.start.d),a2=a/g;return[['÷',g],v%a2===0?['×',v/a2]:['÷',a2/v]]},
+ mossaGiusta(s){if(s.finito)return[];const e=s.expr,fase=e.fasi[s.fase],u=ultima(s),num=x=>String(x).split('').map(k=>({t:'tasto',k}));
+  if(fase==='riduci'){const g=gcd(u.n,u.d);if(g===1)return[{t:'fineFase'}];let x=99;while(g%x)x--;return[...num(x),{t:'ok'}]}
+  if(fase==='trasforma'){
+   if(e.modo==='lab'){if(s.rows.length>1)return[{t:'fineFase'}];const k=u.d*2<=CONFIG.maxPezzi?2:1;return[{t:'op',v:'×'},...num(k),{t:'ok'}]}
+   const st=PLUGIN.strada(e),i=s.rows.length-1;if(i>=st.length)return[{t:'fineFase'}];return[{t:'op',v:st[i][0]},...num(st[i][1]),{t:'ok'}]}
+  if(fase==='colora')return[...(s.col!==u.n?[{t:'tocca',id:'p'+(u.n-1)}]:[]),...num(u[e.nascosto]),{t:'ok'}];
+  return[...num(u[e.manca]),{t:'ok'}]},
+ risolvi(expr){let s=nuovoStato(PLUGIN,0,null,0,JSON.parse(JSON.stringify(expr)));const out=[];let g=0;
+  while(!s.finito&&g++<60){for(const az of PLUGIN.mossaGiusta(s)){out.push(az);s=riduci(PLUGIN,s,az)}}return out},
+ aiuto(s,liv){const e=s.expr,fase=e.fasi[s.fase],u=ultima(s);
+  if(fase==='riduci'){const g=gcd(u.n,u.d);if(g===1)return{k:'RID_FATTO'};if(liv===1)return{k:'RID1',n:u.n,d:u.d};let p=2;while(g%p)p++;return{k:'RID2',n:u.n,d:u.d,p}}
+  if(fase==='trasforma'){if(e.modo==='lab')return{k:liv===1?'LAB1':'LAB2'};
+   const r=nota(e),v=e.target[r],a=u[r];
+   if(a===v)return{k:'GIA_ARRIVATO'};
+   if(liv===1)return{k:'META',r,v};
+   if(liv===2)return{k:'VERSO',a,v,piu:v>a};
+   if(v%a===0)return{k:'PROVA',op:'×',x:v/a};if(a%v===0)return{k:'PROVA',op:'÷',x:a/v};
+   return{k:'RIDUCI',g:gcd(u.n,u.d)}}
+  if(fase==='colora')return liv===1?{k:'COLORA1'}:{k:'COLORA2',h:e.nascosto,n:u.n,d:u.d};
+  return liv===1?{k:'LEGGI1'}:{k:'LEGGI2',m:e.manca,x:u[e.manca]}}
+};
+
+
+/* ============ TESTI IT / FR ============ */
+const T={
+it:{titolo:'Frazioni equivalenti',liv:'Livello',es:'Esercizio',di:'di',fatti:'fatti',pronto:'puoi chiudere',tavola:'Tavola',calc:'Calcolatrice',ripasso:'Ripasso',sigla:'Sigla',
+ modi:{lab:'Laboratorio',completa:'Completa',riduci:'Riduci'},
+ fasi:{trasforma:'Trasformo',colora:'Coloro e scrivo',scrivi:'Scrivo il numero',riduci:'Riduco ai minimi termini'},adesso:'ADESSO',fatto:'FATTO',
+ ins:{trasforma:{lab:'Moltiplica o dividi numeratore e denominatore per lo stesso numero. Prova più volte!',completa:(t,r)=>`Trasforma finché ${r==='n'?'il numeratore':'il denominatore'} non arriva a ${t}.`},riduci:'Dividi numeratore e denominatore per lo stesso numero, finché si può.',colora:'Colora i pezzi fino alla linea tratteggiata, poi scrivi il numero che manca.',scrivi:'Guarda l’ultima frazione e scrivi il numero che manca.',fine:'Esercizio finito!'},
+ obiettivo:'Devi arrivare a',sopraSotto:'numeratore e denominatore',nonRiduce:'Non si riduce più',nd:'numeratore e denominatore',applica:'Applica',verifico:'Verifico',trovato:'Ci sono arrivato!',pezzi:'pezzi',colorati:'Pezzi colorati',
+ canc:'Cancella',okk:'OK',finePan:'Hai finito questo esercizio.',valgono:'Stessa quantità, pezzi diversi!',suLiv:n=>`Prova il livello ${n}`,chiudi:'Ho finito per oggi',
+ indietro:'Indietro',aiuto:'Aiuto',nuovo:'Nuovo esercizio',
+ passi:'I miei passi',passiVuoto:'Qui restano scritte le tue trasformazioni.',fbVuoto:'Qui compare la risposta.',
+ scegliSigla:'Scegli la tua sigla',inizia:'Tocca la tua sigla per iniziare.',chiudiX:'Chiudi',
+ vedoVoto:'Vedo il mio voto',votoTit:'Il tuo voto',statT:(n,p,e)=>`${n} esercizi · ${p} al primo colpo · ${e} errori`,daRip:'Da ripassare',errN:n=>n===1?'1 errore':`${n} errori`,
+ tokTit:'Il tuo codice risultato',tokIstr:'Copialo e incollalo nell’app Risultati: serve anche per le tue missioni.',copia:'Copia il codice',copiato:'Copiato ✓',copiaMan:'Tieni premuto sul codice, scegli «Seleziona tutto» e poi «Copia».',apriRis:'Apri i Risultati',
+ giud:{g4:'Non ancora sufficiente. Non scoraggiarti: ogni esercizio ti allena. Ripassa e riprova.',g5:'Quasi sufficiente: ti manca poco. Ripassa e riprova.',g6:'Sufficiente: ce l’hai fatta!',g7:'Bene! Stai prendendo il ritmo.',g8:'Molto bene! Il metodo funziona.',g9:'Ottimo lavoro! Sei preciso.',g10:'Eccellente! Un lavoro perfetto.'},
+ fasiR:{trasforma:'Trasformare fino al numero giusto',colora:'Colorare la stessa quantità',leggi:'Leggere il numero che manca',riduci:'Ridurre fino ai minimi termini'},
+ fineTit:'Allenamento completato!',fineTxt:(n,p)=>`Hai fatto ${n} esercizi. ${p} al primo colpo. Ogni esercizio ti allena.`,continuo:'Continuo ancora',nuovaSeduta:'Nuova seduta',ricevuta:'Ricevuta (solo per l’educatore)',
+ rip:['Due frazioni sono <b>equivalenti</b> quando valgono <b>la stessa quantità</b>: puoi notare che la barra colorata arriva fino allo stesso punto.','<b>Moltiplica</b> numeratore e denominatore per lo stesso numero per ottenere frazioni equivalenti più grandi.','<b>Dividi</b> numeratore e denominatore per lo stesso numero per <b>RIDURRE</b> la frazione.','<b>LABORATORIO</b>: moltiplica o dividi a piacere e verifica da solo.','<b>COMPLETA</b>: moltiplica o dividi per arrivare al numero indicato. Hai spazio per 3 tentativi, poi devi tornare indietro.','<b>RIDUCI</b>: dividi finché non trovi più un numero che divide sia il numeratore sia il denominatore.'],
+ ok:{MOLTIPLICATO:d=>`${d.n} × ${d.k} = ${d.rn} e ${d.d} × ${d.k} = ${d.rd}. Ogni pezzo è tagliato in ${d.k}: la quantità colorata non cambia.`,
+  DIVISO:d=>`${d.n} ÷ ${d.k} = ${d.rn} e ${d.d} ÷ ${d.k} = ${d.rd}. I pezzi si uniscono a gruppi di ${d.k}: la quantità colorata non cambia.`,
+  ARRIVATO:d=>`Giusto! ${d.r==='n'?'Il numeratore':'Il denominatore'} è arrivato a ${d.v}. Adesso scrivi il numero che manca.`,
+  ESERCIZIO_FINITO:d=>`Bravo! ${d.a}/${d.b} = ${d.n}/${d.d}: stessa quantità.`,RIDOTTA:d=>d.d===1?`Bravo! ${d.a}/${d.b} = ${d.n}/1 = ${d.n}: è un numero intero (frazione apparente).`:d.a===d.n?`Giusto! ${d.a}/${d.b} è già ai minimi termini: non si può ridurre.`:`Bravo! ${d.a}/${d.b} ridotta ai minimi termini è ${d.n}/${d.d}.`},
+ prova:{DIV_IMPOSSIBILE:d=>d.no.length===2?`${d.n} e ${d.d} non si dividono per ${d.k}: restano pezzi spaiati. Prova un altro numero.`:`${d.no[0]} ÷ ${d.k} non si può: restano pezzi spaiati. Il ${d.k} deve dividere tutti e due. Prova un altro numero.`},
+ err:{COLORE_SBAGLIATO:d=>`Hai colorato ${d.col} pezzi. Il colore deve arrivare alla linea tratteggiata: è la quantità di ${d.a}/${d.b}.`,
+  NUM_SBAGLIATO:d=>`Il colore è giusto! Il numeratore è quanti pezzi hai colorato: ${d.col}.`,
+  DEN_SBAGLIATO:d=>`Il colore è giusto! Il denominatore è quanti pezzi ha tutta la barra. Contali o guarda l’operazione fatta.`,
+  NON_ANCORA:d=>`${d.r==='n'?'Il numeratore':'Il denominatore'} è ${d.ho}, ma deve arrivare a ${d.voglio}. ${d.ho<d.voglio?'Il numero deve diventare più grande: ×.':'Il numero deve diventare più piccolo: ÷.'} Puoi usare “Indietro”.`,
+  RISPOSTA_SBAGLIATA:d=>`Guarda l’ultima frazione: ${d.m==='n'?'il suo numeratore':'il suo denominatore'} è quello che ti serve.`,RIDUCI_NON_FINITA:d=>`Non hai ancora finito: ${d.n} e ${d.d} si possono dividere ancora per lo stesso numero.`},
+ info:{NIENTE_DA_ANNULLARE:'Non c’è niente da annullare.',ANNULLATO:'Ho tolto l’ultima trasformazione.',SCRIVI_NUMERO:'Scrivi prima un numero.',SCEGLI_OP:'Scegli prima × oppure ÷.',NUMERO_PICCOLO:'Scegli un numero da 2 in su.',
+  TROPPE_RIGHE:'Hai già fatto 3 trasformazioni. Usa “Indietro” per togliere l’ultima.',TROPPE_RIGHE_R:'Non c’è più spazio. Usa “Indietro” e prova a dividere per un numero più grande.',TROPPI_PEZZI:'I pezzi diventerebbero troppo piccoli da disegnare. Prova un numero più piccolo.',TRASFORMA_PRIMA:'Prima fai almeno una trasformazione.',ORA_VERIFICA:'Adesso verifica: colora i pezzi e scrivi il numero che manca.',GIA_FINITO:'Questo esercizio è finito. Premi “Nuovo esercizio”.'},
+ aiutoT:{LAB1:()=>'Scegli × e un numero piccolo, per esempio 2, poi premi Applica.',LAB2:()=>'Con ÷ serve un numero che divide sia il numeratore sia il denominatore.',GIA_ARRIVATO:()=>'Sei già arrivato! Premi il tasto giallo.',
+  META:d=>`Guarda l’obiettivo: ${d.r==='n'?'il numeratore':'il denominatore'} deve arrivare a ${d.v}.`,VERSO:d=>`Da ${d.a} a ${d.v} il numero diventa ${d.piu?'più grande: prova con ×':'più piccolo: prova con ÷'}.`,
+  PROVA:d=>`Prova ${d.op} ${d.x}.`,RIDUCI:d=>`Non c’è un numero intero. Prima dividi numeratore e denominatore per ${d.g}.`,RID1:d=>`Cerca un numero che divide sia ${d.n} sia ${d.d}: prova 2, 3, 5, 7…`,RID2:d=>`${d.n} e ${d.d} si dividono tutti e due per ${d.p}.`,RID_FATTO:()=>'Non si riduce più: premi il tasto giallo.',
+  COLORA1:()=>'Tocca i pezzi della barra fino alla linea tratteggiata.',COLORA2:d=>d.h==='n'?`Conta i pezzi colorati: sono il numeratore.`:`Tutta la barra ha ${d.d} pezzi: è il denominatore.`,
+  LEGGI1:()=>'L’ultima frazione vale come quella di partenza.',LEGGI2:d=>`${d.m==='n'?'Il numeratore':'Il denominatore'} dell’ultima frazione è ${d.x}.`},
+ giusto:'Giusto',sbagliato:'Riprova',aiutoL:'Aiuto',provaL:'Non si può'},
+fr:{titolo:'Fractions équivalentes',liv:'Niveau',es:'Exercice',di:'sur',fatti:'faits',pronto:'tu peux finir',tavola:'Table',calc:'Calculatrice',ripasso:'Rappel',sigla:'Code',
+ modi:{lab:'Laboratoire',completa:'Complète',riduci:'Simplifie'},
+ fasi:{trasforma:'Je transforme',colora:'Je colorie et j’écris',scrivi:'J’écris le nombre',riduci:'Je simplifie au maximum'},adesso:'ICI',fatto:'FAIT',
+ ins:{trasforma:{lab:'Multiplie ou divise le numérateur et le dénominateur par le même nombre. Essaie plusieurs fois !',completa:(t,r)=>`Transforme jusqu’à ce que ${r==='n'?'le numérateur':'le dénominateur'} arrive à ${t}.`},riduci:'Divise le numérateur et le dénominateur par le même nombre, tant que c’est possible.',colora:'Colorie les morceaux jusqu’à la ligne pointillée, puis écris le nombre qui manque.',scrivi:'Regarde la dernière fraction et écris le nombre qui manque.',fine:'Exercice terminé !'},
+ obiettivo:'Tu dois arriver à',sopraSotto:'numérateur et dénominateur',nonRiduce:'On ne peut plus simplifier',nd:'numérateur et dénominateur',applica:'Appliquer',verifico:'Je vérifie',trovato:'J’y suis arrivé !',pezzi:'morceaux',colorati:'Morceaux coloriés',
+ canc:'Effacer',okk:'OK',finePan:'Tu as terminé cet exercice.',valgono:'Même quantité, morceaux différents !',suLiv:n=>`Essaie le niveau ${n}`,chiudi:'J’ai fini pour aujourd’hui',
+ indietro:'Retour',aiuto:'Aide',nuovo:'Nouvel exercice',
+ passi:'Mes étapes',passiVuoto:'Tes transformations restent écrites ici.',fbVuoto:'La réponse apparaît ici.',
+ scegliSigla:'Choisis ton code',inizia:'Touche ton code pour commencer.',chiudiX:'Fermer',
+ vedoVoto:'Je vois ma note',votoTit:'Ta note',statT:(n,p,e)=>`${n} exercices · ${p} du premier coup · ${e} erreurs`,daRip:'À réviser',errN:n=>n===1?'1 erreur':`${n} erreurs`,
+ tokTit:'Ton code résultat',tokIstr:'Copie-le et colle-le dans l’app Résultats : il sert aussi pour tes missions.',copia:'Copier le code',copiato:'Copié ✓',copiaMan:'Appuie longtemps sur le code, choisis « Tout sélectionner » puis « Copier ».',apriRis:'Ouvrir les Résultats',
+ giud:{g4:'Pas encore suffisant. Ne te décourage pas : chaque exercice t’entraîne. Révise et réessaie.',g5:'Presque suffisant : il te manque peu. Révise et réessaie.',g6:'Suffisant : tu as réussi !',g7:'Bien ! Tu prends le rythme.',g8:'Très bien ! La méthode marche.',g9:'Excellent travail ! Tu es précis.',g10:'Parfait ! Un travail sans faute.'},
+ fasiR:{trasforma:'Transformer jusqu’au bon nombre',colora:'Colorier la même quantité',leggi:'Lire le nombre qui manque',riduci:'Simplifier au maximum'},
+ fineTit:'Entraînement terminé !',fineTxt:(n,p)=>`Tu as fait ${n} exercices. ${p} du premier coup. Chaque exercice t’entraîne.`,continuo:'Je continue encore',nuovaSeduta:'Nouvelle séance',ricevuta:'Reçu (seulement pour l’éducateur)',
+ rip:['Deux fractions sont <b>équivalentes</b> quand elles valent <b>la même quantité</b> : tu peux voir que la barre coloriée arrive au même point.','<b>Multiplie</b> le numérateur et le dénominateur par le même nombre pour obtenir des fractions équivalentes plus grandes.','<b>Divise</b> le numérateur et le dénominateur par le même nombre pour <b>SIMPLIFIER</b> la fraction.','<b>LABORATOIRE</b> : multiplie ou divise comme tu veux et vérifie tout seul.','<b>COMPLÈTE</b> : multiplie ou divise pour arriver au nombre indiqué. Tu as de la place pour 3 essais, puis tu dois revenir en arrière.','<b>SIMPLIFIE</b> : divise jusqu’à ne plus trouver de nombre qui divise le numérateur et le dénominateur.'],
+ ok:{MOLTIPLICATO:d=>`${d.n} × ${d.k} = ${d.rn} et ${d.d} × ${d.k} = ${d.rd}. Chaque morceau est coupé en ${d.k} : la quantité coloriée ne change pas.`,
+  DIVISO:d=>`${d.n} ÷ ${d.k} = ${d.rn} et ${d.d} ÷ ${d.k} = ${d.rd}. Les morceaux se regroupent par ${d.k} : la quantité coloriée ne change pas.`,
+  ARRIVATO:d=>`C’est juste ! ${d.r==='n'?'Le numérateur':'Le dénominateur'} est arrivé à ${d.v}. Maintenant écris le nombre qui manque.`,
+  ESERCIZIO_FINITO:d=>`Bravo ! ${d.a}/${d.b} = ${d.n}/${d.d} : même quantité.`,RIDOTTA:d=>d.d===1?`Bravo ! ${d.a}/${d.b} = ${d.n}/1 = ${d.n} : c’est un nombre entier (fraction apparente).`:d.a===d.n?`C’est juste ! ${d.a}/${d.b} est déjà simplifiée au maximum.`:`Bravo ! ${d.a}/${d.b} simplifiée au maximum, c’est ${d.n}/${d.d}.`},
+ prova:{DIV_IMPOSSIBILE:d=>d.no.length===2?`${d.n} et ${d.d} ne se divisent pas par ${d.k} : il reste des morceaux seuls. Essaie un autre nombre.`:`${d.no[0]} ÷ ${d.k}, ce n’est pas possible : il reste des morceaux seuls. Le ${d.k} doit diviser les deux. Essaie un autre nombre.`},
+ err:{COLORE_SBAGLIATO:d=>`Tu as colorié ${d.col} morceaux. La couleur doit arriver à la ligne pointillée : c’est la quantité de ${d.a}/${d.b}.`,
+  NUM_SBAGLIATO:d=>`La couleur est juste ! Le numérateur, c’est combien de morceaux tu as coloriés : ${d.col}.`,
+  DEN_SBAGLIATO:d=>`La couleur est juste ! Le dénominateur, c’est combien de morceaux a toute la barre. Compte-les ou regarde l’opération faite.`,
+  NON_ANCORA:d=>`${d.r==='n'?'Le numérateur':'Le dénominateur'} est ${d.ho}, mais il doit arriver à ${d.voglio}. ${d.ho<d.voglio?'Le nombre doit devenir plus grand : ×.':'Le nombre doit devenir plus petit : ÷.'} Tu peux utiliser « Retour ».`,
+  RISPOSTA_SBAGLIATA:d=>`Regarde la dernière fraction : ${d.m==='n'?'son numérateur':'son dénominateur'} est celui qu’il te faut.`,RIDUCI_NON_FINITA:d=>`Tu n’as pas encore fini : ${d.n} et ${d.d} peuvent encore être divisés par le même nombre.`},
+ info:{NIENTE_DA_ANNULLARE:'Il n’y a rien à annuler.',ANNULLATO:'J’ai enlevé la dernière transformation.',SCRIVI_NUMERO:'Écris d’abord un nombre.',SCEGLI_OP:'Choisis d’abord × ou ÷.',NUMERO_PICCOLO:'Choisis un nombre à partir de 2.',
+  TROPPE_RIGHE:'Tu as déjà fait 3 transformations. Utilise « Retour » pour enlever la dernière.',TROPPE_RIGHE_R:'Il n’y a plus de place. Utilise « Retour » et essaie de diviser par un nombre plus grand.',TROPPI_PEZZI:'Les morceaux seraient trop petits pour être dessinés. Essaie un nombre plus petit.',TRASFORMA_PRIMA:'D’abord fais au moins une transformation.',ORA_VERIFICA:'Maintenant vérifie : colorie les morceaux et écris le nombre qui manque.',GIA_FINITO:'Cet exercice est terminé. Appuie sur « Nouvel exercice ».'},
+ aiutoT:{LAB1:()=>'Choisis × et un petit nombre, par exemple 2, puis appuie sur Appliquer.',LAB2:()=>'Avec ÷, il faut un nombre qui divise le numérateur et le dénominateur.',GIA_ARRIVATO:()=>'Tu y es déjà ! Appuie sur le bouton jaune.',
+  META:d=>`Regarde le but : ${d.r==='n'?'le numérateur':'le dénominateur'} doit arriver à ${d.v}.`,VERSO:d=>`De ${d.a} à ${d.v}, le nombre devient ${d.piu?'plus grand : essaie avec ×':'plus petit : essaie avec ÷'}.`,
+  PROVA:d=>`Essaie ${d.op} ${d.x}.`,RIDUCI:d=>`Il n’y a pas de nombre entier. D’abord divise le numérateur et le dénominateur par ${d.g}.`,RID1:d=>`Cherche un nombre qui divise ${d.n} et ${d.d} : essaie 2, 3, 5, 7…`,RID2:d=>`${d.n} et ${d.d} se divisent tous les deux par ${d.p}.`,RID_FATTO:()=>'On ne peut plus simplifier : appuie sur le bouton jaune.',
+  COLORA1:()=>'Touche les morceaux de la barre jusqu’à la ligne pointillée.',COLORA2:d=>d.h==='n'?'Compte les morceaux coloriés : c’est le numérateur.':`Toute la barre a ${d.d} morceaux : c’est le dénominateur.`,
+  LEGGI1:()=>'La dernière fraction vaut autant que celle du départ.',LEGGI2:d=>`${d.m==='n'?'Le numérateur':'Le dénominateur'} de la dernière fraction est ${d.x}.`},
+ giusto:'Juste',sbagliato:'Réessaie',aiutoL:'Aide',provaL:'Pas possible'}};
+(function nb(o){for(const k in o){const v=o[k],f=x=>typeof x==='string'?x.replace(/ ([:!?»])/g,' $1').replace(/« /g,'« '):x;
+ if(typeof v==='string')o[k]=f(v);else if(typeof v==='function')o[k]=(...a)=>f(v(...a));else if(v&&typeof v==='object')nb(v)}})(T.fr);
+function testoFeedback(fb,lang){const L=T[lang]||T.it;if(!fb)return'';
+ if(fb.tipo==='ok')return L.ok[fb.codice](fb.dati);if(fb.tipo==='err')return L.err[fb.codice](fb.dati);if(fb.tipo==='prova')return L.prova[fb.codice](fb.dati);
+ if(fb.tipo==='aiuto')return L.aiutoT[fb.dati.k](fb.dati);return L.info[fb.codice]||''}
+
+
+/* ============ 4. REGISTRO, VOTO E TOKEN (schema token-v2, codice DG2: stesso blocco di somma e sottrazione) ============ */
+function codiceCasuale(n,rng){const abc='ABCDEFGHJKMNPQRSTUVWXYZ23456789';let o='';
+ if(!rng&&G.crypto&&G.crypto.getRandomValues){const b=new Uint8Array(n);G.crypto.getRandomValues(b);for(const x of b)o+=abc[x%abc.length];return o}
+ rng=rng||Math.random;for(let i=0;i<n;i++)o+=abc[Math.floor(rng()*abc.length)];return o}
+function nuovoRegistro(sigla,lingua,ora,rng){return{codice:codiceCasuale(16,rng),sigla,lingua,app:CONFIG.app,appId:APP_ID,versione:CONFIG.versione,inizio:ora,fine:null,esercizi:[]}}
+function registraEsercizio(reg,s,completato){reg.esercizi.push({argomento:s.argomento,tipologia:s.expr.tipologia,operazione:'=',livello:s.livello,abilita:s.expr.abilita.slice(),
+ esito:!completato?'non_completato':s.stat.errori?'con_errori':'primo_tentativo',errori:s.stat.errori,codiciErrore:s.stat.codici.slice(),esplorazioni:s.stat.esplorazioni||0,aiuti:s.stat.aiuti,annulla:s.stat.annulla})}
+const V=CONFIG.voto;
+const punteggio=e=>e.esito==='non_completato'?0:Math.max(V.minimoCompletato,1-V.pesoErrore*e.errori-V.pesoAiuto*e.aiuti);
+function calcolaVoto(es){if(!es.length)return V.min;const m=es.reduce((t,e)=>t+punteggio(e),0)/es.length;return Math.min(V.max,Math.max(V.min,Math.round(m*20)/2))}
+const giudizio=v=>v<5?'g4':v<6?'g5':v<6.5?'g6':v<7.5?'g7':v<8.5?'g8':v<10?'g9':'g10';
+const fmtVoto=v=>String(v).replace('.',',');
+function daRipassare(es){const c={};es.forEach(e=>e.codiciErrore.forEach(k=>{const f=PLUGIN.faseErrore[k];if(f)c[f]=(c[f]||0)+1}));
+ return PLUGIN.fasiRipasso.map(f=>({fase:f,n:c[f]||0})).filter(x=>x.n).sort((a,b)=>b.n-a.n)}
+function costruisciRicevuta(reg){const e=reg.esercizi,c=k=>e.filter(x=>x.esito===k).length,sum=k=>e.reduce((t,x)=>t+x[k],0);
+ return{schema:'token-v2',seduta:{codice:reg.codice,sigla:reg.sigla,app:reg.app,appId:reg.appId,versione:reg.versione,lingua:reg.lingua,inizio:reg.inizio,fine:reg.fine},
+  riepilogo:{esercizi:e.length,primo_tentativo:c('primo_tentativo'),con_errori:c('con_errori'),non_completato:c('non_completato'),errori:sum('errori'),esplorazioni:sum('esplorazioni'),aiuti:sum('aiuti'),annulla:sum('annulla')},
+  voto:{valore:calcolaVoto(e),scala:V.min+'-'+V.max,regola:'media-punteggi-v1'},
+  esercizi:e.map(x=>({argomento:x.argomento,tipologia:x.tipologia,operazione:x.operazione,livello:x.livello,abilita:x.abilita.slice(),esito:x.esito,errori:x.errori,codiciErrore:x.codiciErrore.slice(),esplorazioni:x.esplorazioni,aiuti:x.aiuti,annulla:x.annulla}))}}
+function validaRicevuta(r){const E=[],str=v=>typeof v==='string'&&v.length>0,int=v=>Number.isInteger(v)&&v>=0,iso=v=>str(v)&&!isNaN(Date.parse(v));
+ if(!r||r.schema!=='token-v2')return['schema'];const s=r.seduta||{},p=r.riepilogo||{},v=r.voto||{};
+ if(!str(s.codice)||s.codice.length<12)E.push('seduta.codice');['sigla','app','appId','versione','lingua'].forEach(k=>str(s[k])||E.push('seduta.'+k));['inizio','fine'].forEach(k=>iso(s[k])||E.push('seduta.'+k));
+ ['esercizi','primo_tentativo','con_errori','non_completato','errori','esplorazioni','aiuti','annulla'].forEach(k=>int(p[k])||E.push('riepilogo.'+k));
+ if(!(typeof v.valore==='number'&&v.valore>=V.min&&v.valore<=V.max&&v.valore*2===Math.round(v.valore*2)))E.push('voto.valore');
+ if(!Array.isArray(r.esercizi))return E.concat('esercizi');if(p.esercizi!==r.esercizi.length)E.push('riepilogo.esercizi≠');
+ r.esercizi.forEach((x,i)=>{const q='esercizi['+i+'].';str(x.argomento)||E.push(q+'argomento');PLUGIN.tipologie.includes(x.tipologia)||E.push(q+'tipologia');OPS.includes(x.operazione)||E.push(q+'operazione');
+  [1,2,3].includes(x.livello)||E.push(q+'livello');ESITI.includes(x.esito)||E.push(q+'esito');['errori','esplorazioni','aiuti','annulla'].forEach(k=>int(x[k])||E.push(q+k));
+  Array.isArray(x.abilita)&&x.abilita.length&&x.abilita.every(a=>PLUGIN.etichetteAbilita.includes(a))||E.push(q+'abilita');
+  Array.isArray(x.codiciErrore)&&x.codiciErrore.length===x.errori&&x.codiciErrore.every(a=>PLUGIN.codiciErrore.includes(a))||E.push(q+'codiciErrore');
+  if(x.esito==='primo_tentativo'&&x.errori)E.push(q+'esito/errori');if(Object.keys(x).some(k=>/tempo|durata|secondi/.test(k)))E.push(q+'tempo')});
+ return E}
+/* codice da copiare: DG2.<dati in base64url>.<controllo>. Il controllo scopre gli errori di copia, NON è una protezione anti-frode. */
+const ESITI=['primo_tentativo','con_errori','non_completato'],OPS=['='];
+const fnv=str=>{let h=0x811c9dc5;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,0x01000193)}return(h>>>0).toString(36)};
+const b64e=s=>(typeof btoa!=='undefined'?btoa(s):Buffer.from(s,'binary').toString('base64')).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const b64d=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return typeof atob!=='undefined'?atob(s):Buffer.from(s,'base64').toString('binary')};
+function codificaToken(r){const s=r.seduta,m=x=>Math.round(Date.parse(x)/60000),P=PLUGIN;
+ const p={v:2,c:s.codice,s:s.sigla,a:s.app,id:s.appId,ve:s.versione,l:s.lingua,i:m(s.inizio),f:m(s.fine),vo:r.voto.valore,
+  e:r.esercizi.map(x=>[x.livello,P.tipologie.indexOf(x.tipologia),OPS.indexOf(x.operazione),ESITI.indexOf(x.esito),x.errori,x.esplorazioni,x.aiuti,x.annulla,
+   x.abilita.reduce((t,a)=>t|(1<<P.etichetteAbilita.indexOf(a)),0),x.codiciErrore.map(c=>P.codiciErrore.indexOf(c))])};
+ const d=b64e(JSON.stringify(p));return'DG2.'+d+'.'+fnv(d)}
+function decodificaToken(tok){const m=/^DG2\.([A-Za-z0-9_-]+)\.([0-9a-z]+)$/.exec(String(tok).trim());if(!m||fnv(m[1])!==m[2])return null;
+ let p;try{p=JSON.parse(b64d(m[1]))}catch(e){return null}if(!p||p.v!==2||!Array.isArray(p.e))return null;const P=PLUGIN,iso=x=>new Date(x*60000).toISOString();
+ const es=p.e.map(x=>({argomento:P.id,tipologia:P.tipologie[x[1]],operazione:OPS[x[2]],livello:x[0],abilita:P.etichetteAbilita.filter((a,i)=>x[8]&(1<<i)),esito:ESITI[x[3]],errori:x[4],codiciErrore:x[9].map(i=>P.codiciErrore[i]),esplorazioni:x[5],aiuti:x[6],annulla:x[7]}));
+ const reg={codice:p.c,sigla:p.s,app:p.a,appId:p.id,versione:p.ve,lingua:p.l,inizio:iso(p.i),fine:iso(p.f),esercizi:es},r=costruisciRicevuta(reg);r.voto.valore=p.vo;return r}
+function salvaLocale(tok){try{const k=CONFIG.chiaveRisultati,l=JSON.parse(localStorage.getItem(k)||'[]');if(!l.includes(tok)){l.push(tok);localStorage.setItem(k,JSON.stringify(l))}return true}catch(e){return false}}
+/* Consegna: restituisce il codice da copiare e lo salva sul dispositivo. In futuro si sostituisce solo questo oggetto. */
+const Consegna={deposita(r){const codice=codificaToken(r);return Promise.resolve({ok:true,codice,salvato:salvaLocale(codice)})}};
+
+G.BANCO={APP_ID,VERSIONE,CONFIG,PLUGIN,T,gcd,rngSeme,nuovoStato,riduci,esercizio,ultima,testoFeedback,nuovoRegistro,registraEsercizio,costruisciRicevuta,validaRicevuta,calcolaVoto,codificaToken,decodificaToken,Consegna};
+if(typeof document==='undefined')return;
+
+/* ============ 3. VIEW: render(stato) ridisegna tutto in un solo contenitore ============ */
+const P=PLUGIN,DIR={trasforma:'#1D4ED8',colora:'#B7791F',scrivi:'#15803D',riduci:'#1D4ED8'},TINT={trasforma:'#E3EBFD',colora:'#FCF0D2',scrivi:'#DDF3E4',riduci:'#E3EBFD'};
+const COL=['#26332E','#1D4ED8','#7C3AED','#C2410C','#0E7490','#BE185D'],FILL=['#F0C75E','#BFD3FB','#DDD0FB','#FBD5BD','#BFE6EE','#F7C9DD'],ROSSO='#A8403F';
+const IC={
+ trasforma:c=>`<svg width="24" height="24" viewBox="0 0 26 26" fill="none" stroke="${c||DIR.trasforma}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18C7 7 19 7 22 18M17 15l5 3 2-5"/></svg>`,
+ colora:c=>`<svg width="24" height="24" viewBox="0 0 26 26" fill="none" stroke="${c||DIR.colora}" stroke-width="2.5" aria-hidden="true"><rect x="2" y="8" width="22" height="10" rx="1"/><path d="M8 8v10M14 8v10" /><rect x="2" y="8" width="12" height="10" fill="${c||DIR.colora}" opacity=".45" stroke="none"/></svg>`,
+ riduci:c=>`<svg width="24" height="24" viewBox="0 0 26 26" fill="none" stroke="${c||'#1D4ED8'}" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 13h16"/><circle cx="13" cy="6" r="1.6" fill="${c||'#1D4ED8'}"/><circle cx="13" cy="20" r="1.6" fill="${c||'#1D4ED8'}"/></svg>`,
+ scrivi:c=>`<svg width="24" height="24" viewBox="0 0 26 26" fill="none" stroke="${c||DIR.scrivi}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21l3-1L20 8l-2-2L6 18zM16 6l2 2"/></svg>`,
+ tav:'<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="16" height="16" rx="2"/><path d="M2 7.5h16M2 12.5h16M7.5 2v16M12.5 2v16"/></svg>',
+ calc:'<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="1.5" width="14" height="17" rx="2"/><path d="M6 5.5h8M6.5 10h.01M10 10h.01M13.5 10h.01M6.5 14h.01M10 14h.01M13.5 14h.01"/></svg>',
+ libro:'<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M10 4.5C8 3 5 3 2.5 3.5v12C5 15 8 15 10 16.5c2-1.5 5-1.5 7.5-1v-12C15 3 12 3 10 4.5zM10 4.5v12"/></svg>',
+ ok:'<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#2F7D52" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg>',
+ ko:'<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#A8403F" stroke-width="3.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+ prova:'<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#A8403F" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M6 18L18 6"/></svg>',
+ help:'<svg width="26" height="26" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="9"/><path d="M8.5 8.5a2.5 2.5 0 114 2c-1 .7-1.5 1.2-1.5 2.3M11 16h.01"/></svg>',
+ undo:'<svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4L3 9l5 5M3 9h10a5 5 0 010 10h-3"/></svg>',
+ av:'<svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11h16M13 5l6 6-6 6"/></svg>'};
+const A={lang:'it',livello:1,modo:'lab',sigla:null,reg:null,s:null,epoca:0,serie:0,fresh:false,avvisoFine:false,chiusa:false,ricevuta:null,token:null,copia:'',
+ ui:{ov:'sigla',dr:null,tav:null,calc:{acc:null,op:null,cur:'',disp:'0'}}};
+try{const m=JSON.parse(localStorage.getItem('frazioni-equivalenti-v1'));if(m){if(T[m.lang])A.lang=m.lang;if([1,2,3].includes(m.livello))A.livello=m.livello;if(['completa','riduci'].includes(m.modo))A.modo=m.modo}}catch(e){}
+const ricorda=()=>{try{localStorage.setItem('frazioni-equivalenti-v1',JSON.stringify({lang:A.lang,livello:A.livello,modo:A.modo}))}catch(e){}};
+let prova=CONFIG.modoProva;try{if(/[?&]prova=1/.test(location.search))prova=true}catch(e){}
+const rng=Math.random,root=document.getElementById('app'),adesso=()=>new Date().toISOString();
+const completati=()=>A.reg?A.reg.esercizi.filter(e=>e.esito!=='non_completato').length:0;
+function dopo(ms,fn){const ep=A.epoca;return setTimeout(()=>{if(ep===A.epoca)fn()},ms)}
+G.BANCO.dopo=dopo;G.BANCO.A=A;
+
+/* SCENA. In alto la catena di frazioni con le frecce (× k sopra e sotto); in basso una barra per ogni frazione, alla stessa altezza dell'ordine.
+   Stesso colore per la freccia, i nuovi tagli della barra e i numeri nuovi. Posizioni fisse: niente si sovrappone. */
+function scena(s,L){const e=s.expr,fase=s.finito?'fine':e.fasi[s.fase],rows=s.rows,last=rows.length-1,Y={n:82,d:162},yb=262,hb=30,gb=40,x0=130,W=660;
+ const items=rows.map((r,i)=>({tipo:'r',i,r}));if(s.prova)items.push({tipo:'p'});if(e.modo==='completa')items.push({tipo:'t'});
+ const sp=Math.min(200,840/items.length),xa=450-sp*(items.length-1)/2,X=items.map((_,i)=>xa+i*sp);
+ const len=v=>String(v).length,fs=Math.max(...rows.map(r=>Math.max(len(r.n),len(r.d))))>2||sp<150?44:52;
+ let o='';
+ const num=(x,y,v,c)=>`<text x="${x}" y="${y}" font-size="${fs}" style="fill:${c}">${v}</text>`;
+ const vuoto=(x,y,t,att,c)=>`<g><rect x="${x-40}" y="${y-32}" width="80" height="64" rx="12" fill="${att?TINT[c]:'#fff'}" stroke="${att?DIR[c]:'#8A8F8B'}" stroke-width="${att?4:2.5}"${att?'':' stroke-dasharray="7 6"'}/><text x="${x}" y="${y}" font-size="${len(t)>2?32:42}" style="fill:${att?DIR[c]:'#8A8F8B'}">${t}</text></g>`;
+ const pill=(x,y,t,c)=>`<rect x="${x-40}" y="${y-18}" width="80" height="36" rx="18" fill="#fff" stroke="${c}" stroke-width="3"/><text x="${x}" y="${y}" font-size="22" style="fill:${c}">${t}</text>`;
+ const arco=(x1,x2,c,t)=>{const xm=(x1+x2)/2,mk=`marker-end="url(#m${c.slice(1)})"`;
+  return`<path d="M${x1+30} ${Y.n-30}Q${xm} ${Y.n-88} ${x2-34} ${Y.n-32}" fill="none" stroke="${c}" stroke-width="4.5" stroke-linecap="round" ${mk}/>`+pill(xm,Y.n-59,t,c)+
+   `<path d="M${x1+30} ${Y.d+30}Q${xm} ${Y.d+88} ${x2-34} ${Y.d+32}" fill="none" stroke="${c}" stroke-width="4.5" stroke-linecap="round" ${mk}/>`+pill(xm,Y.d+59,t,c)};
+ items.forEach((it,j)=>{const x=X[j];
+  if(it.tipo==='r'){const r=it.r,i=it.i,c=COL[i],nas=fase==='colora'&&i===last?e.nascosto:null;
+   if(i>0)o+=arco(X[j-1],x,c,`${r.op} ${r.k}`);
+   o+=`<rect x="${x-52}" y="${(Y.n+Y.d)/2-3}" width="104" height="6" rx="3" style="fill:${c}"/>`;
+   ['n','d'].forEach(q=>{o+=nas===q?vuoto(x,Y[q],s.input||'?',true,'colora'):num(x,Y[q],r[q],c)});}
+  else if(it.tipo==='p'){const p=s.prova,xp=X[j-1];
+   o+=`<path d="M${xp+30} ${Y.n-30}Q${(xp+x)/2} ${Y.n-88} ${x-34} ${Y.n-32}" fill="none" stroke="${ROSSO}" stroke-width="4" stroke-dasharray="4 9" stroke-linecap="round"/>`+pill((xp+x)/2,Y.n-59,`÷ ${p.k}`,ROSSO);
+   o+=`<path d="M${xp+30} ${Y.d+30}Q${(xp+x)/2} ${Y.d+88} ${x-34} ${Y.d+32}" fill="none" stroke="${ROSSO}" stroke-width="4" stroke-dasharray="4 9" stroke-linecap="round"/>`+pill((xp+x)/2,Y.d+59,`÷ ${p.k}`,ROSSO);
+   o+=`<rect x="${x-52}" y="${(Y.n+Y.d)/2-3}" width="104" height="6" rx="3" style="fill:${ROSSO}"/>`;
+   ['n','d'].forEach(q=>{const ok=p[q]%p.k===0;o+=num(x,Y[q],ok?p[q]/p.k:'?',ROSSO);if(!ok)o+=`<line x1="${x-30}" y1="${Y[q]+26}" x2="${x+30}" y2="${Y[q]-26}" stroke="${ROSSO}" stroke-width="4" stroke-linecap="round"/>`})}
+  else{const t=e.target,m=e.manca,att=fase==='scrivi';
+   o+=`<rect x="${x-62}" y="${Y.n-48}" width="124" height="${Y.d-Y.n+96}" rx="16" fill="#F4F7F2" stroke="#B9B2A0" stroke-width="2" stroke-dasharray="8 6"/><text x="${x}" y="${Y.n-64}" font-size="20" style="fill:#5B635E;font-weight:400">${L.obiettivo}</text>`;
+   o+=`<rect x="${x-46}" y="${(Y.n+Y.d)/2-3}" width="92" height="6" rx="3" class="ink"/>`;
+   ['n','d'].forEach(q=>{o+=q!==m?num(x,Y[q],t[q],'#26332E'):s.finito?num(x,Y[q],s.ris,DIR.scrivi):vuoto(x,Y[q],att?(s.input||'?'):'?',att,'scrivi')})}});
+ /* barre */
+ const xv=x0+W*e.start.n/e.start.d;
+ rows.forEach((r,i)=>{const y=yb+i*gb,c=COL[i],w=W/r.d,prev=i?rows[i-1]:null,colora=fase==='colora'&&i===last,nCol=colora?s.col:r.n,nw=A.fresh&&i===last&&s.fb&&['MOLTIPLICATO','DIVISO'].includes(s.fb.codice);
+  let g=`<rect x="${x0}" y="${y}" width="${W}" height="${hb}" fill="#fff"/>`;
+  if(r.d>CONFIG.maxPezzi)g+=`<rect x="${x0}" y="${y}" width="${W*nCol/r.d}" height="${hb}" style="fill:${FILL[i]}"/>`;else for(let k=0;k<nCol;k++)g+=`<rect x="${x0+k*w}" y="${y}" width="${w+.4}" height="${hb}" style="fill:${colora?'#F3C969':FILL[i]}"/>`;
+  /* tagli: quelli già presenti nella barra prima sono neri, i nuovi del colore della freccia; con ÷ i tagli tolti restano tratteggiati */
+  for(let k=1;k<(r.d>CONFIG.maxPezzi?0:r.d);k++){const xx=x0+k*w,vecchio=prev&&Number.isInteger(k*prev.d/r.d);
+   g+=`<line class="${!vecchio&&nw?'tg':''}" x1="${xx}" y1="${y}" x2="${xx}" y2="${y+hb}" stroke="${i&&!vecchio?c:'#26332E'}" stroke-width="${r.d>40?1.2:i&&!vecchio?2.6:2}"/>`}
+  if(prev&&r.op==='÷'&&!colora&&prev.d<=CONFIG.maxPezzi)for(let k=1;k<prev.d;k++){if(Number.isInteger(k*r.d/prev.d))continue;const xx=x0+k*W/prev.d;g+=`<line x1="${xx}" y1="${y+4}" x2="${xx}" y2="${y+hb-4}" stroke="${c}" stroke-width="1.2" stroke-dasharray="3 4" opacity=".45"/>`}
+  g+=`<rect x="${x0}" y="${y}" width="${W}" height="${hb}" fill="none" stroke="${i?c:'#26332E'}" stroke-width="3"/>`;
+  if(colora)for(let k=0;k<r.d;k++)g+=`<rect class="pz" data-a="tocca" data-id="p${k}" role="button" tabindex="0" aria-label="${k+1}" x="${x0+k*w}" y="${y-6}" width="${w}" height="${hb+12}" fill="transparent"/>`;
+  const lab=colora?(e.nascosto==='n'?`?/${r.d}`:`${r.n}/?`):`${r.n}/${r.d}`;
+  g+=`<text x="${x0-62}" y="${y+hb/2}" font-size="24" style="fill:${c}">${lab}</text><text x="${x0+W+34}" y="${y+hb/2}" font-size="18" style="fill:#5B635E;font-weight:400">${colora&&e.nascosto==='d'?'?':r.d}</text>`;
+  o+=`<g class="${nw?'nw':''}">${g}</g>`});
+ if(s.prova){const p=s.prova,y=yb+rows.length*gb,w=W/p.d,gr=Math.floor(p.d/p.k);let g=`<rect x="${x0}" y="${y}" width="${W}" height="${hb}" fill="#fff"/>`;
+  for(let k=0;k<p.n;k++)g+=`<rect x="${x0+k*w}" y="${y}" width="${w+.4}" height="${hb}" fill="#F6D5D5"/>`;
+  for(let k=1;k<(p.d>CONFIG.maxPezzi?0:p.d);k++)g+=`<line x1="${x0+k*w}" y1="${y}" x2="${x0+k*w}" y2="${y+hb}" stroke="#26332E" stroke-width="1.5"/>`;
+  for(let k=0;k<gr;k++)g+=`<rect x="${x0+k*p.k*w+3}" y="${y-5}" width="${p.k*w-6}" height="${hb+10}" rx="8" fill="none" stroke="${ROSSO}" stroke-width="3"/>`;
+  if(p.d%p.k)g+=`<rect x="${x0+gr*p.k*w}" y="${y}" width="${(p.d%p.k)*w}" height="${hb}" fill="url(#rig)" stroke="${ROSSO}" stroke-width="3"/>`;
+  else if(p.n%p.k)g+=`<line x1="${x0+p.n*w}" y1="${y-10}" x2="${x0+p.n*w}" y2="${y+hb+10}" stroke="${ROSSO}" stroke-width="5"/>`;
+  g+=`<text x="${x0-62}" y="${y+hb/2}" font-size="24" style="fill:${ROSSO}">÷${p.k}</text>`;o+=`<g class="nw">${g}</g>`}
+ o+=`<line x1="${xv}" y1="${yb-14}" x2="${xv}" y2="${yb+(rows.length+(s.prova?1:0))*gb-6}" stroke="#15803D" stroke-width="3" stroke-dasharray="7 6"/>`;
+ const mk=[...COL,ROSSO].map(c=>`<marker id="m${c.slice(1)}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="${c}"/></marker>`).join('')+`<pattern id="rig" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#FADBC5"/><line x1="0" y1="0" x2="0" y2="8" stroke="${ROSSO}" stroke-width="3"/></pattern>`;
+ return`<svg viewBox="0 0 900 ${yb+Math.max(5,rows.length+(s.prova?1:0))*gb}" preserveAspectRatio="xMidYMid meet" role="group" aria-label="${e.start.n}/${e.start.d}"><defs>${mk}</defs>${o}</svg>`}
+
+const tastierino=(L,okL)=>`<div class="grid4">${[1,2,3,4,5,6,7,8,9,0].map(k=>`<button class="k" data-a="tasto" data-v="${k}">${k}</button>`).join('')}<button class="k" data-a="tasto" data-v="canc" aria-label="${L.canc}">⌫</button><button class="k" style="background:var(--main);font-size:${okL?15:24}px" data-a="ok">${okL||L.okk}</button></div>`;
+function pannello(s,L){const e=s.expr,fase=e.fasi[s.fase],u=ultima(s);
+ if(s.finito){const su=A.serie>=CONFIG.serieSuggerimento&&A.livello<3;
+  return`<h2>${L.finePan}</h2><p style="font-size:28px;font-weight:700;color:${DIR.scrivi}">${e.start.n}/${e.start.d} = ${u.n}/${u.d}${u.d===1?' = '+u.n:''}</p><p><b>${L.valgono}</b></p>${su?`<button class="wide" data-a="livello" data-v="${A.livello+1}">${L.suLiv(A.livello+1)}</button>`:''}${completati()>=CONFIG.minEsercizi&&!A.chiusa?`<button class="wide" data-a="fine">${L.chiudi}</button>`:''}`}
+ if(fase==='trasforma'||fase==='riduci')return`<p class="da">${L.sopraSotto}:</p><div class="opsd">${fase==='riduci'?'':['×','÷'].map(op=>`<button class="k${s.op===op?' on':''}" data-a="op" data-v="${op}" aria-pressed="${s.op===op}">${op}</button>`).join('')}<div class="disp"${fase==='riduci'?' style="grid-column:1/-1"':''}><span style="color:${COL[Math.min(5,s.rows.length)]}">${s.op||'?'} ${s.input||'?'}</span></div></div>${tastierino(L,L.applica)}`;
+ if(fase==='colora')return`<p class="da">${L.colorati}: <b>${s.col}</b></p><div class="disp"><span>${e.nascosto==='n'?`<span style="color:${DIR.colora}">${s.input||'?'}</span>/${u.d}`:`${u.n}/<span style="color:${DIR.colora}">${s.input||'?'}</span>`}</span></div>${tastierino(L)}`;
+ const t=e.target;return`<div class="disp"><span>${e.manca==='n'?`<span style="color:${DIR.scrivi}">${s.input||'?'}</span>/${t.d}`:`${t.n}/<span style="color:${DIR.scrivi}">${s.input||'?'}</span>`}</span></div>${tastierino(L)}`}
+
+function overlay(L){const u=A.ui;
+ if(u.ov==='sigla')return`<div class="ov"><div class="card" role="dialog" aria-label="${L.scegliSigla}"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h2>${L.scegliSigla}</h2>${lingua()}</div><p>${L.inizia}</p><div class="sig">${CONFIG.sigle.map(x=>`<button class="wide" data-a="sigla" data-v="${x}"><b>${x}</b></button>`).join('')}</div></div></div>`;
+ if(u.ov==='ripasso')return`<div class="ov"><div class="card" role="dialog" aria-label="${L.ripasso}"><h2>${L.ripasso}</h2><ol class="rip" style="margin:0;padding-left:22px">${L.rip.map((t,i)=>`<li>${i===1?'<b style="color:#1D4ED8">×</b> ':i===2?'<b style="color:#7C3AED">÷</b> ':''}${t}</li>`).join('')}</ol><button class="bt main" style="margin:0" data-a="chiudiOv">${L.chiudiX}</button></div></div>`;
+ if(u.ov==='fine'){const n=completati(),p=A.reg.esercizi.filter(e=>e.esito==='primo_tentativo').length;
+  return`<div class="ov"><div class="card" role="dialog" aria-label="${L.fineTit}">${IC.ok}<h2>${L.fineTit}</h2><p>${L.fineTxt(n,p)}</p>${A.chiusa?votoFine(L):`<div class="bar"><button class="bt main" style="margin:0" data-a="chiudiSeduta">${L.vedoVoto}</button><button class="bt out" data-a="chiudiOv">${L.continuo}</button></div>`}</div></div>`}
+ return''}
+function votoFine(L){const es=A.reg.esercizi,p=es.filter(e=>e.esito==='primo_tentativo').length,v=A.ricevuta.voto.valore,pos=v>=6,rip=daRipassare(es),err=es.reduce((t,e)=>t+e.errori,0);
+ return`${CONFIG.voto.mostra?`<div style="font-size:14px;color:var(--mut)">${L.votoTit}</div><div class="voto ${pos?'vok':'vko'}"><b>${fmtVoto(v)}</b><small>/10</small></div><p><b>${L.giud[giudizio(v)]}</b></p>`:''}
+  <p style="color:var(--mut);font-size:14px">${L.statT(es.length,p,err)}</p>${rip.length?`<div class="box"><b>${L.daRip}</b><br>${rip.map(r=>`${L.fasiR[r.fase]}${A.lang==='fr'?'\u00a0:':':'} ${L.errN(r.n)}`).join('<br>')}</div>`:''}
+  ${A.token?`<div><b>${L.tokTit}</b><p style="font-size:14px;color:var(--mut);margin:4px 0 8px">${L.tokIstr}</p><textarea class="tok" readonly aria-label="${L.tokTit}">${A.token}</textarea></div>`:''}
+  <div class="bar"><button class="bt main" style="margin:0" data-a="copia">${L.copia}</button>${CONFIG.urlRisultati?`<a class="bt out" href="${CONFIG.urlRisultati}" target="_blank" rel="noopener">${L.apriRis}</a>`:''}<button class="bt out" data-a="nuovaSeduta">${L.nuovaSeduta}</button></div>
+  ${A.copia?`<p style="font-size:14px;color:${A.copia==='ok'?'var(--ok)':'var(--mut)'}">${A.copia==='ok'?L.copiato:L.copiaMan}</p>`:''}${prova&&A.ricevuta?`<p style="font-size:13px">${L.ricevuta}</p><pre>${JSON.stringify(A.ricevuta,null,1)}</pre>`:''}`}
+function cassetto(L){const u=A.ui;if(!u.dr)return'';
+ const top=t=>`<div class="top"><span>${t}</span><button class="tb" data-a="dr" data-v="${u.dr}" aria-label="${L.chiudiX}">✕</button></div>`;
+ if(u.dr==='tav'){let h='<tr><th>×</th>';for(let c=1;c<=10;c++)h+=`<th>${c}</th>`;h+='</tr>';
+  for(let r=1;r<=10;r++){h+=`<tr><th>${r}</th>`;for(let c=1;c<=10;c++){const t=u.tav,k=t&&t[0]===r&&t[1]===c?'x':t&&(t[0]===r&&c<t[1]||t[1]===c&&r<t[0])?'h':'';h+=`<td class="${k}" data-a="tav" data-v="${r},${c}">${r*c}</td>`}h+='</tr>'}
+  return`<div class="dr">${top(L.tavola)}<table class="tav">${h}</table></div>`}
+ return`<div class="dr" style="width:300px">${top(L.calc)}<div class="disp" style="justify-content:flex-end;padding:0 12px">${u.calc.disp}</div><div class="ck">${['7','8','9','÷','4','5','6','×','1','2','3','−','C','0','=','+'].map(k=>`<button class="k" data-a="ck" data-v="${k}">${k}</button>`).join('')}</div></div>`}
+const lingua=()=>`<span class="seg" role="group" aria-label="Lingua / Langue">${['it','fr'].map(l=>`<button class="${A.lang===l?'on':''}" data-a="lang" data-v="${l}" aria-pressed="${A.lang===l}">${l.toUpperCase()}</button>`).join('')}</span>`;
+
+let tastiera=false;
+/* ================= CONTATORE DEGLI ESERCIZI ================= */
+/* Sempre visibile: "3 / 10" + pallini; dopo il minimo "✓ 10 fatti · ...". */
+function contatore(L,n,k){const m=CONFIG.minEsercizi;
+ if(n>=m)return`<span class="cnt ok" aria-label="${n} ${L.fatti}"><span aria-hidden="true">✓</span> <b>${n}</b> ${L.fatti} · ${L.pronto}</span>`;
+ let d='';for(let i=1;i<=m;i++)d+=`<i class="${i<=n?'f':i===k?'c':''}"></i>`;
+ return`<span class="cnt" aria-label="${L.es} ${k} ${L.di} ${m}"><span class="cn"><b>${k}</b> / ${m}</span><span class="dots" aria-hidden="true">${d}</span></span>`}
+function chip(p,L,i){const c=COL[Math.min(3,i+1)];return`<span class="chip" style="--c:${c}"><b>${i+1}</b> ${p.n}/${p.d} → ${L.nd} <b style="color:${c}">${p.op} ${p.k}</b> → <b>${p.rn}/${p.rd}</b></span>`}
+function render(){const L=T[A.lang],s=A.s;document.documentElement.lang=A.lang;
+ const foc=document.activeElement&&document.activeElement.getAttribute&&document.activeElement.getAttribute('data-a')?[document.activeElement.getAttribute('data-a'),document.activeElement.getAttribute('data-id')||document.activeElement.getAttribute('data-v')||'']:null;
+ if(!s){root.innerHTML=`<div class="hd"><h1>${L.titolo}</h1></div>`+overlay(L);return}
+ const fasi=s.expr.fasi,fase=fasi[s.fase],n=completati(),k=n+(s.finito?0:1);
+ const fb=s.fb,fbt=fb?fb.tipo:'',fresh=A.fresh&&fb?' fresh':'',scF=A.fresh&&fb?(fbt==='ok'?' fresh-ok':fbt==='err'?' fresh-err':''):'';
+ const insK=s.finito?L.ins.fine:fase==='riduci'?L.ins.riduci:fase==='trasforma'?(s.expr.modo==='lab'?L.ins.trasforma.lab:L.ins.trasforma.completa(s.expr.target[nota(s.expr)],nota(s.expr))):L.ins[fase];
+ const chips=s.passi.map((p,i)=>chip(p,L,i)).join('');
+ root.innerHTML=`<div class="hd"><div><div class="tit"><h1>${L.titolo}</h1>${contatore(L,n,k)}</div><div class="sub"><span>${L.sigla}: <b>${A.sigla}</b></span></div></div>
+ <div class="tools"><span class="seg" role="group" aria-label="modo">${['lab','completa','riduci'].map(m=>`<button class="${A.modo===m?'on':''}" data-a="modo" data-v="${m}" aria-pressed="${A.modo===m}" style="padding:0 10px">${L.modi[m]}</button>`).join('')}</span><span class="seg" role="group" aria-label="${L.liv}"><span>${L.liv}</span>${[1,2,3].map(v=>`<button class="${A.livello===v?'on':''}" data-a="livello" data-v="${v}" aria-pressed="${A.livello===v}">${v}</button>`).join('')}</span>
+ <button class="tb${A.ui.dr==='tav'?' on':''}" data-a="dr" data-v="tav" aria-label="${L.tavola}">${IC.tav}<span class="lb">${L.tavola}</span></button><button class="tb${A.ui.dr==='calc'?' on':''}" data-a="dr" data-v="calc" aria-label="${L.calc}">${IC.calc}<span class="lb">${L.calc}</span></button><button class="tb" data-a="ripasso" aria-label="${L.ripasso}">${IC.libro}<span class="lb">${L.ripasso}</span></button>${lingua()}</div></div>
+ <div class="phs">${fasi.map((f,i)=>`<div class="ph${!s.finito&&i===s.fase?' on':''}${i<s.fase||s.finito?' done':''}" style="--c:${DIR[f]};--t:${TINT[f]}">${IC[f]()}<span>${i+1}</span><span class="lb">· ${L.fasi[f]}</span>${!s.finito&&i===s.fase?`<small>${L.adesso}</small>`:i<s.fase||s.finito?`<small>✓ ${L.fatto}</small>`:''}</div>`).join('')}</div>
+ <div class="ins">${insK}</div>
+ <div class="mid"><div class="scn${scF}">${scena(s,L)}</div><div class="pan" style="--c:${s.finito?DIR.scrivi:DIR[fase]}">${pannello(s,L)}</div></div>
+ <div class="fb ${fbt}${fresh}" role="status" aria-live="polite">${fb?`${fbt==='ok'?IC.ok:fbt==='err'?IC.ko:fbt==='prova'?IC.prova:fbt==='aiuto'?IC.help:''}<span>${fbt==='err'?`<b>${L.sbagliato}.</b> `:fbt==='prova'?`<b>${L.provaL}.</b> `:fbt==='aiuto'?`<b>${L.aiutoL}:</b> `:''}${testoFeedback(fb,A.lang)}</span>`:L.fbVuoto}</div>
+ <div class="qd"><b class="t">${L.passi}</b><div class="chips">${chips||`<span style="color:var(--mut);font-size:15px">${L.passiVuoto}</span>`}</div></div>
+ <div class="bar"><button class="bt sec" data-a="annulla">${IC.undo}${L.indietro}</button><button class="bt help" data-a="aiuto">${IC.help}${L.aiuto}</button>${s.finito?`<button class="bt main" data-a="nuovo">${L.nuovo}${IC.av}</button>`:`<button class="bt out" data-a="nuovo">${L.nuovo}</button>${fase==='trasforma'||fase==='riduci'?`<button class="bt main" data-a="fineFase">${s.expr.modo==='lab'?L.verifico:s.expr.modo==='riduci'?L.nonRiduce:L.trovato}${IC.av}</button>`:''}`}</div>`+cassetto(L)+overlay(L);
+ A.fresh=false;
+ if(foc&&tastiera){const el=[...root.querySelectorAll(`[data-a="${foc[0]}"]`)].find(e=>(e.getAttribute('data-id')||e.getAttribute('data-v')||'')===foc[1]);if(el)try{el.focus({preventScroll:true})}catch(e){}}}
+
+function chiudiEsercizio(completato){const s=A.s;if(!s||s.registrato)return;if(!completato&&!(s.stat.mosse||s.stat.errori||s.stat.aiuti))return;
+ s.registrato=true;registraEsercizio(A.reg,s,completato);A.serie=completato&&!s.stat.errori?A.serie+1:0}
+function nuovoEsercizio(){chiudiEsercizio(false);A.epoca++;A.s=nuovoStato(P,A.livello,rng,A.epoca,P.genera(A.livello,rng,A.modo))}
+function azione(az){A.s=riduci(P,A.s,az);A.fresh=true;
+ if(A.s.finito&&!A.s.registrato){chiudiEsercizio(true);if(completati()>=CONFIG.minEsercizi&&!A.avvisoFine){A.avvisoFine=true;A.ui.ov='fine'}}}
+function calcolatrice(k){const c=A.ui.calc,f=(a,o,b)=>o==='+'?a+b:o==='−'?a-b:o==='×'?a*b:b===0?NaN:a/b,mostra=v=>isFinite(v)?String(Math.round(v*1e6)/1e6):'—';
+ if(k==='C'){A.ui.calc={acc:null,op:null,cur:'',disp:'0'};return}
+ if(/\d/.test(k)){if(c.cur.length<9)c.cur=(c.cur==='0'?'':c.cur)+k;c.disp=c.cur;return}
+ const v=c.cur===''?null:+c.cur;
+ if(c.op&&v!=null&&c.acc!=null)c.acc=f(c.acc,c.op,v);else if(v!=null)c.acc=v;
+ c.cur='';c.op=k==='='?null:k;c.disp=c.acc==null?'0':mostra(c.acc)}
+function gestisci(el){const a=el.getAttribute('data-a'),v=el.getAttribute('data-v'),u=A.ui;
+ switch(a){
+  case'sigla':A.sigla=v;A.token=null;A.copia='';A.reg=nuovoRegistro(v,A.lang,adesso());A.serie=0;A.avvisoFine=false;A.chiusa=false;A.ricevuta=null;A.s=null;nuovoEsercizio();u.ov=null;break;
+  case'lang':A.lang=v;if(A.reg)A.reg.lingua=v;ricorda();break;
+  case'livello':A.livello=+v;A.serie=0;ricorda();nuovoEsercizio();break;
+  case'dr':u.dr=u.dr===v?null:v;break;
+  case'tav':u.tav=v.split(',').map(Number);break;
+  case'ck':calcolatrice(v);break;
+  case'ripasso':u.ov='ripasso';break;
+  case'chiudiOv':u.ov=null;break;
+  case'fine':u.ov='fine';break;
+  case'chiudiSeduta':chiudiEsercizio(false);A.reg.fine=adesso();A.ricevuta=costruisciRicevuta(A.reg);A.chiusa=true;A.copia='';
+   Consegna.deposita(A.ricevuta).then(r=>{A.token=r.codice;render()});return;
+  case'copia':try{if(navigator.clipboard&&G.isSecureContext){navigator.clipboard.writeText(A.token).then(()=>{A.copia='ok';render()},copiaManuale);return}}catch(e){}copiaManuale();return;
+  case'nuovaSeduta':A.s=null;A.sigla=null;A.reg=null;u.ov='sigla';u.dr=null;break;
+  case'nuovo':nuovoEsercizio();break;
+  case'tocca':azione({t:'tocca',id:el.getAttribute('data-id')});break;
+  case'dividi':azione({t:'dividi',d:+v});break;
+  case'tasto':azione({t:'tasto',k:v});break;
+  case'op':azione({t:'op',v});break;
+  case'modo':A.modo=v;A.serie=0;ricorda();nuovoEsercizio();break;
+  default:azione({t:a})}
+ render()}
+root.addEventListener('pointerdown',()=>{tastiera=false});root.addEventListener('keydown',()=>{tastiera=true},true);
+function copiaManuale(){let ok=false;const t=root.querySelector('.tok');try{t.focus();t.select();t.setSelectionRange(0,99999);ok=document.execCommand('copy')}catch(e){}A.copia=ok?'ok':'man';render()}
+root.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(el&&root.contains(el))gestisci(el)});
+root.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('g[data-a]')){e.preventDefault();gestisci(e.target)}});
+render();
+})(typeof window!=='undefined'?window:globalThis);
+</script></body></html>

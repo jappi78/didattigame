@@ -73,7 +73,7 @@ input.pin{height:46px;border:1px solid var(--line);border-radius:12px;padding:0 
 <script>
 (function(G){'use strict';
 /* ================= DATI DELL'APP ================= */
-const APP_ID='risultati',VERSIONE='2.0.0';   /* 2.0.0: missioni e collezione, voci mcm, moltiplicazione, divisione, app sconosciute accettate */   /* questa app non invia report: legge i codici delle altre */
+const APP_ID='risultati',VERSIONE='2.0.1';   /* 2.0.0: missioni e collezione, voci mcm, moltiplicazione, divisione, app sconosciute accettate */   /* questa app non invia report: legge i codici delle altre */
 /* ================= CONFIGURAZIONE ================= */
 const CONFIG={
  chiave:'didattigame-risultati-v1',  /* uguale nelle app che producono i codici */
@@ -95,6 +95,10 @@ const APPS={
   codici:['DIAG_COPPIA_VERTICALE','DIAG_COPPIA_ORIZZONTALE','VERT_COPPIA_DIAGONALE','VERT_COPPIA_ORIZZONTALE','DIV_NON_ESATTA','COPPIA_HA_DIVISORE','DIAG_RESTA_DIVISORE','VERT_RESTA_DIVISORE','ORIZ_TROPPO_PRESTO','ORIZ_SOMMA_INVECE_DI_PRODOTTO','ORIZ_PRODOTTO_SBAGLIATO','RIB_PRIMA_RIBALTA','RIB_PRIMA_FRAZIONE'],
   fase:['diag','diag','vert','vert','semp','semp','diag','vert','oriz','oriz','oriz','rib','rib'],
   fasi:{it:{rib:'Ribaltare la seconda frazione',diag:'Semplificare in diagonale',vert:'Semplificare in verticale',semp:'Dividere per un divisore comune',oriz:'Moltiplicare in orizzontale'},fr:{rib:'Retourner la deuxième fraction',diag:'Simplifier en diagonale',vert:'Simplifier à la verticale',semp:'Diviser par un diviseur commun',oriz:'Multiplier à l’horizontale'}}},
+ 'frazioni-equivalenti':{titolo:{it:'Frazioni equivalenti',fr:'Fractions équivalentes'},breve:{it:'Equivalenti',fr:'Équivalentes'},
+  codici:['COLORE_SBAGLIATO','NUM_SBAGLIATO','DEN_SBAGLIATO','NON_ANCORA','RISPOSTA_SBAGLIATA','RIDUCI_NON_FINITA'],
+  fase:['colora','leggi','leggi','trasforma','leggi','riduci'],
+  fasi:{it:{trasforma:'Trasformare fino al numero giusto',colora:'Colorare la stessa quantità',leggi:'Leggere il numero che manca',riduci:'Ridurre fino ai minimi termini'},fr:{trasforma:'Transformer jusqu’au bon nombre',colora:'Colorier la même quantité',leggi:'Lire le nombre qui manque',riduci:'Simplifier au maximum'}}},
  'mcm':{titolo:{it:'Minimo comune multiplo',fr:'Plus petit commun multiple'},breve:{it:'mcm',fr:'ppcm'},
   codici:['MCM_PRODOTTO','MCM_MCD','MCM_SOMMA','MCM_NON_MINIMO','MCM_MASSIMO','MCM_NON_COMUNE','LISTA_MULTIPLO_SBAGLIATO','LISTA_NON_STA','LISTA_STA_INVECE','FATT_NON_PRIMO','FATT_NON_DIVIDE','FATT_QUOZIENTE','FATT_ESPONENTE','FATT_ESP_MINORE','FATT_DIMENTICA_NON_COMUNE','FATT_DIMENTICA_COMUNE','FATT_PRODOTTO','FUORI_ORDINE','MAZZETTO_SBAGLIATO','LATO_DIVISORI','SCEGLI_GRANDE','TABELLINA_ALTRA'],
   fase:['mazzetti','mazzetti','lista','mazzetti','lista','mazzetti','lista','lista','lista','scomposizione','scomposizione','scomposizione','potenze','regola','regola','regola','calcolo',null,null,null,null,null],
