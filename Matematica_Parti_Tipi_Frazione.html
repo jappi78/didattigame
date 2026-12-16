@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parti e tipi di frazione</title>
+<style>
+:root{--bg:#FBF7EE;--box:#F3E1DE;--ink:#26332E;--tit:#3F6B53;--main:#F0C75E;--sec:#A9C4A5;--help:#C98B8B;--ok:#2F7D52;--okbg:#DCEFD8;--ko:#A8403F;--kobg:#FADBC5;--line:#B9B2A0;--mut:#5B635E}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg)}
+body{color:var(--ink);font:17px/1.35 Verdana,Arial,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+g[tabindex]:focus{outline:none}
+button:focus-visible,[tabindex]:focus-visible{outline:3px solid #1D4ED8;outline-offset:2px}
+#app{position:relative;height:100vh;height:100dvh;min-height:520px;max-width:1180px;margin:0 auto;padding:10px 14px;display:flex;flex-direction:column;gap:8px;overflow:hidden}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.hd h1{margin:0;font-size:20px;color:var(--tit)}
+.sub{display:flex;align-items:center;gap:8px;font-size:14px;flex-wrap:wrap}
+.tit{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.cnt{display:inline-flex;align-items:center;gap:8px;min-height:28px;padding:2px 11px;border:1.5px solid var(--line);border-radius:15px;background:#fff;font-size:15px;color:var(--ink);white-space:nowrap;font-weight:400}.cnt b{font-size:17px}.cnt.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok)}.cnt .dots{display:flex;gap:3px}.cnt .dots i{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--mut);box-sizing:border-box}.cnt .dots i.f{background:var(--tit);border-color:var(--tit)}.cnt .dots i.c{border:3px solid var(--ink)}
+.tools{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.tb{height:46px;min-width:46px;padding:0 12px;font-size:15px;border-radius:10px;border:2px solid var(--tit);background:var(--bg);display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.tb.on{background:var(--tit);color:#fff;font-weight:700}
+.seg{display:inline-flex;align-items:center;border:2px solid var(--tit);border-radius:10px;overflow:hidden;height:46px}
+.seg span{padding:0 8px;font-size:14px}
+.seg button{height:100%;min-width:42px;border:0;background:var(--bg);font-size:16px}
+.seg button.on{background:var(--tit);color:#fff;font-weight:700}
+.phs{display:flex;gap:8px}
+.ph{flex:1;min-height:42px;display:flex;align-items:center;gap:8px;padding:0 12px;border-radius:10px;border:2px solid #C9C2B0;color:var(--mut);font-size:16px}
+.ph.on{border:3px solid var(--c);background:var(--t);color:var(--c);font-weight:700}
+.ph.done{border-style:dashed}
+.ph small{margin-left:auto;font-size:12px}
+.ins{min-height:30px;font-size:18px;font-weight:700}
+.mid{flex:1;min-height:0;display:flex;gap:10px}
+.scn{flex:1;min-width:0;border-radius:16px;border:3px solid #E3D3CF;background:#FFFDF8;display:flex}
+.scn svg{width:100%;height:100%;display:block}
+.pan{width:290px;border-radius:16px;border:3px solid var(--c,#E3D3CF);background:var(--box);padding:12px;display:flex;flex-direction:column;gap:8px;overflow:auto}
+.pan h2{margin:0;font-size:18px;line-height:1.3}
+.pan p{margin:0;font-size:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.k{min-height:46px;font-size:24px;font-weight:700;border-radius:10px;border:2px solid var(--ink);background:var(--bg)}
+.wide{min-height:46px;padding:4px 10px;font-size:16px;border-radius:10px;border:2px solid var(--ink);background:var(--bg)}
+.lnk{min-height:40px;border:0;background:none;text-decoration:underline;font-size:15px}
+.disp{min-height:50px;border-radius:10px;border:2px solid var(--ink);background:#fff;font-size:26px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px}
+.fb{min-height:56px;border-radius:10px;border:2px dashed var(--line);display:flex;align-items:center;gap:10px;padding:4px 12px;font-size:16px;color:var(--mut)}
+.fb svg{flex:none}
+.fb.ok{border:3px solid var(--ok);background:var(--okbg);color:#1F5A3A}
+.fb.err{border:3px solid var(--ko);background:var(--kobg);color:#7A2726}
+.fb.aiuto{border:3px solid var(--help);background:#F6E6E6;color:#5E2F2F}
+.fb.info{border:2px solid var(--line);color:var(--ink)}
+.qd{height:84px;border-radius:12px;background:var(--box);padding:6px 10px;display:flex;gap:10px;overflow:auto}
+.qd b.t{flex:none;width:76px;font-size:14px;color:var(--tit);line-height:1.2;padding-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:5px 8px;align-content:flex-start}
+.chip{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 10px;border-radius:8px;background:var(--bg);border:2px solid var(--c);font-size:15px;white-space:nowrap}
+.bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.bt{min-height:50px;padding:0 16px;font-size:16px;border-radius:12px;border:0;display:inline-flex;align-items:center;gap:8px}
+.bt.sec{background:var(--sec)}.bt.help{background:var(--help)}.bt.out{background:var(--bg);border:2px solid var(--tit)}
+.bt.main{background:var(--main);font-weight:700;margin-left:auto}
+.ink{fill:var(--ink)}
+svg text{font-family:Verdana,Arial,sans-serif;font-weight:700;text-anchor:middle;dominant-baseline:central;fill:var(--ink)}
+.cl{cursor:pointer}.cl rect{fill:var(--bg);stroke:var(--line);stroke-width:2;stroke-dasharray:6 5}
+.cl.sel rect{fill:var(--t);stroke:var(--c);stroke-width:5;stroke-dasharray:none}.cl.sel text{fill:var(--c)}
+.cl.hot rect{stroke:var(--c);stroke-width:3}
+.cl.off{cursor:default}.cl.off rect{fill:none;stroke:none}
+.old{fill:#7A827D}
+.ov{position:absolute;inset:0;background:rgba(38,51,46,.45);display:flex;align-items:center;justify-content:center;padding:12px;z-index:5}
+.card{background:var(--bg);border-radius:16px;border:3px solid var(--tit);padding:18px;max-width:640px;width:100%;max-height:100%;overflow:auto;display:flex;flex-direction:column;gap:12px}
+.card h2{margin:0;color:var(--tit);font-size:22px}
+.card p{margin:0}
+.sig{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
+.dr{position:absolute;top:66px;right:14px;width:400px;max-width:calc(100% - 28px);background:var(--bg);border:3px solid var(--tit);border-radius:16px;padding:10px;z-index:4;display:flex;flex-direction:column;gap:8px}
+.dr .top{display:flex;align-items:center;justify-content:space-between;font-weight:700;color:var(--tit)}
+.tav{border-collapse:collapse;width:100%;table-layout:fixed}
+.tav td,.tav th{height:32px;text-align:center;font-size:15px;border:1px solid #D8CFBB;padding:0}
+.tav th{background:var(--sec)}.tav td.h{background:#FBE9B4}.tav td.x{background:var(--main);font-weight:700}
+.tav td{cursor:pointer}
+.ck{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+/* voto e codice DG2 */
+.voto{display:flex;align-items:baseline;gap:10px;font-weight:700}
+.voto b{font-size:64px;line-height:1}.voto small{font-size:20px;color:var(--mut)}
+.vok{color:var(--ok)}.vko{color:var(--ko)}
+.box{border-radius:14px;background:#fff;padding:12px 14px;font-size:14px;line-height:1.5}
+.tok{width:100%;min-height:74px;resize:none;border:1px solid var(--line);border-radius:10px;padding:8px;font:12px/1.4 Menlo,Consolas,monospace;color:var(--ink);background:#fff;word-break:break-all}
+a.bt{color:inherit;text-decoration:none}
+pre{margin:0;max-height:220px;overflow:auto;background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px;font-size:12px}
+.rip li{margin-bottom:8px}
+@keyframes pop{0%{transform:scale(.92)}45%{transform:scale(1.04)}100%{transform:scale(1)}}
+@keyframes shk{20%{transform:translateX(-10px)}40%{transform:translateX(9px)}60%{transform:translateX(-6px)}80%{transform:translateX(4px)}}
+@keyframes okf{0%,60%{border-color:var(--ok);background:var(--okbg)}}
+@keyframes kof{0%,60%{border-color:var(--ko);background:var(--kobg)}}
+.fb.fresh{animation:pop .5s ease-out 1}
+.scn.fresh-ok{animation:okf .9s ease-out 1}
+.scn.fresh-err{animation:kof .9s ease-out 1,shk .45s ease-out 1}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:940px){.tb .lb{display:none}.hd h1{font-size:18px}.ph{font-size:14px;padding:0 8px}.pan{width:250px}}
+
+@media(max-height:680px) and (min-width:721px){.qd{height:46px}.fb{min-height:46px;font-size:15px}.ph{min-height:36px}.ph small{display:none}.ins{font-size:16px;min-height:24px}.pan{padding:8px;gap:6px}.pan h2{font-size:16px}.k{min-height:36px;font-size:20px}.wide{min-height:38px;font-size:15px}.lnk{min-height:30px}.disp{min-height:38px;font-size:22px}.bt{min-height:44px}.tb,.seg{height:42px}}
+@media(max-width:720px){#app{height:auto;min-height:0;overflow:visible}.mid{flex-direction:column}.scn{height:66vw;min-height:230px;flex:none}.pan{width:auto}.ph:not(.on) .lb{display:none}.ph:not(.on){flex:none}.ph{min-width:0;padding:4px 8px;line-height:1.15}.ph small{display:none}.qd{height:auto;min-height:60px}.dr{top:8px;right:8px;max-width:calc(100% - 16px)}.bt.main{margin-left:0}}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.opsd{display:grid;grid-template-columns:1fr 1fr 1.7fr;gap:7px}.opsd .disp{min-height:46px}.ops{display:grid;grid-template-columns:1fr 1fr;gap:7px}.k.on{background:var(--tit);color:#fff;border-color:var(--tit)}
+.fb.prova{border:3px solid var(--ko);background:#FBEDE4;color:#7A2726}
+.pz{cursor:pointer}.pz:focus-visible{outline:none;stroke:#1D4ED8;stroke-width:3}
+@keyframes entra{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+@keyframes taglio{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.nw{animation:entra .45s ease-out}.tg{transform-box:fill-box;transform-origin:center;animation:taglio .5s ease-out .25s both}
+@media(max-height:680px) and (min-width:721px){.pan>p.da{display:none}.ops .k{min-height:32px;font-size:18px}.grid4,.ops,.opsd{gap:5px}.opsd .disp{min-height:36px;font-size:22px}.opsd .k{min-height:36px}}
+@media(max-width:940px){.seg button{min-width:36px}}
+.tap{cursor:pointer}
+</style></head><body><div id="app"></div>
+<script>
+(function(G){'use strict';
+/* ============ DATI DELL'APP ============ */
+const APP_ID='frazioni-parti-tipi',VERSIONE='1.0.0';
+/* ============ CONFIGURAZIONE (l'educatore può cambiare questi valori) ============ */
+const CONFIG={
+ app:'frazioni-parti-tipi',appId:APP_ID,versione:VERSIONE,
+ minEsercizi:10,          /* esercizi minimi per chiudere la seduta */
+ modoProva:false,         /* true: alla fine mostra la ricevuta (solo per l'educatore) */
+ serieSuggerimento:3,     /* esercizi giusti di fila prima di proporre il livello dopo */
+ maxBarre:4,              /* Riconosco: barre al massimo (una nuova compare quando la precedente è piena) */
+ sigle:['A01','A02','A03','A04','A05','A06','A07','A08','A09','A10','A11','A12','A13','A14','A15','A16','A17','A18','A19'],
+ voto:{mostra:true,pesoErrore:0.15,pesoAiuto:0.05,minimoCompletato:0.4,min:4,max:10},
+ chiaveRisultati:'didattigame-risultati-v1', /* uguale nell'app Risultati */
+ urlRisultati:'Matematica_Risultati.html'    /* stessa cartella; '' per nascondere il pulsante */
+};
+
+/* ============ 1. MODEL: stato puro e serializzabile ============ */
+/* Tre giochi.  leggi: figura divisa in d parti uguali, n colorate → scrivo denominatore e numeratore (liv. 2-3: poi tocco i nomi).
+   riconosci: coloro n/d su barre da d parti, poi scelgo propria / impropria / apparente (apparente: scrivo quanti interi).
+   confronto ★: numeri grandi; confronto numeratore e denominatore (<, =, >), poi scelgo il tipo (apparente: quanti interi). */
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+function rngSeme(s){return function(){s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const tipoDi=(n,d)=>n<d?'propria':n%d===0?'apparente':'impropria';
+const segnoDi=(n,d)=>n<d?'<':n===d?'=':'>';
+const GRIGLIE={4:[2,2],6:[2,3],8:[2,4],9:[3,3],10:[2,5],12:[3,4]};
+function esercizio(modo,n,d,extra){const tipo=tipoDi(n,d);
+ const fasi=modo==='leggi'?(extra&&extra.nomi?['leggi','nomi']:['leggi']):modo==='riconosci'?['colora','tipo']:['confronta','tipo'];
+ if(modo!=='leggi'&&tipo==='apparente')fasi.push('interi');
+ const tip=modo==='leggi'?'leggi':modo==='riconosci'?tipo:'confronto-'+tipo;
+ const ab=modo==='leggi'?['legge-frazione'].concat(extra&&extra.nomi?['nomi-parti']:[]):modo==='riconosci'?['colora-frazione','riconosce-tipo']:['confronta-termini','riconosce-tipo'];
+ return Object.assign({modo,n,d,tipo,fasi,tipologia:tip,abilita:PLUGIN.etichetteAbilita.filter(x=>ab.some(y=>x.endsWith('.'+y)))},extra||{})}
+/* barre visibili nel gioco Riconosco: una in più per ogni barra piena (dalla prima), fino a maxBarre */
+function barreVisibili(col,d){let b=0;const c=new Set(col);while(b<CONFIG.maxBarre-1){let piena=true;for(let j=0;j<d;j++)if(!c.has(b*d+j)){piena=false;break}if(!piena)break;b++}return b+1}
+function pota(col,d){let c=col.slice();for(let g=0;g<6;g++){const m=barreVisibili(c,d)*d,c2=c.filter(i=>i<m);if(c2.length===c.length)break;c=c2}return c}
+function nuovoStato(P,livello,rng,epoca,expr){expr=expr||P.genera(livello,rng,'leggi');
+ return{epoca:epoca||0,argomento:P.id,livello,expr,fase:0,sel:null,input:'',ris:{n:null,d:null,nomi:0,col:[],tipo:null,confr:null,q:null},passi:[],storia:[],fb:null,finito:false,aiutoLiv:0,
+  stat:{errori:0,codici:[],esplorazioni:0,aiuti:0,annulla:0,mosse:0}}}
+
+/* ============ MOTORE: una sola funzione pura ============ */
+function riduci(P,s0,az){const s=JSON.parse(JSON.stringify(s0));s.fb=null;
+ const e=s.expr,f=e.fasi[s.fase],D={n:e.n,d:e.d,tipo:e.tipo,modo:e.modo,q:e.n/e.d,segno:segnoDi(e.n,e.d)};
+ const fb=(tipo,codice,dati)=>{s.fb={tipo,codice,dati:dati||{}};return s};
+ const err=(codice,dati)=>{s.stat.errori++;s.stat.codici.push(codice);return fb('err',codice,dati)};
+ const salva=()=>{s.storia.push(JSON.stringify({fase:s0.fase,ris:s0.ris,passi:s0.passi}));s.stat.mosse++;s.aiutoLiv=0};
+ const avanti=(codice)=>{s.fase++;s.sel=null;s.input='';if(s.fase>=e.fasi.length){s.finito=true;return fb('ok','ESERCIZIO_FINITO',D)}return fb('ok',codice,D)};
+ const scrivi=()=>{if(az.k==='canc')s.input=s.input.slice(0,-1);else if(s.input.length<3)s.input+=String(az.k);return s};
+ if(s.finito){if(az.t==='annulla'||az.t==='aiuto')return fb('info','GIA_FINITO');s.fb=s0.fb;return s}
+ if(az.t==='annulla'){if(!s.storia.length)return fb('info','NIENTE_DA_ANNULLARE');
+  Object.assign(s,JSON.parse(s.storia.pop()));s.sel=null;s.input='';s.aiutoLiv=0;s.stat.annulla++;return fb('info','ANNULLATO')}
+ if(az.t==='aiuto'){s.stat.aiuti++;s.aiutoLiv=Math.min(3,s.aiutoLiv+1);return fb('aiuto','AIUTO',P.aiuto(s,s.aiutoLiv))}
+ if(f==='leggi'){
+  if(az.t==='casella'){if(s.ris[az.id]!=null||!['n','d'].includes(az.id))return s;s.sel=az.id;s.input='';return s}
+  if(az.t==='tasto'){if(!s.sel)return fb('info','TOCCA_CASELLA');return scrivi()}
+  if(az.t==='ok'){if(!s.sel)return fb('info','TOCCA_CASELLA');if(s.input==='')return fb('info','SCRIVI_NUMERO');
+   const x=+s.input,id=s.sel,giusto=id==='n'?e.n:e.d;
+   if(x!==giusto){s.input='';return err(id==='n'?'NUM_SBAGLIATO':'DEN_SBAGLIATO',Object.assign({x},D))}
+   salva();s.ris[id]=x;s.passi.push({f,k:id,v:x});s.input='';
+   if(s.ris.n!=null&&s.ris.d!=null)return avanti('FRAZIONE_LETTA');
+   s.sel=id==='n'?'d':'n';return fb('ok',id==='n'?'LETTO_N':'LETTO_D',D)}
+  return s}
+ if(f==='nomi'){if(az.t!=='nome')return s;const want=e.nomi[s.ris.nomi];
+  if(az.id!==want)return err('NOME_SBAGLIATO',Object.assign({id:az.id,want},D));
+  salva();s.ris.nomi++;s.passi.push({f,k:want});if(s.ris.nomi>=e.nomi.length)return avanti('NOMI_OK');return fb('ok','NOME_OK',Object.assign({id:want},D))}
+ if(f==='colora'){
+  if(az.t==='pezzo'){const c=new Set(s.ris.col),i=+az.i;if(c.has(i))c.delete(i);else c.add(i);s.ris.col=pota([...c].sort((a,b)=>a-b),e.d);return s}
+  if(az.t==='ok'){const c=s.ris.col.length;if(!c)return fb('info','COLORA_PRIMA');
+   if(c!==e.n)return err('COLORE_SBAGLIATO',Object.assign({c},D));
+   salva();s.passi.push({f,v:e.n});return avanti('COLORATO')}
+  return s}
+ if(f==='confronta'){if(az.t!=='confr')return s;
+  if(az.v!==D.segno)return err('CONFRONTO_SBAGLIATO',Object.assign({v:az.v},D));
+  salva();s.ris.confr=az.v;s.passi.push({f,v:az.v});return avanti('CONFRONTO_OK')}
+ if(f==='tipo'){if(az.t!=='tipo')return s;
+  if(az.v!==e.tipo)return err('TIPO_SBAGLIATO',Object.assign({v:az.v},D));
+  salva();s.ris.tipo=az.v;s.passi.push({f,v:az.v});return avanti('TIPO_OK')}
+ if(f==='interi'){
+  if(az.t==='tasto')return scrivi();
+  if(az.t==='ok'){if(s.input==='')return fb('info','SCRIVI_NUMERO');const x=+s.input;
+   if(x!==D.q){s.input='';return err('INTERI_SBAGLIATO',Object.assign({x},D))}
+   salva();s.ris.q=x;s.passi.push({f,v:x});return avanti('INTERI_OK')}
+  return s}
+ return s}
+
+/* ============ 2. REGOLE DELL'ARGOMENTO (plugin): parti e tipi di frazione ============ */
+const A_='frazioni.parti-tipi.';
+const PLUGIN={
+ id:'frazioni.parti-tipi',
+ tipologie:['leggi','propria','impropria','apparente','confronto-propria','confronto-impropria','confronto-apparente'], /* solo aggiunte in fondo (codice DG2) */
+ codiciErrore:['NUM_SBAGLIATO','DEN_SBAGLIATO','NOME_SBAGLIATO','COLORE_SBAGLIATO','TIPO_SBAGLIATO','INTERI_SBAGLIATO','CONFRONTO_SBAGLIATO'],
+ faseErrore:{NUM_SBAGLIATO:'leggi',DEN_SBAGLIATO:'leggi',NOME_SBAGLIATO:'nomi',COLORE_SBAGLIATO:'colora',TIPO_SBAGLIATO:'tipo',INTERI_SBAGLIATO:'interi',CONFRONTO_SBAGLIATO:'confronta'},
+ fasiRipasso:['leggi','nomi','colora','confronta','tipo','interi'],
+ titolo:{it:'Parti e tipi di frazione',fr:'Parties et types de fractions'},
+ etichetteAbilita:[A_+'legge-frazione',A_+'nomi-parti',A_+'colora-frazione',A_+'riconosce-tipo',A_+'confronta-termini'],
+ genera(livello,rng,modo){const R=(a,b)=>a+Math.floor(rng()*(b-a+1)),L=[1,2,3].includes(livello)?livello:1,P_=a=>a[Math.floor(rng()*a.length)];
+  if(modo==='riconosci'||modo==='confronto'){const tipo=P_(['propria','impropria','apparente']);
+   const dMax=modo==='riconosci'?[6,8,10][L-1]:[12,30,99][L-1],nMax=modo==='riconosci'?null:[60,150,300][L-1];
+   for(let t=0;t<500;t++){const d=R(2,dMax),top=modo==='riconosci'?(L===1?2:3)*d:nMax;let n;
+    if(tipo==='propria')n=R(1,d-1);
+    else if(tipo==='apparente'){const mM=Math.floor(top/d);if(mM<1)continue;n=d*R(1,Math.min(mM,modo==='riconosci'?(L===1?2:3):mM))}
+    else{if(top<d+2)continue;n=R(d+1,top-1);if(n%d===0)continue}
+    if(modo==='confronto'&&tipo!=='propria'&&L>1&&n<10)continue;
+    return esercizio(modo,n,d)}
+   return esercizio(modo,7,4)}
+  const d=R(2,[6,10,12][L-1]),n=R(1,d-1),forme=['barra'].concat(d<=10?['cerchio']:[],GRIGLIE[d]?['griglia']:[]),forma=P_(forme);
+  let pos=[...Array(n).keys()];
+  if(L>1){const a=[...Array(d).keys()];for(let i=a.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[a[i],a[j]]=[a[j],a[i]]}pos=a.slice(0,n).sort((x,y)=>x-y)}
+  const nomi=L>1?(()=>{const a=['n','l','d'];for(let i=2;i>0;i--){const j=Math.floor(rng()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a})():null;
+  return esercizio('leggi',n,d,{forma,pos,nomi})},
+ mossaGiusta(s){if(s.finito)return[];const e=s.expr,f=e.fasi[s.fase];
+  if(f==='leggi'){const id=s.ris.d==null?'d':'n',v=id==='n'?e.n:e.d;return[{t:'casella',id},...String(v).split('').map(k=>({t:'tasto',k})),{t:'ok'}]}
+  if(f==='nomi')return[{t:'nome',id:e.nomi[s.ris.nomi]}];
+  if(f==='colora'){const c=new Set(s.ris.col),out=[];for(let i=0;i<e.n;i++)if(!c.has(i))out.push({t:'pezzo',i});return out.concat([{t:'ok'}])}
+  if(f==='confronta')return[{t:'confr',v:segnoDi(e.n,e.d)}];
+  if(f==='tipo')return[{t:'tipo',v:e.tipo}];
+  return[...String(e.n/e.d).split('').map(k=>({t:'tasto',k})),{t:'ok'}]},
+ risolvi(expr){let s=nuovoStato(PLUGIN,0,null,0,JSON.parse(JSON.stringify(expr)));const out=[];let g=0;
+  while(!s.finito&&g++<12){for(const az of PLUGIN.mossaGiusta(s)){out.push(az);s=riduci(PLUGIN,s,az)}}return out},
+ aiuto(s,liv){const e=s.expr,f=e.fasi[s.fase];return{k:f+'_'+Math.min(liv,2),n:e.n,d:e.d,tipo:e.tipo,modo:e.modo,c:s.ris.col.length,want:e.nomi?e.nomi[s.ris.nomi]:null,q:e.n/e.d,segno:segnoDi(e.n,e.d)}}
+};
+/* ============ TESTI IT / FR ============ */
+const T={
+it:{titolo:'Parti e tipi di frazione',liv:'Livello',es:'Esercizio',di:'di',fatti:'fatti',pronto:'puoi chiudere',tavola:'Tavola',calc:'Calcolatrice',ripasso:'Ripasso',sigla:'Sigla',
+ modi:{leggi:'Leggo',riconosci:'Riconosco',confronto:'Confronto ★'},
+ fasi:{leggi:{leggi:'Leggo la frazione',nomi:'I nomi delle parti'},riconosci:{colora:'Coloro',tipo:'Che frazione è?',interi:'Quanti interi?'},confronto:{confronta:'Confronto',tipo:'Che frazione è?',interi:'Quanti interi?'}},adesso:'ADESSO',fatto:'FATTO',
+ nomi:{n:'numeratore',l:'linea di frazione',d:'denominatore'},tipi:{propria:'Propria',impropria:'Impropria',apparente:'Apparente'},intero:'1 intero',colorate:'colorate',
+ ins:{leggi:'Cosa vedi? Tocca una casella e scrivi il numero.',nomi:w=>`Tocca nella frazione: ${{n:'il numeratore',l:'la linea di frazione',d:'il denominatore'}[w]}.`,
+  colora:(n,d)=>`Colora ${n}/${d}: tocca le parti, poi premi “Ho colorato”.`,tipo:'Che frazione è?',interi:(n,d)=>`Quanti interi sono ${n}/${d}?`,confronta:'Confronta il numeratore con il denominatore.',fine:'Esercizio finito!'},
+ hoColorato:'Ho colorato',toccaNome:'Tocca nella frazione:',confrP:'Il numeratore è… del denominatore',confrN:{'<':'più piccolo','=':'uguale','>':'più grande'},
+ canc:'Cancella',okk:'OK',finePan:'Hai finito questo esercizio.',suLiv:n=>`Prova il livello ${n}`,chiudi:'Ho finito per oggi',
+ indietro:'Indietro',aiuto:'Aiuto',nuovo:'Nuovo esercizio',
+ passi:'I miei passi',passiVuoto:'Qui restano scritti i tuoi passi.',fbVuoto:'Qui compare la risposta.',
+ scegliSigla:'Scegli la tua sigla',inizia:'Tocca la tua sigla per iniziare.',chiudiX:'Chiudi',
+ vedoVoto:'Vedo il mio voto',votoTit:'Il tuo voto',statT:(n,p,e)=>`${n} esercizi · ${p} al primo colpo · ${e} errori`,daRip:'Da ripassare',errN:n=>n===1?'1 errore':`${n} errori`,
+ tokTit:'Il tuo codice risultato',tokIstr:'Copialo e incollalo nell’app Risultati: serve anche per le tue missioni.',copia:'Copia il codice',copiato:'Copiato ✓',copiaMan:'Tieni premuto sul codice, scegli «Seleziona tutto» e poi «Copia».',apriRis:'Apri i Risultati',
+ giud:{g4:'Non ancora sufficiente. Non scoraggiarti: ogni esercizio ti allena. Ripassa e riprova.',g5:'Quasi sufficiente: ti manca poco. Ripassa e riprova.',g6:'Sufficiente: ce l’hai fatta!',g7:'Bene! Stai prendendo il ritmo.',g8:'Molto bene! Il metodo funziona.',g9:'Ottimo lavoro! Sei preciso.',g10:'Eccellente! Un lavoro perfetto.'},
+ fasiR:{leggi:'Leggere numeratore e denominatore',nomi:'I nomi delle parti della frazione',colora:'Colorare la frazione',confronta:'Confrontare numeratore e denominatore',tipo:'Riconoscere propria, impropria, apparente',interi:'Trovare quanti interi (divisione)'},
+ fineTit:'Allenamento completato!',fineTxt:(n,p)=>`Hai fatto ${n} esercizi. ${p} al primo colpo. Ogni esercizio ti allena.`,continuo:'Continuo ancora',nuovaSeduta:'Nuova seduta',ricevuta:'Ricevuta (solo per l’educatore)',
+ rip:['Il <b>denominatore</b> dice in quante parti <b>uguali</b> è diviso l’intero. Il <b>numeratore</b> dice quante parti prendi. La <b>linea di frazione</b> vuol dire diviso.',
+  '<b>Propria</b>: il numeratore è più piccolo del denominatore. Vale <b>meno di 1 intero</b>.',
+  '<b>Impropria</b>: il numeratore è più grande del denominatore. Vale <b>più di 1 intero</b>.',
+  '<b>Apparente</b>: il numeratore è un multiplo del denominatore. Vale uno o più <b>interi esatti</b>: 15/15 = 1, 80/8 = 10.',
+  'Per capire se è apparente dividi il numeratore per il denominatore: se <b>non c’è resto</b>, è apparente.'],
+ ok:{LETTO_D:d=>`Giusto: l’intero è diviso in ${d.d} parti uguali.`,LETTO_N:d=>`Giusto: le parti colorate sono ${d.n}.`,FRAZIONE_LETTA:d=>`Bravo! Hai scritto ${d.n}/${d.d}.`,
+  NOME_OK:d=>`Giusto: questo è ${{n:'il numeratore',l:'la linea di frazione',d:'il denominatore'}[d.id]}.`,NOMI_OK:()=>'Bravo! Conosci i nomi delle parti.',
+  COLORATO:d=>`Giusto: hai colorato ${d.n} parti da 1/${d.d}.`,CONFRONTO_OK:d=>`Giusto: ${d.n} ${d.segno} ${d.d}.`,
+  TIPO_OK:d=>d.tipo==='propria'?`Giusto: ${d.n}/${d.d} è propria, vale meno di 1 intero.`:d.tipo==='impropria'?`Giusto: ${d.n}/${d.d} è impropria, vale più di 1 intero.`:`Giusto: ${d.n}/${d.d} è apparente, vale interi esatti.`,
+  INTERI_OK:d=>`Giusto: ${d.n}/${d.d} = ${d.q}.`,
+  ESERCIZIO_FINITO:d=>d.modo==='leggi'?`Bravo! La frazione è ${d.n}/${d.d}.`:d.tipo==='apparente'?`Bravo! ${d.n}/${d.d} è apparente: ${d.n} ÷ ${d.d} = ${d.q}.`:`Bravo! ${d.n}/${d.d} è ${d.tipo}.`},
+ err:{NUM_SBAGLIATO:d=>`Non sono ${d.x}. Il numeratore conta le parti colorate: contale una per una.`,DEN_SBAGLIATO:d=>`Non sono ${d.x}. Il denominatore conta tutte le parti uguali dell’intero, anche quelle bianche.`,
+  NOME_SBAGLIATO:d=>`Quello è ${{n:'il numeratore',l:'la linea di frazione',d:'il denominatore'}[d.id]}. Cerca ${{n:'il numeratore',l:'la linea di frazione',d:'il denominatore'}[d.want]}.`,
+  COLORE_SBAGLIATO:d=>`Hai colorato ${d.c} parti. Il numeratore ${d.n} dice quante parti colorare.`,
+  CONFRONTO_SBAGLIATO:d=>`Guarda bene ${d.n} e ${d.d}: quale numero è più grande?`,
+  TIPO_SBAGLIATO:d=>d.modo==='riconosci'?'Guarda le barre colorate: arrivano a meno di 1 intero, a più di 1 intero o a interi esatti?':`Il numeratore è ${d.segno==='<'?'più piccolo del':d.segno==='='?'uguale al':'più grande del'} denominatore.${d.segno==='<'?'':' Prova a dividere: c’è resto?'}`,
+  INTERI_SBAGLIATO:d=>`${d.n} ÷ ${d.d} non fa ${d.x}. Usa la tavola pitagorica.`},
+ info:{NIENTE_DA_ANNULLARE:'Non c’è niente da annullare.',ANNULLATO:'Ho annullato l’ultimo passo.',SCRIVI_NUMERO:'Scrivi prima un numero.',TOCCA_CASELLA:'Prima tocca la casella del numeratore o del denominatore.',COLORA_PRIMA:'Colora prima le parti.',GIA_FINITO:'Questo esercizio è finito. Premi “Nuovo esercizio”.'},
+ aiutoT:{leggi_1:()=>'Il denominatore dice in quante parti uguali è diviso l’intero. Il numeratore dice quante parti sono colorate.',leggi_2:()=>'Conta con il dito: prima tutte le parti, poi solo quelle colorate.',
+  nomi_1:()=>'Il numeratore conta le parti prese, il denominatore le parti dell’intero. In mezzo c’è la linea di frazione.',nomi_2:d=>`Il numeratore è ${d.n}, il denominatore è ${d.d}.`,
+  colora_1:d=>`Il denominatore ${d.d}: ogni barra ha ${d.d} parti. Il numeratore ${d.n}: colora ${d.n} parti.`,colora_2:d=>`Hai colorato ${d.c} parti. Ne servono ${d.n}.`,
+  confronta_1:()=>'Il numero con più cifre è più grande. Se le cifre sono tante uguali, guarda la prima.',confronta_2:d=>`${d.n} ${d.segno} ${d.d}.`,
+  tipo_1:()=>'Propria: meno di 1 intero. Impropria: più di 1 intero. Apparente: interi esatti, la divisione non ha resto.',
+  tipo_2:d=>d.n<d.d?`${d.n} è più piccolo di ${d.d}.`:`Calcola ${d.n} ÷ ${d.d}: ${d.n%d.d===0?'non c’è resto':'c’è resto'}.`,
+  interi_1:d=>`Calcola ${d.n} ÷ ${d.d}.`,interi_2:d=>`Nella tavola pitagorica cerca ${d.n} nella riga del ${d.d}: in cima alla colonna c’è il risultato.`},
+ giusto:'Giusto',sbagliato:'Riprova',aiutoL:'Aiuto'},
+fr:{titolo:'Parties et types de fractions',liv:'Niveau',es:'Exercice',di:'sur',fatti:'faits',pronto:'tu peux finir',tavola:'Table',calc:'Calculatrice',ripasso:'Rappel',sigla:'Code',
+ modi:{leggi:'Je lis',riconosci:'Je reconnais',confronto:'Je compare ★'},
+ fasi:{leggi:{leggi:'Je lis la fraction',nomi:'Les noms des parties'},riconosci:{colora:'Je colorie',tipo:'Quelle fraction ?',interi:'Combien d’unités ?'},confronto:{confronta:'Je compare',tipo:'Quelle fraction ?',interi:'Combien d’unités ?'}},adesso:'ICI',fatto:'FAIT',
+ nomi:{n:'numérateur',l:'barre de fraction',d:'dénominateur'},tipi:{propria:'Propre',impropria:'Impropre',apparente:'Apparente'},intero:'1 unité',colorate:'coloriées',
+ ins:{leggi:'Que vois-tu ? Touche une case et écris le nombre.',nomi:w=>`Touche dans la fraction : ${{n:'le numérateur',l:'la barre de fraction',d:'le dénominateur'}[w]}.`,
+  colora:(n,d)=>`Colorie ${n}/${d} : touche les parties, puis appuie sur « J’ai colorié ».`,tipo:'Quelle fraction est-ce ?',interi:(n,d)=>`Combien d’unités font ${n}/${d} ?`,confronta:'Compare le numérateur et le dénominateur.',fine:'Exercice terminé !'},
+ hoColorato:'J’ai colorié',toccaNome:'Touche dans la fraction :',confrP:'Le numérateur est… que le dénominateur',confrN:{'<':'plus petit','=':'égal','>':'plus grand'},
+ canc:'Effacer',okk:'OK',finePan:'Tu as terminé cet exercice.',suLiv:n=>`Essaie le niveau ${n}`,chiudi:'J’ai fini pour aujourd’hui',
+ indietro:'Retour',aiuto:'Aide',nuovo:'Nouvel exercice',
+ passi:'Mes étapes',passiVuoto:'Tes étapes restent écrites ici.',fbVuoto:'La réponse apparaît ici.',
+ scegliSigla:'Choisis ton code',inizia:'Touche ton code pour commencer.',chiudiX:'Fermer',
+ vedoVoto:'Je vois ma note',votoTit:'Ta note',statT:(n,p,e)=>`${n} exercices · ${p} du premier coup · ${e} erreurs`,daRip:'À réviser',errN:n=>n===1?'1 erreur':`${n} erreurs`,
+ tokTit:'Ton code résultat',tokIstr:'Copie-le et colle-le dans l’app Résultats : il sert aussi pour tes missions.',copia:'Copier le code',copiato:'Copié ✓',copiaMan:'Appuie longtemps sur le code, choisis « Tout sélectionner » puis « Copier ».',apriRis:'Ouvrir les Résultats',
+ giud:{g4:'Pas encore suffisant. Ne te décourage pas : chaque exercice t’entraîne. Révise et réessaie.',g5:'Presque suffisant : il te manque peu. Révise et réessaie.',g6:'Suffisant : tu as réussi !',g7:'Bien ! Tu prends le rythme.',g8:'Très bien ! La méthode marche.',g9:'Excellent travail ! Tu es précis.',g10:'Parfait ! Un travail sans faute.'},
+ fasiR:{leggi:'Lire numérateur et dénominateur',nomi:'Les noms des parties de la fraction',colora:'Colorier la fraction',confronta:'Comparer numérateur et dénominateur',tipo:'Reconnaître propre, impropre, apparente',interi:'Trouver combien d’unités (division)'},
+ fineTit:'Entraînement terminé !',fineTxt:(n,p)=>`Tu as fait ${n} exercices. ${p} du premier coup. Chaque exercice t’entraîne.`,continuo:'Je continue encore',nuovaSeduta:'Nouvelle séance',ricevuta:'Reçu (seulement pour l’éducateur)',
+ rip:['Le <b>dénominateur</b> dit en combien de parties <b>égales</b> l’unité est partagée. Le <b>numérateur</b> dit combien de parties tu prends. La <b>barre de fraction</b> veut dire divisé.',
+  '<b>Propre</b> : le numérateur est plus petit que le dénominateur. Elle vaut <b>moins de 1 unité</b>.',
+  '<b>Impropre</b> : le numérateur est plus grand que le dénominateur. Elle vaut <b>plus de 1 unité</b>.',
+  '<b>Apparente</b> : le numérateur est un multiple du dénominateur. Elle vaut une ou plusieurs <b>unités exactes</b> : 15/15 = 1, 80/8 = 10.',
+  'Pour savoir si elle est apparente, divise le numérateur par le dénominateur : s’il <b>n’y a pas de reste</b>, elle est apparente.'],
+ ok:{LETTO_D:d=>`C’est juste : l’unité est partagée en ${d.d} parties égales.`,LETTO_N:d=>`C’est juste : il y a ${d.n} parties coloriées.`,FRAZIONE_LETTA:d=>`Bravo ! Tu as écrit ${d.n}/${d.d}.`,
+  NOME_OK:d=>`C’est juste : c’est ${{n:'le numérateur',l:'la barre de fraction',d:'le dénominateur'}[d.id]}.`,NOMI_OK:()=>'Bravo ! Tu connais les noms des parties.',
+  COLORATO:d=>`C’est juste : tu as colorié ${d.n} parties de 1/${d.d}.`,CONFRONTO_OK:d=>`C’est juste : ${d.n} ${d.segno} ${d.d}.`,
+  TIPO_OK:d=>d.tipo==='propria'?`C’est juste : ${d.n}/${d.d} est propre, elle vaut moins de 1 unité.`:d.tipo==='impropria'?`C’est juste : ${d.n}/${d.d} est impropre, elle vaut plus de 1 unité.`:`C’est juste : ${d.n}/${d.d} est apparente, elle vaut des unités exactes.`,
+  INTERI_OK:d=>`C’est juste : ${d.n}/${d.d} = ${d.q}.`,
+  ESERCIZIO_FINITO:d=>d.modo==='leggi'?`Bravo ! La fraction est ${d.n}/${d.d}.`:d.tipo==='apparente'?`Bravo ! ${d.n}/${d.d} est apparente : ${d.n} ÷ ${d.d} = ${d.q}.`:`Bravo ! ${d.n}/${d.d} est ${d.tipo==='propria'?'propre':'impropre'}.`},
+ err:{NUM_SBAGLIATO:d=>`Ce n’est pas ${d.x}. Le numérateur compte les parties coloriées : compte-les une par une.`,DEN_SBAGLIATO:d=>`Ce n’est pas ${d.x}. Le dénominateur compte toutes les parties égales de l’unité, même les blanches.`,
+  NOME_SBAGLIATO:d=>`Ça, c’est ${{n:'le numérateur',l:'la barre de fraction',d:'le dénominateur'}[d.id]}. Cherche ${{n:'le numérateur',l:'la barre de fraction',d:'le dénominateur'}[d.want]}.`,
+  COLORE_SBAGLIATO:d=>`Tu as colorié ${d.c} parties. Le numérateur ${d.n} dit combien de parties colorier.`,
+  CONFRONTO_SBAGLIATO:d=>`Regarde bien ${d.n} et ${d.d} : quel nombre est le plus grand ?`,
+  TIPO_SBAGLIATO:d=>d.modo==='riconosci'?'Regarde les barres coloriées : moins de 1 unité, plus de 1 unité ou des unités exactes ?':`Le numérateur est ${d.segno==='<'?'plus petit que le':d.segno==='='?'égal au':'plus grand que le'} dénominateur.${d.segno==='<'?'':' Essaie de diviser : y a-t-il un reste ?'}`,
+  INTERI_SBAGLIATO:d=>`${d.n} ÷ ${d.d} ne fait pas ${d.x}. Utilise la table de multiplication.`},
+ info:{NIENTE_DA_ANNULLARE:'Il n’y a rien à annuler.',ANNULLATO:'J’ai annulé la dernière étape.',SCRIVI_NUMERO:'Écris d’abord un nombre.',TOCCA_CASELLA:'Touche d’abord la case du numérateur ou du dénominateur.',COLORA_PRIMA:'Colorie d’abord les parties.',GIA_FINITO:'Cet exercice est terminé. Appuie sur « Nouvel exercice ».'},
+ aiutoT:{leggi_1:()=>'Le dénominateur dit en combien de parties égales l’unité est partagée. Le numérateur dit combien de parties sont coloriées.',leggi_2:()=>'Compte avec le doigt : d’abord toutes les parties, puis seulement les coloriées.',
+  nomi_1:()=>'Le numérateur compte les parties prises, le dénominateur les parties de l’unité. Au milieu, il y a la barre de fraction.',nomi_2:d=>`Le numérateur est ${d.n}, le dénominateur est ${d.d}.`,
+  colora_1:d=>`Le dénominateur ${d.d} : chaque barre a ${d.d} parties. Le numérateur ${d.n} : colorie ${d.n} parties.`,colora_2:d=>`Tu as colorié ${d.c} parties. Il en faut ${d.n}.`,
+  confronta_1:()=>'Le nombre qui a le plus de chiffres est le plus grand. S’ils ont autant de chiffres, regarde le premier.',confronta_2:d=>`${d.n} ${d.segno} ${d.d}.`,
+  tipo_1:()=>'Propre : moins de 1 unité. Impropre : plus de 1 unité. Apparente : des unités exactes, la division n’a pas de reste.',
+  tipo_2:d=>d.n<d.d?`${d.n} est plus petit que ${d.d}.`:`Calcule ${d.n} ÷ ${d.d} : ${d.n%d.d===0?'il n’y a pas de reste':'il y a un reste'}.`,
+  interi_1:d=>`Calcule ${d.n} ÷ ${d.d}.`,interi_2:d=>`Dans la table de multiplication, cherche ${d.n} dans la ligne de ${d.d} : en haut de la colonne, il y a le résultat.`},
+ giusto:'Juste',sbagliato:'Réessaie',aiutoL:'Aide'}};
+(function nb(o){for(const k in o){const v=o[k],f=x=>typeof x==='string'?x.replace(/ ([:!?»;])/g,' $1').replace(/« /g,'« '):x;
+ if(typeof v==='string')o[k]=f(v);else if(typeof v==='function')o[k]=(...a)=>f(v(...a));else if(v&&typeof v==='object')nb(v)}})(T.fr);
+function testoFeedback(fb,lang){const L=T[lang]||T.it;if(!fb)return'';
+ if(fb.tipo==='ok')return L.ok[fb.codice](fb.dati);if(fb.tipo==='err')return L.err[fb.codice](fb.dati);
+ if(fb.tipo==='aiuto')return L.aiutoT[fb.dati.k](fb.dati);return L.info[fb.codice]||''}
+
+/* ============ 4. REGISTRO, VOTO E TOKEN (schema token-v2, codice DG2: stesso blocco di somma e sottrazione) ============ */
+function codiceCasuale(n,rng){const abc='ABCDEFGHJKMNPQRSTUVWXYZ23456789';let o='';
+ if(!rng&&G.crypto&&G.crypto.getRandomValues){const b=new Uint8Array(n);G.crypto.getRandomValues(b);for(const x of b)o+=abc[x%abc.length];return o}
+ rng=rng||Math.random;for(let i=0;i<n;i++)o+=abc[Math.floor(rng()*abc.length)];return o}
+function nuovoRegistro(sigla,lingua,ora,rng){return{codice:codiceCasuale(16,rng),sigla,lingua,app:CONFIG.app,appId:APP_ID,versione:CONFIG.versione,inizio:ora,fine:null,esercizi:[]}}
+function registraEsercizio(reg,s,completato){reg.esercizi.push({argomento:s.argomento,tipologia:s.expr.tipologia,operazione:'=',livello:s.livello,abilita:s.expr.abilita.slice(),
+ esito:!completato?'non_completato':s.stat.errori?'con_errori':'primo_tentativo',errori:s.stat.errori,codiciErrore:s.stat.codici.slice(),esplorazioni:s.stat.esplorazioni||0,aiuti:s.stat.aiuti,annulla:s.stat.annulla})}
+const V=CONFIG.voto;
+const punteggio=e=>e.esito==='non_completato'?0:Math.max(V.minimoCompletato,1-V.pesoErrore*e.errori-V.pesoAiuto*e.aiuti);
+function calcolaVoto(es){if(!es.length)return V.min;const m=es.reduce((t,e)=>t+punteggio(e),0)/es.length;return Math.min(V.max,Math.max(V.min,Math.round(m*20)/2))}
+const giudizio=v=>v<5?'g4':v<6?'g5':v<6.5?'g6':v<7.5?'g7':v<8.5?'g8':v<10?'g9':'g10';
+const fmtVoto=v=>String(v).replace('.',',');
+function daRipassare(es){const c={};es.forEach(e=>e.codiciErrore.forEach(k=>{const f=PLUGIN.faseErrore[k];if(f)c[f]=(c[f]||0)+1}));
+ return PLUGIN.fasiRipasso.map(f=>({fase:f,n:c[f]||0})).filter(x=>x.n).sort((a,b)=>b.n-a.n)}
+function costruisciRicevuta(reg){const e=reg.esercizi,c=k=>e.filter(x=>x.esito===k).length,sum=k=>e.reduce((t,x)=>t+x[k],0);
+ return{schema:'token-v2',seduta:{codice:reg.codice,sigla:reg.sigla,app:reg.app,appId:reg.appId,versione:reg.versione,lingua:reg.lingua,inizio:reg.inizio,fine:reg.fine},
+  riepilogo:{esercizi:e.length,primo_tentativo:c('primo_tentativo'),con_errori:c('con_errori'),non_completato:c('non_completato'),errori:sum('errori'),esplorazioni:sum('esplorazioni'),aiuti:sum('aiuti'),annulla:sum('annulla')},
+  voto:{valore:calcolaVoto(e),scala:V.min+'-'+V.max,regola:'media-punteggi-v1'},
+  esercizi:e.map(x=>({argomento:x.argomento,tipologia:x.tipologia,operazione:x.operazione,livello:x.livello,abilita:x.abilita.slice(),esito:x.esito,errori:x.errori,codiciErrore:x.codiciErrore.slice(),esplorazioni:x.esplorazioni,aiuti:x.aiuti,annulla:x.annulla}))}}
+function validaRicevuta(r){const E=[],str=v=>typeof v==='string'&&v.length>0,int=v=>Number.isInteger(v)&&v>=0,iso=v=>str(v)&&!isNaN(Date.parse(v));
+ if(!r||r.schema!=='token-v2')return['schema'];const s=r.seduta||{},p=r.riepilogo||{},v=r.voto||{};
+ if(!str(s.codice)||s.codice.length<12)E.push('seduta.codice');['sigla','app','appId','versione','lingua'].forEach(k=>str(s[k])||E.push('seduta.'+k));['inizio','fine'].forEach(k=>iso(s[k])||E.push('seduta.'+k));
+ ['esercizi','primo_tentativo','con_errori','non_completato','errori','esplorazioni','aiuti','annulla'].forEach(k=>int(p[k])||E.push('riepilogo.'+k));
+ if(!(typeof v.valore==='number'&&v.valore>=V.min&&v.valore<=V.max&&v.valore*2===Math.round(v.valore*2)))E.push('voto.valore');
+ if(!Array.isArray(r.esercizi))return E.concat('esercizi');if(p.esercizi!==r.esercizi.length)E.push('riepilogo.esercizi≠');
+ r.esercizi.forEach((x,i)=>{const q='esercizi['+i+'].';str(x.argomento)||E.push(q+'argomento');PLUGIN.tipologie.includes(x.tipologia)||E.push(q+'tipologia');OPS.includes(x.operazione)||E.push(q+'operazione');
+  [1,2,3].includes(x.livello)||E.push(q+'livello');ESITI.includes(x.esito)||E.push(q+'esito');['errori','esplorazioni','aiuti','annulla'].forEach(k=>int(x[k])||E.push(q+k));
+  Array.isArray(x.abilita)&&x.abilita.length&&x.abilita.every(a=>PLUGIN.etichetteAbilita.includes(a))||E.push(q+'abilita');
+  Array.isArray(x.codiciErrore)&&x.codiciErrore.length===x.errori&&x.codiciErrore.every(a=>PLUGIN.codiciErrore.includes(a))||E.push(q+'codiciErrore');
+  if(x.esito==='primo_tentativo'&&x.errori)E.push(q+'esito/errori');if(Object.keys(x).some(k=>/tempo|durata|secondi/.test(k)))E.push(q+'tempo')});
+ return E}
+/* codice da copiare: DG2.<dati in base64url>.<controllo>. Il controllo scopre gli errori di copia, NON è una protezione anti-frode. */
+const ESITI=['primo_tentativo','con_errori','non_completato'],OPS=['='];
+const fnv=str=>{let h=0x811c9dc5;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,0x01000193)}return(h>>>0).toString(36)};
+const b64e=s=>(typeof btoa!=='undefined'?btoa(s):Buffer.from(s,'binary').toString('base64')).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const b64d=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return typeof atob!=='undefined'?atob(s):Buffer.from(s,'base64').toString('binary')};
+function codificaToken(r){const s=r.seduta,m=x=>Math.round(Date.parse(x)/60000),P=PLUGIN;
+ const p={v:2,c:s.codice,s:s.sigla,a:s.app,id:s.appId,ve:s.versione,l:s.lingua,i:m(s.inizio),f:m(s.fine),vo:r.voto.valore,
+  e:r.esercizi.map(x=>[x.livello,P.tipologie.indexOf(x.tipologia),OPS.indexOf(x.operazione),ESITI.indexOf(x.esito),x.errori,x.esplorazioni,x.aiuti,x.annulla,
+   x.abilita.reduce((t,a)=>t|(1<<P.etichetteAbilita.indexOf(a)),0),x.codiciErrore.map(c=>P.codiciErrore.indexOf(c))])};
+ const d=b64e(JSON.stringify(p));return'DG2.'+d+'.'+fnv(d)}
+function decodificaToken(tok){const m=/^DG2\.([A-Za-z0-9_-]+)\.([0-9a-z]+)$/.exec(String(tok).trim());if(!m||fnv(m[1])!==m[2])return null;
+ let p;try{p=JSON.parse(b64d(m[1]))}catch(e){return null}if(!p||p.v!==2||!Array.isArray(p.e))return null;const P=PLUGIN,iso=x=>new Date(x*60000).toISOString();
+ const es=p.e.map(x=>({argomento:P.id,tipologia:P.tipologie[x[1]],operazione:OPS[x[2]],livello:x[0],abilita:P.etichetteAbilita.filter((a,i)=>x[8]&(1<<i)),esito:ESITI[x[3]],errori:x[4],codiciErrore:x[9].map(i=>P.codiciErrore[i]),esplorazioni:x[5],aiuti:x[6],annulla:x[7]}));
+ const reg={codice:p.c,sigla:p.s,app:p.a,appId:p.id,versione:p.ve,lingua:p.l,inizio:iso(p.i),fine:iso(p.f),esercizi:es},r=costruisciRicevuta(reg);r.voto.valore=p.vo;return r}
+function salvaLocale(tok){try{const k=CONFIG.chiaveRisultati,l=JSON.parse(localStorage.getItem(k)||'[]');if(!l.includes(tok)){l.push(tok);localStorage.setItem(k,JSON.stringify(l))}return true}catch(e){return false}}
+/* Consegna: restituisce il codice da copiare e lo salva sul dispositivo. In futuro si sostituisce solo questo oggetto. */
+const Consegna={deposita(r){const codice=codificaToken(r);return Promise.resolve({ok:true,codice,salvato:salvaLocale(codice)})}};
+
+G.BANCO={APP_ID,VERSIONE,CONFIG,PLUGIN,T,gcd,rngSeme,nuovoStato,riduci,esercizio,tipoDi,barreVisibili,testoFeedback,nuovoRegistro,registraEsercizio,costruisciRicevuta,validaRicevuta,calcolaVoto,codificaToken,decodificaToken,Consegna};
+if(typeof document==='undefined')return;
+
+/* ============ 3. VIEW: render(stato) ridisegna tutto in un solo contenitore ============ */
+const P=PLUGIN,DIR={leggi:'#2E5AA8',colora:'#2E5AA8',confronta:'#2E5AA8',nomi:'#B0502B',tipo:'#B0502B',interi:'#3F6B53'},TINT={leggi:'#E5ECF7',colora:'#E5ECF7',confronta:'#E5ECF7',nomi:'#F7EAE3',tipo:'#F7EAE3',interi:'#DCEFD8'};
+const IC={
+ dividi:c=>`<svg width="24" height="24" viewBox="0 0 26 26" fill="none" stroke="${c||DIR.dividi}" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 13h16"/><circle cx="13" cy="6" r="1.6" fill="${c||DIR.dividi}"/><circle cx="13" cy="20" r="1.6" fill="${c||DIR.dividi}"/></svg>`,
+ molt:c=>`<svg width="24" height="24" viewBox="0 0 26 26" fill="none" stroke="${c||DIR.molt}" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M7 7l12 12M19 7L7 19"/></svg>`,
+ tav:'<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="16" height="16" rx="2"/><path d="M2 7.5h16M2 12.5h16M7.5 2v16M12.5 2v16"/></svg>',
+ calc:'<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="1.5" width="14" height="17" rx="2"/><path d="M6 5.5h8M6.5 10h.01M10 10h.01M13.5 10h.01M6.5 14h.01M10 14h.01M13.5 14h.01"/></svg>',
+ libro:'<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M10 4.5C8 3 5 3 2.5 3.5v12C5 15 8 15 10 16.5c2-1.5 5-1.5 7.5-1v-12C15 3 12 3 10 4.5zM10 4.5v12"/></svg>',
+ ok:'<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#2F7D52" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg>',
+ ko:'<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#A8403F" stroke-width="3.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+ help:'<svg width="26" height="26" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="9"/><path d="M8.5 8.5a2.5 2.5 0 114 2c-1 .7-1.5 1.2-1.5 2.3M11 16h.01"/></svg>',
+ undo:'<svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4L3 9l5 5M3 9h10a5 5 0 010 10h-3"/></svg>',
+ av:'<svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11h16M13 5l6 6-6 6"/></svg>'};
+const A={lang:'it',livello:1,modo:'leggi',sigla:null,reg:null,s:null,epoca:0,serie:0,fresh:false,avvisoFine:false,chiusa:false,ricevuta:null,token:null,copia:'',
+ ui:{ov:'sigla',dr:null,tav:null,calc:{acc:null,op:null,cur:'',disp:'0'}}};
+const MODI=['leggi','riconosci','confronto'];
+try{const m=JSON.parse(localStorage.getItem('frazioni-parti-tipi-v1'));if(m){if(T[m.lang])A.lang=m.lang;if([1,2,3].includes(m.livello))A.livello=m.livello;if(MODI.includes(m.modo))A.modo=m.modo}}catch(e){}
+const ricorda=()=>{try{localStorage.setItem('frazioni-parti-tipi-v1',JSON.stringify({lang:A.lang,livello:A.livello,modo:A.modo}))}catch(e){}};
+let prova=CONFIG.modoProva;try{if(/[?&]prova=1/.test(location.search))prova=true}catch(e){}
+const rng=Math.random,root=document.getElementById('app'),adesso=()=>new Date().toISOString();
+const completati=()=>A.reg?A.reg.esercizi.filter(e=>e.esito!=='non_completato').length:0;
+function dopo(ms,fn){const ep=A.epoca;return setTimeout(()=>{if(ep===A.epoca)fn()},ms)}
+G.BANCO.dopo=dopo;G.BANCO.A=A;
+
+/* SCENA: tre disegni, uno per gioco. Posizioni fisse in un viewBox largo 900. */
+const GIALLO='#F0C75E',BIANCO='#fff';
+const tx=(x,y,v,fs,c,w)=>`<text x="${x}" y="${y}" font-size="${fs}" style="fill:${c||'#26332E'}${w?';font-weight:'+w:''}">${v}</text>`;
+function figura(e){const on=new Set(e.pos),f=i=>on.has(i)?GIALLO:BIANCO,st='stroke="#26332E" stroke-width="3"';let o='';
+ if(e.forma==='cerchio'){const cx=270,cy=210,r=160;
+  if(e.d===1)return`<circle cx="${cx}" cy="${cy}" r="${r}" fill="${f(0)}" ${st}/>`;
+  for(let i=0;i<e.d;i++){const a0=-Math.PI/2+i*2*Math.PI/e.d,a1=a0+2*Math.PI/e.d,p=a=>[cx+r*Math.cos(a),cy+r*Math.sin(a)];
+   o+=`<path d="M${cx} ${cy}L${p(a0)}A${r} ${r} 0 0 1 ${p(a1)}Z" fill="${f(i)}" ${st} stroke-linejoin="round"/>`}return o}
+ if(e.forma==='griglia'){const [R_,C_]=GRIGLIE[e.d],cs=Math.min(440/C_,300/R_),x0=270-cs*C_/2,y0=210-cs*R_/2;
+  for(let i=0;i<e.d;i++){const r=Math.floor(i/C_),c=i%C_;o+=`<rect x="${x0+c*cs}" y="${y0+r*cs}" width="${cs}" height="${cs}" fill="${f(i)}" ${st}/>`}return o}
+ const x0=50,W=440,y=165,h=90,w=W/e.d;for(let i=0;i<e.d;i++)o+=`<rect x="${x0+i*w}" y="${y}" width="${w}" height="${h}" fill="${f(i)}" ${st}/>`;return o}
+function frazione(s,L,X,Y,fs,opts){/* numeratore, linea, denominatore; opts: caselle (leggi), nomi toccabili */
+ const e=s.expr,f=e.fasi[s.fase],o=opts||{};let g='';
+ const cas=(id,y)=>{const v=s.ris[id],sel=s.sel===id&&!s.finito,c=DIR.leggi;
+  if(v!=null)return tx(X,y,v,fs);
+  return`<g class="tap" data-a="casella" data-id="${id}" tabindex="0" role="button" aria-label="${L.nomi[id]}"><rect x="${X-55}" y="${y-42}" width="110" height="84" rx="14" fill="${sel?TINT.leggi:'#fff'}" stroke="${sel?c:'#8A8F8B'}" stroke-width="${sel?4:2.5}"${sel?'':' stroke-dasharray="7 6"'}/>${tx(X,y,sel?(s.input||'?'):'?',44,sel?c:'#8A8F8B')}</g>`};
+ const nomeT=(id,x,y,w,h,inner)=>o.nomi?`<g class="tap" data-a="nome" data-id="${id}" tabindex="0" role="button" aria-label="${L.nomi[id]}"><rect x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="12" fill="transparent"/>${inner}</g>`:inner;
+ const dy=fs*.85;
+ g+=nomeT('n',X,Y-dy,130,90,o.caselle?cas('n',Y-dy):tx(X,Y-dy,e.n,fs));
+ g+=nomeT('l',X,Y,150,34,`<rect x="${X-62}" y="${Y-4}" width="124" height="8" rx="4" class="ink"/>`);
+ g+=nomeT('d',X,Y+dy,130,90,o.caselle?cas('d',Y+dy):tx(X,Y+dy,e.d,fs));
+ if(o.etichette)for(const [id,y] of [['n',Y-dy],['l',Y],['d',Y+dy]])if(o.etichette.includes(id))g+=`<text x="${X+80}" y="${y}" font-size="20" style="fill:${DIR.nomi};font-weight:400;text-anchor:start">← ${L.nomi[id]}</text>`;
+ return g}
+function cartellino(s,L,x,y){const t=s.ris.tipo;if(!t)return'';const w=170;return`<rect x="${x-w/2}" y="${y-22}" width="${w}" height="44" rx="22" fill="${TINT.tipo}" stroke="${DIR.tipo}" stroke-width="3"/>${tx(x,y,L.tipi[t],22,DIR.tipo)}`}
+function scena(s,L){const e=s.expr,f=s.finito?null:e.fasi[s.fase];let o='',H=420;
+ if(e.modo==='leggi'){o+=figura(e);
+  const et=e.nomi?e.nomi.slice(0,s.ris.nomi):[].concat(s.ris.n!=null?['n']:[],s.ris.d!=null?['d']:[],s.ris.n!=null&&s.ris.d!=null?['l']:[]);
+  o+=frazione(s,L,620,210,64,{caselle:true,nomi:f==='nomi',etichette:et})}
+ else if(e.modo==='riconosci'){const x0=200,W=560,hb=72,gb=100,y0=30,nb=barreVisibili(s.ris.col,e.d),c=new Set(s.ris.col),w=W/e.d,attivo=f==='colora';
+  o+=frazione(s,L,90,y0+hb/2+50,56);
+  for(let b=0;b<nb;b++){const y=y0+b*gb;
+   for(let j=0;j<e.d;j++){const i=b*e.d+j,pz=`<rect x="${x0+j*w}" y="${y}" width="${w}" height="${hb}" fill="${c.has(i)?GIALLO:BIANCO}" stroke="#26332E" stroke-width="2.5"/>`;
+    o+=attivo?`<g class="tap pz" data-a="pezzo" data-v="${i}" tabindex="0" role="button" aria-label="${i+1}" aria-pressed="${c.has(i)}">${pz}</g>`:pz}
+   o+=`<rect x="${x0}" y="${y}" width="${W}" height="${hb}" fill="none" stroke="#26332E" stroke-width="4"/>`+`<text x="${x0+W+12}" y="${y+hb/2}" font-size="17" style="text-anchor:start;fill:#5B635E;font-weight:400">${L.intero}</text>`}
+  o+=cartellino(s,L,90,y0+hb/2+180);H=Math.max(330,y0+nb*gb+10)}
+ else{const XF=250;o+=frazione(s,L,XF,200,80);
+  const sg=s.ris.confr,XC=640;o+=tx(XC-120,200,e.n,56)+tx(XC+120,200,e.d,56);
+  const att=f==='confronta';o+=`<rect x="${XC-46}" y="${154}" width="92" height="92" rx="16" fill="${att?TINT.confronta:'#fff'}" stroke="${att?DIR.confronta:sg?DIR.confronta:'#8A8F8B'}" stroke-width="${att?4:2.5}"${att||sg?'':' stroke-dasharray="7 6"'}/>`+tx(XC,200,sg||'?',56,sg?DIR.confronta:'#8A8F8B');
+  o+=`<text x="${XC}" y="${120}" font-size="18" style="fill:#5B635E;font-weight:400">${L.nomi.n} · ${L.nomi.d}</text>`;
+  o+=cartellino(s,L,XF,370);H=410}
+ return`<svg viewBox="0 0 900 ${H}" preserveAspectRatio="xMidYMid meet" role="group" aria-label="${e.n}/${e.d}">${o}</svg>`}
+
+const tastierino=L=>`<div class="grid4">${[1,2,3,4,5,6,7,8,9,0].map(k=>`<button class="k" data-a="tasto" data-v="${k}">${k}</button>`).join('')}<button class="k" data-a="tasto" data-v="canc" aria-label="${L.canc}">⌫</button><button class="k" style="background:var(--main)" data-a="ok">${L.okk}</button></div>`;
+function pannello(s,L){const e=s.expr;
+ if(s.finito){const su=A.serie>=CONFIG.serieSuggerimento&&A.livello<3;
+  return`<h2>${L.finePan}</h2><p style="font-size:28px;font-weight:700;color:${DIR.tipo}">${e.n}/${e.d}${e.modo==='leggi'?'':' · '+L.tipi[e.tipo]}${e.tipo==='apparente'&&e.modo!=='leggi'?' = '+e.n/e.d:''}</p>${su?`<button class="wide" data-a="livello" data-v="${A.livello+1}">${L.suLiv(A.livello+1)}</button>`:''}${completati()>=CONFIG.minEsercizi&&!A.chiusa?`<button class="wide" data-a="fine">${L.chiudi}</button>`:''}`}
+ const f=e.fasi[s.fase],c=DIR[f];
+ if(f==='leggi')return`<div class="disp"><span>${s.sel?`<span style="color:${c}">${L.nomi[s.sel]}</span> = ${s.input||'?'}`:'<span style="color:#8A8F8B">?</span>'}</span></div>${tastierino(L)}`;
+ if(f==='nomi')return`<p>${L.toccaNome}</p><p style="font-size:26px;font-weight:700;color:${c}">${L.nomi[e.nomi[s.ris.nomi]]}</p>`;
+ if(f==='colora')return`<button class="k" style="background:var(--main);font-size:20px;padding:6px" data-a="ok">${L.hoColorato}</button>`;
+ if(f==='confronta')return`<p>${L.confrP}</p>${['<','=','>'].map(v=>`<button class="wide" style="font-size:20px;text-align:left" data-a="confr" data-v="${v}"><b style="font-size:26px">${v}</b> &nbsp;${L.confrN[v]}</button>`).join('')}`;
+ if(f==='tipo')return`<p>${L.ins.tipo}</p>${['propria','impropria','apparente'].map(v=>`<button class="wide" style="font-size:20px;font-weight:700" data-a="tipo" data-v="${v}">${L.tipi[v]}</button>`).join('')}`;
+ return`<div class="disp"><span>${e.n} ÷ ${e.d} = <span style="color:${c}">${s.input||'?'}</span></span></div>${tastierino(L)}`}
+
+function overlay(L){const u=A.ui;
+ if(u.ov==='sigla')return`<div class="ov"><div class="card" role="dialog" aria-label="${L.scegliSigla}"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h2>${L.scegliSigla}</h2>${lingua()}</div><p>${L.inizia}</p><div class="sig">${CONFIG.sigle.map(x=>`<button class="wide" data-a="sigla" data-v="${x}"><b>${x}</b></button>`).join('')}</div></div></div>`;
+ if(u.ov==='ripasso')return`<div class="ov"><div class="card" role="dialog" aria-label="${L.ripasso}"><h2>${L.ripasso}</h2><ol class="rip" style="margin:0;padding-left:22px">${L.rip.map(t=>`<li>${t}</li>`).join('')}</ol><button class="bt main" style="margin:0" data-a="chiudiOv">${L.chiudiX}</button></div></div>`;
+ if(u.ov==='fine'){const n=completati(),p=A.reg.esercizi.filter(e=>e.esito==='primo_tentativo').length;
+  return`<div class="ov"><div class="card" role="dialog" aria-label="${L.fineTit}">${IC.ok}<h2>${L.fineTit}</h2><p>${L.fineTxt(n,p)}</p>${A.chiusa?votoFine(L):`<div class="bar"><button class="bt main" style="margin:0" data-a="chiudiSeduta">${L.vedoVoto}</button><button class="bt out" data-a="chiudiOv">${L.continuo}</button></div>`}</div></div>`}
+ return''}
+function votoFine(L){const es=A.reg.esercizi,p=es.filter(e=>e.esito==='primo_tentativo').length,v=A.ricevuta.voto.valore,pos=v>=6,rip=daRipassare(es),err=es.reduce((t,e)=>t+e.errori,0);
+ return`${CONFIG.voto.mostra?`<div style="font-size:14px;color:var(--mut)">${L.votoTit}</div><div class="voto ${pos?'vok':'vko'}"><b>${fmtVoto(v)}</b><small>/10</small></div><p><b>${L.giud[giudizio(v)]}</b></p>`:''}
+  <p style="color:var(--mut);font-size:14px">${L.statT(es.length,p,err)}</p>${rip.length?`<div class="box"><b>${L.daRip}</b><br>${rip.map(r=>`${L.fasiR[r.fase]}${A.lang==='fr'?'\u00a0:':':'} ${L.errN(r.n)}`).join('<br>')}</div>`:''}
+  ${A.token?`<div><b>${L.tokTit}</b><p style="font-size:14px;color:var(--mut);margin:4px 0 8px">${L.tokIstr}</p><textarea class="tok" readonly aria-label="${L.tokTit}">${A.token}</textarea></div>`:''}
+  <div class="bar"><button class="bt main" style="margin:0" data-a="copia">${L.copia}</button>${CONFIG.urlRisultati?`<a class="bt out" href="${CONFIG.urlRisultati}" target="_blank" rel="noopener">${L.apriRis}</a>`:''}<button class="bt out" data-a="nuovaSeduta">${L.nuovaSeduta}</button></div>
+  ${A.copia?`<p style="font-size:14px;color:${A.copia==='ok'?'var(--ok)':'var(--mut)'}">${A.copia==='ok'?L.copiato:L.copiaMan}</p>`:''}${prova&&A.ricevuta?`<p style="font-size:13px">${L.ricevuta}</p><pre>${JSON.stringify(A.ricevuta,null,1)}</pre>`:''}`}
+function cassetto(L){const u=A.ui;if(!u.dr)return'';
+ const top=t=>`<div class="top"><span>${t}</span><button class="tb" data-a="dr" data-v="${u.dr}" aria-label="${L.chiudiX}">✕</button></div>`;
+ if(u.dr==='tav'){let h='<tr><th>×</th>';for(let c=1;c<=10;c++)h+=`<th>${c}</th>`;h+='</tr>';
+  for(let r=1;r<=10;r++){h+=`<tr><th>${r}</th>`;for(let c=1;c<=10;c++){const t=u.tav,k=t&&t[0]===r&&t[1]===c?'x':t&&(t[0]===r&&c<t[1]||t[1]===c&&r<t[0])?'h':'';h+=`<td class="${k}" data-a="tav" data-v="${r},${c}">${r*c}</td>`}h+='</tr>'}
+  return`<div class="dr">${top(L.tavola)}<table class="tav">${h}</table></div>`}
+ return`<div class="dr" style="width:300px">${top(L.calc)}<div class="disp" style="justify-content:flex-end;padding:0 12px">${u.calc.disp}</div><div class="ck">${['7','8','9','÷','4','5','6','×','1','2','3','−','C','0','=','+'].map(k=>`<button class="k" data-a="ck" data-v="${k}">${k}</button>`).join('')}</div></div>`}
+const lingua=()=>`<span class="seg" role="group" aria-label="Lingua / Langue">${['it','fr'].map(l=>`<button class="${A.lang===l?'on':''}" data-a="lang" data-v="${l}" aria-pressed="${A.lang===l}">${l.toUpperCase()}</button>`).join('')}</span>`;
+
+let tastiera=false;
+/* ================= CONTATORE DEGLI ESERCIZI ================= */
+/* Sempre visibile: "3 / 10" + pallini; dopo il minimo "✓ 10 fatti · ...". */
+function contatore(L,n,k){const m=CONFIG.minEsercizi;
+ if(n>=m)return`<span class="cnt ok" aria-label="${n} ${L.fatti}"><span aria-hidden="true">✓</span> <b>${n}</b> ${L.fatti} · ${L.pronto}</span>`;
+ let d='';for(let i=1;i<=m;i++)d+=`<i class="${i<=n?'f':i===k?'c':''}"></i>`;
+ return`<span class="cnt" aria-label="${L.es} ${k} ${L.di} ${m}"><span class="cn"><b>${k}</b> / ${m}</span><span class="dots" aria-hidden="true">${d}</span></span>`}
+function chip(p,L,i,e){const c=DIR[p.f],t=p.f==='leggi'?`${L.nomi[p.k]} <b>${p.v}</b>`:p.f==='nomi'?`✓ ${L.nomi[p.k]}`:p.f==='colora'?`<b>${p.v}</b> ${L.colorate}`:p.f==='confronta'?`${e.n} <b style="color:${c}">${p.v}</b> ${e.d}`:p.f==='tipo'?`${e.n}/${e.d} → <b style="color:${c}">${L.tipi[p.v]}</b>`:`${e.n} ÷ ${e.d} = <b>${p.v}</b>`;return`<span class="chip" style="--c:${c}"><b>${i+1}</b> ${t}</span>`}
+function render(){const L=T[A.lang],s=A.s;document.documentElement.lang=A.lang;
+ const foc=document.activeElement&&document.activeElement.getAttribute&&document.activeElement.getAttribute('data-a')?[document.activeElement.getAttribute('data-a'),document.activeElement.getAttribute('data-id')||document.activeElement.getAttribute('data-v')||'']:null;
+ if(!s){root.innerHTML=`<div class="hd"><h1>${L.titolo}</h1></div>`+overlay(L);return}
+ const fasi=s.expr.fasi,fase=fasi[s.fase],n=completati(),k=n+(s.finito?0:1);
+ const fb=s.fb,fbt=fb?fb.tipo:'',fresh=A.fresh&&fb?' fresh':'',scF=A.fresh&&fb?(fbt==='ok'?' fresh-ok':fbt==='err'?' fresh-err':''):'';
+ const e_=s.expr,insK=s.finito?L.ins.fine:fase==='nomi'?L.ins.nomi(e_.nomi[s.ris.nomi]):fase==='colora'?L.ins.colora(e_.n,e_.d):fase==='interi'?L.ins.interi(e_.n,e_.d):L.ins[fase];
+ const chips=s.passi.map((p,i)=>chip(p,L,i,s.expr)).join('');
+ root.innerHTML=`<div class="hd"><div><div class="tit"><h1>${L.titolo}</h1>${contatore(L,n,k)}</div><div class="sub"><span>${L.sigla}: <b>${A.sigla}</b></span></div></div>
+ <div class="tools"><span class="seg" role="group" aria-label="modo">${MODI.map(m=>`<button class="${A.modo===m?'on':''}" data-a="modo" data-v="${m}" aria-pressed="${A.modo===m}" style="padding:0 10px">${L.modi[m]}</button>`).join('')}</span><span class="seg" role="group" aria-label="${L.liv}"><span>${L.liv}</span>${[1,2,3].map(v=>`<button class="${A.livello===v?'on':''}" data-a="livello" data-v="${v}" aria-pressed="${A.livello===v}">${v}</button>`).join('')}</span>
+ <button class="tb${A.ui.dr==='tav'?' on':''}" data-a="dr" data-v="tav" aria-label="${L.tavola}">${IC.tav}<span class="lb">${L.tavola}</span></button><button class="tb${A.ui.dr==='calc'?' on':''}" data-a="dr" data-v="calc" aria-label="${L.calc}">${IC.calc}<span class="lb">${L.calc}</span></button><button class="tb" data-a="ripasso" aria-label="${L.ripasso}">${IC.libro}<span class="lb">${L.ripasso}</span></button>${lingua()}</div></div>
+ <div class="phs">${fasi.map((f,i)=>`<div class="ph${!s.finito&&i===s.fase?' on':''}${i<s.fase||s.finito?' done':''}" style="--c:${DIR[f]};--t:${TINT[f]}"><span>${i+1}</span><span class="lb">· ${L.fasi[s.expr.modo][f]}</span>${!s.finito&&i===s.fase?`<small>${L.adesso}</small>`:i<s.fase||s.finito?`<small>✓ ${L.fatto}</small>`:''}</div>`).join('')}</div>
+ <div class="ins">${insK}</div>
+ <div class="mid"><div class="scn${scF}">${scena(s,L)}</div><div class="pan" style="--c:${s.finito?DIR.tipo:DIR[fase]}">${pannello(s,L)}</div></div>
+ <div class="fb ${fbt}${fresh}" role="status" aria-live="polite">${fb?`${fbt==='ok'?IC.ok:fbt==='err'?IC.ko:fbt==='prova'?IC.prova:fbt==='aiuto'?IC.help:''}<span>${fbt==='err'?`<b>${L.sbagliato}.</b> `:fbt==='prova'?`<b>${L.provaL}.</b> `:fbt==='aiuto'?`<b>${L.aiutoL}:</b> `:''}${testoFeedback(fb,A.lang)}</span>`:L.fbVuoto}</div>
+ <div class="qd"><b class="t">${L.passi}</b><div class="chips">${chips||`<span style="color:var(--mut);font-size:15px">${L.passiVuoto}</span>`}</div></div>
+ <div class="bar"><button class="bt sec" data-a="annulla">${IC.undo}${L.indietro}</button><button class="bt help" data-a="aiuto">${IC.help}${L.aiuto}</button>${s.finito?`<button class="bt main" data-a="nuovo">${L.nuovo}${IC.av}</button>`:`<button class="bt out" data-a="nuovo">${L.nuovo}</button>`}</div>`+cassetto(L)+overlay(L);
+ A.fresh=false;
+ if(foc&&tastiera){const el=[...root.querySelectorAll(`[data-a="${foc[0]}"]`)].find(e=>(e.getAttribute('data-id')||e.getAttribute('data-v')||'')===foc[1]);if(el)try{el.focus({preventScroll:true})}catch(e){}}}
+
+function chiudiEsercizio(completato){const s=A.s;if(!s||s.registrato)return;if(!completato&&!(s.stat.mosse||s.stat.errori||s.stat.aiuti))return;
+ s.registrato=true;registraEsercizio(A.reg,s,completato);A.serie=completato&&!s.stat.errori?A.serie+1:0}
+function nuovoEsercizio(){chiudiEsercizio(false);A.epoca++;A.s=nuovoStato(P,A.livello,rng,A.epoca,P.genera(A.livello,rng,A.modo))}
+function azione(az){A.s=riduci(P,A.s,az);A.fresh=true;
+ if(A.s.finito&&!A.s.registrato){chiudiEsercizio(true);if(completati()>=CONFIG.minEsercizi&&!A.avvisoFine){A.avvisoFine=true;A.ui.ov='fine'}}}
+function calcolatrice(k){const c=A.ui.calc,f=(a,o,b)=>o==='+'?a+b:o==='−'?a-b:o==='×'?a*b:b===0?NaN:a/b,mostra=v=>isFinite(v)?String(Math.round(v*1e6)/1e6):'—';
+ if(k==='C'){A.ui.calc={acc:null,op:null,cur:'',disp:'0'};return}
+ if(/\d/.test(k)){if(c.cur.length<9)c.cur=(c.cur==='0'?'':c.cur)+k;c.disp=c.cur;return}
+ const v=c.cur===''?null:+c.cur;
+ if(c.op&&v!=null&&c.acc!=null)c.acc=f(c.acc,c.op,v);else if(v!=null)c.acc=v;
+ c.cur='';c.op=k==='='?null:k;c.disp=c.acc==null?'0':mostra(c.acc)}
+function gestisci(el){const a=el.getAttribute('data-a'),v=el.getAttribute('data-v'),u=A.ui;
+ switch(a){
+  case'sigla':A.sigla=v;A.token=null;A.copia='';A.reg=nuovoRegistro(v,A.lang,adesso());A.serie=0;A.avvisoFine=false;A.chiusa=false;A.ricevuta=null;A.s=null;nuovoEsercizio();u.ov=null;break;
+  case'lang':A.lang=v;if(A.reg)A.reg.lingua=v;ricorda();break;
+  case'livello':A.livello=+v;A.serie=0;ricorda();nuovoEsercizio();break;
+  case'dr':u.dr=u.dr===v?null:v;break;
+  case'tav':u.tav=v.split(',').map(Number);break;
+  case'ck':calcolatrice(v);break;
+  case'ripasso':u.ov='ripasso';break;
+  case'chiudiOv':u.ov=null;break;
+  case'fine':u.ov='fine';break;
+  case'chiudiSeduta':chiudiEsercizio(false);A.reg.fine=adesso();A.ricevuta=costruisciRicevuta(A.reg);A.chiusa=true;A.copia='';
+   Consegna.deposita(A.ricevuta).then(r=>{A.token=r.codice;render()});return;
+  case'copia':try{if(navigator.clipboard&&G.isSecureContext){navigator.clipboard.writeText(A.token).then(()=>{A.copia='ok';render()},copiaManuale);return}}catch(e){}copiaManuale();return;
+  case'nuovaSeduta':A.s=null;A.sigla=null;A.reg=null;u.ov='sigla';u.dr=null;break;
+  case'nuovo':nuovoEsercizio();break;
+  case'casella':case'nome':azione({t:a,id:el.getAttribute('data-id')});break;
+  case'pezzo':azione({t:'pezzo',i:+v});break;
+  case'tipo':azione({t:'tipo',v});break;
+  case'confr':azione({t:'confr',v});break;
+  case'dividi':azione({t:'dividi',d:+v});break;
+  case'tasto':azione({t:'tasto',k:v});break;
+  case'op':azione({t:'op',v});break;
+  case'modo':if(!MODI.includes(v))break;A.modo=v;A.serie=0;ricorda();nuovoEsercizio();break;
+  default:azione({t:a})}
+ render()}
+root.addEventListener('pointerdown',()=>{tastiera=false});root.addEventListener('keydown',()=>{tastiera=true},true);
+function copiaManuale(){let ok=false;const t=root.querySelector('.tok');try{t.focus();t.select();t.setSelectionRange(0,99999);ok=document.execCommand('copy')}catch(e){}A.copia=ok?'ok':'man';render()}
+root.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(el&&root.contains(el))gestisci(el)});
+root.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('g[data-a]')){e.preventDefault();gestisci(e.target)}});
+render();
+})(typeof window!=='undefined'?window:globalThis);
+</script></body></html>
